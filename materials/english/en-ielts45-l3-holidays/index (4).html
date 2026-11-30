@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 4–5 · Lesson 3 · Holidays · MIRAÉ</title>
+<meta name="theme-color" content="#0B1535">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161a2b;--muted:#636a80;--line:#e6e8f0;--ok:#18935a;--okbg:#e6f7ee;--bad:#d23f3f;--badbg:#fdecec;--indigo:#0B1535;--indigo2:#1E2A56;--gold:#D4AF7C;--ivory:#F8F7F2;--silver:#C0C6D4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,var(--indigo),var(--indigo2));background-attachment:fixed;color:var(--ink);line-height:1.55;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.hero{background:url(../../../img/scene-en.svg) bottom/100% 110px no-repeat;margin:0 -14px 10px;padding:40px 18px 120px;color:#fff}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(212,175,124,.5);color:var(--gold);padding:3px 10px;border-radius:99px}
+.hero h1{margin:8px 0 4px;font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--gold);font-size:clamp(34px,8vw,50px);line-height:1.1}
+.hero p,.who{margin:0;color:var(--silver)}.who{font-size:14px;margin-top:8px}
+.card{background:var(--ivory);color:#1a2040;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 14px #0003}
+.card h2{margin:0 0 6px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:29px;color:var(--indigo);line-height:1.15}
+.muted{color:var(--muted);font-size:14.5px}
+button{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#eceef4;color:var(--ink);margin:4px 4px 4px 0}
+button:active{transform:scale(.97)}button.primary{background:var(--indigo);color:var(--gold)}button.sm{font-size:14px;padding:6px 12px}button:disabled{opacity:.45}
+input[type=text],textarea,select{font:inherit;padding:8px 10px;border:1.5px solid #cdd1dc;border-radius:11px;background:#fff;max-width:100%}
+textarea{width:100%;margin-top:6px}input.gap{width:150px;text-align:center;padding:3px 8px}select{padding:4px 6px;font-size:15.5px}
+input.ok,select.ok{border-color:var(--ok)!important;background:var(--okbg)!important}input.bad,select.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.ch button{margin:0;padding:5px 11px;background:#fff;border:1.5px solid #ddd8c6;font-size:15px}
+.ch button.on{background:var(--indigo);color:var(--gold)}.ch.ok button.on{background:var(--okbg);color:var(--ink);outline:2px solid var(--ok)}.ch.bad button.on{background:var(--badbg);color:var(--ink);outline:2px solid var(--bad)}.ch .right{outline:2px solid var(--ok)}
+.fix{color:var(--ok);font-weight:700;font-size:14px;margin-left:6px}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;padding:8px 0;z-index:5;scrollbar-width:none;backdrop-filter:blur(6px)}nav::-webkit-scrollbar{display:none}
+nav button{margin:0;font-size:14.5px;white-space:nowrap;background:transparent;color:var(--gold);border:1px solid rgba(212,175,124,.45);border-radius:99px}
+nav button.active{background:var(--gold);color:var(--indigo)}nav .done:after{content:" ✓";color:#8fe0b0}nav button.active.done:after{color:var(--indigo)}
+.bar{height:7px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden;margin:2px 0 4px}.bar div{height:100%;background:var(--gold);width:0;transition:width .4s}
+.hidden{display:none!important}
+.tip{background:var(--okbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}.warn{background:var(--badbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.step{display:inline-block;background:var(--indigo);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.q{padding:10px 0;border-bottom:1px dashed var(--line);line-height:2.1}
+.n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--indigo);color:var(--gold);font-size:13px;font-weight:700;margin-right:6px;padding:0 4px}
+.score,.feedback{font-weight:700;margin-top:8px}.actions{margin-top:12px}
+.pill{display:inline-block;background:#efe9da;border-radius:99px;padding:2px 10px;font-size:14px;margin:2px}
+.story{background:#fffdf6;border:1px solid #eee5c7;border-radius:14px;padding:14px 16px;font-family:Georgia,serif;font-size:17px;line-height:1.75}.story h4{margin:0 0 8px;text-align:center;font-size:20px}.story p{margin:6px 0}
+.hl{background:#fff3a8;padding:0 2px;border-radius:3px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:8px 0}.words>div{background:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.words button{margin:0;padding:6px 9px;background:#f0ece0;flex:none}.emo{font-size:26px}
+.sub{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px}
+.player{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.player audio{width:100%}
+table.res{width:100%;border-collapse:collapse}table.res td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.sendstat{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0B1535;color:#D4AF7C;border-radius:999px;padding:6px 14px;font:600 13px system-ui;opacity:0;transition:opacity .4s;pointer-events:none}.sendstat.on{opacity:.93}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
+<div class="wrap"><div id="sendStat" class="sendstat"></div>
+<div class="hero">
+  <span class="tag">IELTS · Band 4–5 · Lesson 3</span>
+  <h1>Holidays &amp; cultural exchange</h1>
+  <p>Words · Listening · Grammar &amp; Vocabulary · IELTS Reading</p>
+  <div class="who hidden" id="whoLine"></div>
+</div>
+<div id="login" class="card">
+  <h2>👋 Hi! What's your name?</h2>
+  <p class="muted">Напишите имя — результаты увидит преподаватель.</p>
+  <input type="text" id="nameInput" placeholder="Your name">
+  <div class="actions"><button class="primary" onclick="start()">Start →</button></div>
+</div>
+<div id="app" class="hidden"><div class="bar"><div id="pbar"></div></div><nav id="nav"></nav><div id="pane"></div></div>
+</div>
+<script>
+const TG_TOKEN="9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU",TG_CHAT_ID="347625701";
+const KEY="ielts45_l3_holidays_v1",TITLE="IELTS 4–5 · Lesson 3 · Holidays (Unit 04)";
+const $=id=>document.getElementById(id);
+let STATE={name:"",res:{}},liveTm=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(STATE))}catch(e){}if(window.MIRAE&&STATE.name){clearTimeout(liveTm);liveTm=setTimeout(saveLive,2500)}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.name)STATE=Object.assign(STATE,s)}catch(e){}}
+function saveLive(){if(!window.MIRAE||!STATE.name)return;MIRAE.live(plain(rep(ALL_EX())));const st=$("sendStat");st.textContent="✓ Результаты сохраняются, преподаватель их видит";st.className="sendstat on";setTimeout(()=>st.className="sendstat",4000)}
+function plain(t){return t.replace(/<\/?b>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function norm(s){s=" "+String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"—–-]/g," ")+" ";s=s.replace(/n't /g," not ").replace(/ can not /g," cannot ");return s.replace(/\s+/g," ").trim()}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ===== CONTENT ===== */
+const TYPES=[["","a city break","короткая поездка в город"],["","a beach holiday","пляжный отдых"],["","a family holiday","семейный отпуск"],["","a language exchange","языковой обмен"],["","an adventure holiday","тур с приключениями"]];
+const ACTS=[["🍜","try traditional food","пробовать традиционную еду"],["🏇","go horse riding","кататься на лошадях"],["🎢","visit water parks","ходить в аквапарки"],["🧗","go mountain climbing","заниматься альпинизмом"],["🚴","go on cycling tours","ездить на велотурах"],["🏖️","visit beach resorts","бывать на пляжных курортах"],["🛍️","go shopping","ходить по магазинам"],["🗼","see famous buildings","смотреть знаменитые здания"],["🎡","see local attractions","осматривать местные достопримечательности"],["🚌","go on day trips","ездить на однодневные экскурсии"],["🏛️","go on cultural visits","ходить в музеи и культурные места"],["👨‍👩‍👧","stay with host families","жить в принимающих семьях"]];
+const ADJ=[["","boring","скучный"],["","local","местный"],["","natural","природный"],["","traditional","традиционный"],["","famous","знаменитый"],["","cultural","культурный"],["","fun","весёлый, интересный"],["","popular","популярный"],["","delicious","очень вкусный"],["","interesting","интересный"]];
+const wl=a=>a.map(x=>`<div><button onclick="say('${x[1]}')">🔊</button>${x[0]?`<span class="emo">${x[0]}</span>`:""}<div><b>${x[1]}</b><br><span class="muted">${x[2]}</span></div></div>`).join("");
+const srt=a=>[...a].sort();
+const T5=TYPES.map(x=>x[1]);
+const PIC=ACTS.map((x,i)=>`<span class="n">${i+1}</span><span class="emo">${x[0]}</span> {${x[1]}}`);
+const S3=["a city break","a beach holiday","an adventure holiday","a language exchange","a family holiday"].map(x=>`Which activities from Exercise 2 can you do on <b>${x}</b>?`);
+const G1=["You can do lots of activities like cycling and horse-riding on {an adventure holiday}.","My friends want to go on {a beach holiday}, but I don't enjoy relaxing all the time.","I went on {a city break} to Paris. It was interesting to visit all the museums.","My sister is going on {a language exchange} and will stay with a host family in Italy.","I went on {a family holiday} with my parents and we camped by a lake."];
+const G2=[["go shopping","city break"],["see famous buildings","city break"],["go on cultural visits","city break~language exchange"],["go horse riding","adventure holiday"],["go on cycling tours","adventure holiday"],["go mountain climbing","adventure holiday"],["visit water parks","beach holiday"],["visit beach resorts","beach holiday"],["go on day trips","beach holiday~language exchange"],["stay with host families","language exchange"],["try traditional food","language exchange~city break"],["see local attractions","language exchange~beach holiday"]].map(x=>`<b>${x[0]}</b> → {${x[1]}}`);
+const G3B=["visit water parks","go on day trips","go shopping","go horse-riding","go on a cycling tour","go on a cultural visit","visit a beach resort","go mountain climbing","visit local attractions","stay with a host family"];
+const G3=["We often {go shopping} in the airport where you can buy things more cheaply.","When I visit my aunt, we often {go horse-riding} in the countryside. I love animals.","You can {visit local attractions} like a 9th century castle in my town.","Families like to {visit water parks} when the weather is hot so they can cool down.","You can {go on day trips} by coach to the countryside from the city.","It is often cheaper to {stay with a host family} in their own home than in a hotel.","If you are fit, a good way to see more of a country is to {go on a cycling tour}.","You shouldn't {go mountain climbing} alone as it can be a dangerous sport.","When you {go on a cultural visit} in a city, you have the chance to see museums and art galleries.","If you {visit a beach resort} you can enjoy being by the sea, and do a variety of activities, like surfing and water-skiing."];
+const G4B=ADJ.map(x=>x[1]);
+const G4=["The USA is a very {popular} country to visit. Last year, it had over a million visitors.","I think that it is more {fun} to go on holiday with friends than with family because friends are interested in doing similar activities.","I would prefer to see animals in their {natural} environment than in a zoo.","If you go on a language exchange programme, you can learn a lot about the {local} area where your host family lives.","A lot of people like to go to the beach for holidays, but I find it {boring}.","I prefer to do {cultural} activities on holiday, like visiting museums and art galleries than to spend all my time on the beach.","Barcelona has a lot of {interesting} buildings. Many of them were designed by the artist Antoni Gaudi.","On the last night of my holiday, I ate the most {delicious} meal in a restaurant by the sea.","The Eiffel Tower is the most {famous} building in Paris – people all over the world know what it looks like.","I love to eat {traditional} food when I go on holiday. I don't always like it, but it is fun to try it."];
+const G5=["<b>A</b> <sup>1</sup>{*Do you like|You like} going on holiday?","<b>B</b> Yes, <sup>2</sup>{*I do|I did}. I always have a great time on holiday with my family.","<b>A</b> I do, too. Where <sup>3</sup>{did you usually go|*do you usually go}?","<b>B</b> Usually we go on a beach holiday but last summer we <sup>4</sup>{go|*went} on a city break.","<b>A</b> What <sup>5</sup>{do you do|*did you do} there?","<b>B</b> Well, because my parents <sup>6</sup>{*enjoy|enjoys} going to the theatre, <sup>7</sup>{we all go|*we all went} to see a play by a famous British writer.","<b>A</b> <sup>8</sup>{Is it|*Was it} good? I <sup>9</sup>{not really like|*don't really like} plays. I think they are boring.","<b>B</b> I thought that, too, but this one <sup>10</sup>{*wasn't|didn't} boring at all. It was really fun."];
+const L9Q=[["Where did Anna's host family live?",["A in an apartment","B in a house","C on a farm"]],["How long did Anna stay with her host family?",["A two weeks","B three weeks","C four weeks"]],["How old do students have to be to take part in the language exchange programme?",["A 13","B over 14","C 16"]],["Students can go on the language exchange programme if",["A they are 16 or over and their parents allow them.","B they study a language like French or Spanish at school.","C they play in a school sports team or in the school orchestra."]],["Anna thinks that her Spanish",["A hasn't improved.","B has improved a little.","C has improved a lot."]]];
+const KEY9=[]; /* ответы к упр. 9 из ключа учебника, например ["B","C","A","B","C"]; пока пусто — ответы уходят учителю на проверку */
+const L9=L9Q.map((q,i)=>`<b>${i+1}</b> ${q[0]}<br>{${q[1].map(o=>(KEY9[i]&&o[0]==KEY9[i]?"*":"")+o).join("|")}}`);
+const TEXT=`<h4>Holidays that teach</h4>
+<p><b>A</b> For many years, the most popular holiday was a week on a beach. Travellers booked a room at a resort, swam in the sea and relaxed. Today, however, researchers report a new trend: more people want an experience, not just a rest. In a survey of 2,000 travellers, more than half said they preferred an active or cultural holiday.</p>
+<p><b>B</b> One example is the language exchange. A student travels to another country and lives with a host family for two to four weeks. In the mornings, the student usually goes to lessons. In the afternoons, the family shows them the local area and cooks traditional food. Many students say they learn more from daily life than from lessons.</p>
+<p><b>C</b> Adventure holidays are also growing. They include activities such as mountain climbing, horse riding and cycling tours, and they are especially popular with young people. Experts think this is because young people spend much of their time indoors, at school or at work, so on holiday they want to be active. However, these holidays can be dangerous, so travellers should always go with a qualified guide.</p>
+<p><b>D</b> City breaks are a third kind of holiday that is becoming more common. They are short, usually two to four days, so they cost less than a long holiday. Visitors see famous buildings, go on cultural visits to museums and spend time shopping. Some cities also offer day trips to nearby villages, so tourists can see the countryside, too.</p>`;
+const R1=["A","B","C","D"].map((p,i)=>`Paragraph <b>${p}</b> {${["iii","ii","iv","i"][i]}}`);
+const tf=(s,a)=>`${s}<br>{${["TRUE","FALSE","NOT GIVEN"].map((x,i)=>(i==a?"*":"")+x).join("|")}}`;
+const R2=[tf("Most travellers in the survey wanted a beach holiday.",1),tf("Students on a language exchange usually have lessons in the morning.",0),tf("Adventure holidays cost more than city breaks.",2),tf("City breaks are usually shorter than a week.",0)];
+const R3=["A language exchange student lives with a {=host family|a host family} for two to four weeks.","Young people spend much of their time {=indoors} at school or at work.","Some cities offer day trips to nearby {=villages}.","On a city break, visitors go on cultural visits to {=museums}."];
+
+const NAMES={pic:"Vocab Ex 02: label the pictures",s3:"Vocab Ex 03: activities on holidays (writing)",o6:"Listening Ex 06: discuss (writing)",l8:"Listening Ex 08: why C? (writing)",l9:"Listening Ex 09: Part 2 (A, B or C)",g1:"G&V Ex 01: types of holidays",g2:"G&V Ex 02: table",g3:"G&V Ex 03: holiday activities",g4:"G&V Ex 04: adjectives",g5:"G&V Ex 05: conversation",r1:"Reading Q1–4: headings",r2:"Reading Q5–8: T / F / NG",r3:"Reading Q9–12: sentences"};
+let TABS=[{id:"words",t:"1 · Words",ex:["pic","s3"]},{id:"listen",t:"2 · 🎧 Listening",ex:["o6","l8","l9"]},{id:"gv",t:"3 · Grammar & Vocab",ex:["g1","g2","g3","g4","g5"]},{id:"read",t:"4 · 📖 IELTS Reading",ex:["r1","r2","r3"]},{id:"send",t:"🚀 Send",ex:[]}];
+/* MIRAÉ: каждое упражнение — отдельное задание для домашки */
+window.MIRAE_PARTS=TABS.filter(t=>t.ex.length).map(t=>({g:t.t.replace(/^\S+ · /,""),t:t.ex.map(e=>({k:"e:"+e,n:NAMES[e]}))}));
+const PICK=window.MIRAE_PICK||null;
+if(PICK){PICK.used=true;TABS.forEach(t=>t.ex=t.ex.filter(e=>PICK.has("e:"+e)));TABS=TABS.filter(t=>t.id==="send"||t.ex.length)}
+const show=e=>!PICK||PICK.has("e:"+e);
+const ALL_EX=()=>TABS.reduce((a,t)=>a.concat(t.ex),[]);
+
+/* ===== ENGINE ===== */
+let cur=TABS[0].id;
+function start(){const n=$("nameInput").value.trim();if(!n){$("nameInput").focus();return}
+  if(STATE.name&&STATE.name!==n)STATE={name:n,res:{}};STATE.name=n;save();
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("whoLine").textContent="Student: "+n;$("whoLine").classList.remove("hidden");go(cur)}
+function tabDone(t){return t.ex.length&&t.ex.every(e=>STATE.res[e])}
+function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button id="nb-${t.id}" class="${t.id===cur?"active":""} ${tabDone(t)?"done":""}" onclick="go('${t.id}')">${t.t}</button>`).join("");
+  const all=ALL_EX();$("pbar").style.width=(all.length?Math.round(100*all.filter(e=>STATE.res[e]).length/all.length):0)+"%";
+  const a=$("nb-"+cur);if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
+function go(id){cur=id;renderNav();scrollTo({top:0,behavior:"smooth"});$("pane").innerHTML="";
+  ({words:rWords,listen:rListen,gv:rGV,read:rRead,send:rSend})[id]();
+  const i=TABS.findIndex(t=>t.id===id),T=TABS[i];
+  if(T.ex.length)$("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" onclick="redo('${id}')">🔁 Сделать раздел заново</button></div>`);
+  if(i<TABS.length-1)$("pane").insertAdjacentHTML("beforeend",`<div class="actions" style="text-align:right"><button class="primary" style="background:var(--gold);color:var(--indigo)" onclick="go('${TABS[i+1].id}')">Next: ${TABS[i+1].t.replace(/^\S+ · /,"")} →</button></div>`)}
+function redo(id){if(!confirm("Начать этот раздел заново? Прежние ответы сотрутся."))return;TABS.find(t=>t.id===id).ex.forEach(e=>delete STATE.res[e]);save();go(id)}
+function card(h){$("pane").insertAdjacentHTML("beforeend",`<div class="card">${h}</div>`);return $("pane").lastElementChild}
+function setRes(id,r){STATE.res[id]=r;save();renderNav()}
+const EX={};
+const BTNS=id=>`<div class="actions"><button class="primary" onclick="chk('${id}')">Check</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`;
+/* sels: {answer} — выбор из списка bank; {a~b} — допустимы оба; {A|*B|C} — кнопки, * = верный (без * — проверяет учитель); {=word|alt} — вписать */
+function sels(id,items,host,bank,n0){const g=[];let h="";
+  items.forEach((t,i)=>{h+='<div class="q">'+(n0?`<span class="n">${n0+i}</span>`:"")+t.replace(/\{([^}]+)\}/g,(m,a)=>{const gid=id+"-g"+g.length;
+    if(a[0]=="="){g.push({a:a.slice(1).split("|")});return `<input type="text" class="gap" id="${gid}" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+    if(a.includes("|")){const o=a.split("|"),c=o.find(x=>x[0]=="*"),O=o.map(x=>x.replace(/^\*/,""));g.push({a:c?[c.slice(1)]:null});
+      return `<span class="ch" id="${gid}">${O.map(x=>`<button onclick="pick('${gid}',this)">${x}</button>`).join("")}</span>`}
+    g.push({a:a.split("~")});return `<select id="${gid}"><option value="">…</option>${bank.map(b=>`<option>${b}</option>`).join("")}</select>`})+"</div>"});
+  host.insertAdjacentHTML("beforeend",h+BTNS(id));EX[id]={g}}
+function pick(g,b){const s=$(g);s.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");s.dataset.v=b.textContent}
+const gv=e=>e.tagName=="SPAN"?(e.dataset.v||""):e.value;
+function chk(id){const D=EX[id];let ok=0,n=0;const wrong=[],lines=[];
+  D.g.forEach((x,i)=>{const e=$(id+"-g"+i),val=gv(e),f=e.nextElementSibling;if(f&&f.classList.contains("fix"))f.remove();
+    if(x.a){n++;const good=x.a.some(a=>norm(a)===norm(val));e.classList.remove("ok","bad");e.classList.add(good?"ok":"bad");
+      if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>b.classList.remove("right"));
+      if(good)ok++;else{wrong.push(`${i+1}) "${val||"—"}" (✓ ${x.a[0]})`);
+        if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>{if(norm(b.textContent)===norm(x.a[0]))b.classList.add("right")});
+        else e.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x.a[0])}</span>`)}}
+    else lines.push(`${i+1}) ${val||"—"}`)});
+  $(id+"-score").textContent=n?`Score: ${ok} / ${n}`+(ok===n?" 🔥":" · исправьте красные и нажмите Check ещё раз"):"Saved ✓ — your teacher will check your answers";
+  if(n){const H=(STATE.hist=STATE.hist||{}),a=(H[id]=H[id]||[]),p=a[a.length-1];
+    if(!p||p.s!==ok||p.w.join("|")!==wrong.join("|")){a.push({s:ok,t:n,w:wrong.slice()});if(a.length>12)a.splice(1,1)}}
+  D.done=1;setRes(id,{score:ok,total:n,wrong,lines})}
+/* opn: письменные ответы (обсуждение) — уходят учителю */
+function opn(id,prompts,host){host.insertAdjacentHTML("beforeend",prompts.map((p,i)=>`<div class="q"><span class="n">${i+1}</span>${p}<textarea id="${id}-t${i}" rows="2" placeholder="Write 2–3 sentences…"></textarea></div>`).join("")+
+  `<div class="actions"><button class="primary" onclick="saveOpen('${id}')">Save</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`);EX[id]={n:prompts.length}}
+function saveOpen(id){const lines=[];for(let i=0;i<EX[id].n;i++){const t=$(`${id}-t${i}`).value.trim();lines.push(`${i+1}) ${t||"—"}`)}
+  setRes(id,{score:0,total:0,wrong:[],lines});$(id+"-score").textContent="Saved ✓ — your teacher will read it"}
+const aud=(id,src)=>`<div class="player"><audio id="${id}" controls preload="metadata" src="${src}"></audio><div><button class="sm" onclick="$('${id}').currentTime=Math.max(0,$('${id}').currentTime-5)">⏪ 5 sec</button><button class="sm" onclick="$('${id}').playbackRate=.8">🐢 0.8×</button><button class="sm" onclick="$('${id}').playbackRate=1">1×</button></div><div class="warn hidden" id="${id}E">Аудио пока не загружено (${src}). Попросите преподавателя добавить файл.</div></div>`;
+
+/* ===== TABS ===== */
+function rWords(){
+  card(`<h2>1 · Words: holidays</h2><p class="muted">Прочитайте слова. 🔊 — послушать.</p>
+  <div class="sub">Types of holidays</div><div class="words">${wl(TYPES)}</div>
+  <div class="sub">Holiday activities (pictures 1–12, p.49)</div><div class="words">${wl(ACTS)}</div>
+  <div class="sub">Adjectives</div><div class="words">${wl(ADJ)}</div>`);
+  if(show("pic"))sels("pic",PIC,card(`<div class="step">Vocabulary · Ex 02</div><h2>Label the pictures</h2><p>Label the pictures with the holiday activities.</p><p class="muted">Картинки 1–12 — на стр. 49 учебника; здесь вместо них эмодзи.</p>`),srt(ACTS.map(x=>x[1])));
+  if(show("s3"))opn("s3",S3,card(`<div class="step">Vocabulary · Ex 03</div><h2>Discuss in pairs</h2><p>In pairs, discuss which holiday activities from Exercise 2 you can do on the different types of holidays in Exercise 1. Then write your ideas.</p>`));
+}
+function rListen(){
+  if(show("o6"))opn("o6",["Which holiday from Exercise 4 would you <b>most</b> like to go on? Which is the most interesting to you? Why?","Which holiday from Exercise 4 would you <b>not</b> like to go on? Why?"],card(`<div class="step">Ex 06</div><h2>In pairs, discuss the questions</h2><p class="muted">Exercise 4 — на предыдущей странице учебника. Обсудите с партнёром, потом напишите ответы.</p>`));
+  card(`<div class="step">Ex 07</div><h2>🎧 Listening: interview task</h2>
+  <p>You are going to listen to a radio interview with a student called <b>Anna</b>, who has recently taken part in a summer cultural exchange programme. First, look at the example question and the answer options, and read the Bullet Box. Then, listen to <b>Part 1</b> of the interview.</p>${aud("a1","track06.mp3")}
+  <div class="q"><b>0</b> Why did Anna decide to go on a language exchange programme in Spain?<br>A She is good at sports.<br>B She studies Spanish and not French.<br>C She wanted to go somewhere new.<br><b>Answer: C</b></div>
+  <div class="tip"><b>Bullet box.</b> In some Listening exam tasks, you may be asked to listen to an interview. You should:<ul><li>identify the key words in the question or statement.</li><li>identify key words in the three multiple-choice options. You may hear all the key words but only one answers the question or completes the statement.</li><li>remember that you may also not hear the exact words that you see in the question or options.</li></ul></div>`);
+  if(show("l8"))opn("l8",["Why is C the correct answer in Exercise 7?"],card(`<div class="step">Ex 08</div><h2>Read Part 1 and the highlighted parts</h2><p>Now, read Part 1 of the interview and the highlighted parts. In pairs, discuss why C is the correct answer in Exercise 7.</p>
+  <div class="story" style="font-size:16px">Well, <span class="hl">students can travel to France or Spain on a language exchange</span>, or to the USA on a sports or music exchange. I didn't go to the USA because <span class="hl">I'm not very good at sports</span>. However, <span class="hl">I study French and Spanish at school</span>, so I had two options. <span class="hl">I've been to France before, so I decided to go to Spain instead.</span></div>`));
+  if(show("l9"))sels("l9",L9,card(`<div class="step">Ex 09</div><h2>🎧 Part 2 of the interview</h2><p>Listen to Part 2 of the radio interview and answer the questions. For each question, choose the correct answer, A, B or C.</p>${aud("a2","track07.mp3")}<p class="muted">Слушайте 2 раза. Ответы проверит преподаватель.</p>`));
+  const ALT={a1:"Track_06.mp3",a2:"Track_07.mp3"};
+  ["a1","a2"].forEach(i=>{const a=$(i);if(a)a.addEventListener("error",()=>{if(!a.dataset.alt){a.dataset.alt=1;a.src=ALT[i];a.load()}else $(i+"E").classList.remove("hidden")})});
+}
+function rGV(){
+  card(`<h2>3 · Grammar &amp; Vocabulary</h2><p class="muted">Unit 04. Выбирайте ответы из списков — после проверки видно, где ошибка.</p>`);
+  if(show("g1"))sels("g1",G1,card(`<div class="step">Ex 01</div><h2>Types of holidays</h2><p>Complete the sentences using the types of holidays in the box.</p><p>${T5.map(x=>`<span class="pill">${x}</span>`).join("")}</p>`),T5,1);
+  if(show("g2"))sels("g2",G2,card(`<div class="step">Ex 02</div><h2>Complete the table</h2><p>Complete the table using the holiday activities in the box: which holiday is each activity for?</p><div class="tip" style="font-size:14px">Некоторые занятия подходят к двум видам отдыха — засчитываются оба варианта; сверьте с ключом учебника.</div>`),["city break","adventure holiday","beach holiday","language exchange"]);
+  if(show("g3"))sels("g3",G3,card(`<div class="step">Ex 03</div><h2>Holiday activities</h2><p>Complete the sentences using the holiday activities in the box.</p>`),srt(G3B),1);
+  if(show("g4"))sels("g4",G4,card(`<div class="step">Ex 04</div><h2>Adjectives</h2><p>Complete the sentences using the words in the box.</p><p>${srt(G4B).map(x=>`<span class="pill">${x}</span>`).join("")}</p>`),srt(G4B),1);
+  if(show("g5"))sels("g5",G5,card(`<div class="step">Ex 05</div><h2>Read the conversation</h2><p>Read the conversation and choose the correct answer.</p>`));
+}
+function rRead(){
+  card(`<h2>4 · 📖 IELTS Academic Reading</h2><p class="muted">12 questions · около 10 минут. Сначала быстро прочитайте текст, потом отвечайте.</p><div class="story">${TEXT}</div>`);
+  if(show("r1"))sels("r1",R1,card(`<div class="step">Questions 1–4</div><h2>Matching headings</h2><p>The text has four paragraphs, <b>A–D</b>. Choose the correct heading for each paragraph from the list of headings below.</p>
+  <div class="tip"><b>List of headings</b><br><b>i</b> Short trips to see city sights<br><b>ii</b> Learning a language with a local family<br><b>iii</b> Travellers want more than a rest<br><b>iv</b> Active holidays for young people<br><b>v</b> The history of the beach resort<br><b>vi</b> Why holiday prices are rising</div>`),["i","ii","iii","iv","v","vi"],1);
+  if(show("r2"))sels("r2",R2,card(`<div class="step">Questions 5–8</div><h2>TRUE / FALSE / NOT GIVEN</h2><p>Do the statements agree with the information in the text?</p><div class="tip" style="font-size:14px"><b>TRUE</b> — в тексте то же самое · <b>FALSE</b> — в тексте наоборот · <b>NOT GIVEN</b> — в тексте об этом нет информации.</div>`),null,5);
+  if(show("r3"))sels("r3",R3,card(`<div class="step">Questions 9–12</div><h2>Sentence completion</h2><p>Complete the sentences. Write <b>NO MORE THAN TWO WORDS</b> from the text for each answer.</p>`),null,9);
+}
+function rSend(){
+  const rows=ALL_EX().map(k=>{const r=STATE.res[k];return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?(r.total?`<b>${r.score} / ${r.total}</b>`:"✍️ saved"):'<span class="muted">not done</span>'}</td></tr>`}).join("");
+  card(`<h2>🚀 Send to your teacher</h2><table class="res">${rows}</table>
+  <div class="actions"><button class="primary" onclick="sendResults(null,this)">Send all results 📩</button><button class="sm" onclick="if(confirm('Start again from zero?')){STATE={name:STATE.name,res:{},hist:STATE.hist};save();go(TABS[0].id)}">Reset</button></div><div class="feedback" id="sendFb"></div>`);
+}
+function rep(ids){let t=`🏖 <b>${TITLE}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`,tot=0,max=0,fin=0;
+  ids.forEach(k=>{const r=STATE.res[k];if(!r){t+=`\n▫️ ${NAMES[k]}: —`;return}
+    if(r.total){const H=(STATE.hist||{})[k]||[],a=H[0]||{s:r.score,t:r.total,w:r.wrong},z=H[H.length-1]||a;
+      tot+=a.s;fin+=z.s;max+=a.t;
+      t+=`\n${z.s===z.t?"✅":"🔸"} <b>${NAMES[k]}: ${z.s}/${z.t}</b>`+(H.length>1?` · с 1-й попытки ${a.s}/${a.t} · попыток: ${H.length}`:"");
+      const bad=H.filter(h=>h.w.length);
+      (bad.length?bad:[a]).filter(h=>h.w.length).slice(0,5).forEach(h=>{if(H.length>1)t+=`\n   ✗ попытка ${H.indexOf(h)+1} (${h.s}/${h.t}):`;h.w.forEach(w=>t+=`\n   • ${esc(w)}`)});
+      if(bad.length>5)t+=`\n   … ещё ошибочных попыток: ${bad.length-5}`}
+    else t+=`\n✍️ <b>${NAMES[k]}</b> (проверить вручную)`;
+    (r.lines||[]).forEach(w=>t+=`\n   ${esc(w)}`)});
+  if(max)t+=`\n\n<b>Total с 1-й попытки: ${tot}/${max}</b>`+(fin!==tot?` · после исправлений: ${fin}/${max}`:"");return t}
+function chunks(text){const out=[];let c="";text.split("\n").forEach(l=>{if((c+"\n"+l).length>3800){out.push(c);c=l}else c=c?c+"\n"+l:l});if(c)out.push(c);return out}
+async function sendResults(ids,btn){const all=!ids;ids=ids||ALL_EX();const fb=$(all?"sendFb":ids[0]+"-fb"),text=rep(ids);
+  if(btn)btn.disabled=true;fb.textContent="Sending…";
+  try{for(const part of chunks(text)){const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})});const j=await r.json();if(!j.ok)throw new Error(j.description)}
+    fb.textContent="✅ Sent! Well done!"}
+  catch(e){fb.innerHTML="Couldn't send ("+esc(e.message)+"). Copy the text and send it to your teacher:<textarea readonly style='min-height:150px'>"+esc(plain(text))+"</textarea>"}
+  if(btn)btn.disabled=false}
+
+load();if(STATE.name)$("nameInput").value=STATE.name;
+$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+if(window.MIRAE&&MIRAE.user){$("nameInput").value=MIRAE.user;start()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearTimeout(liveTm);saveLive()}});
+addEventListener("pagehide",()=>saveLive());
+</script>
+</body>
+</html>
