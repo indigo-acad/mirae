@@ -39,3 +39,7 @@ KR.assistant={
 };
 KR.assistant.sync();
 })();
+
+/* Сохранение незаконченных занятий (js/sess.js). Подгружается отсюда, потому что assistant.js уже есть на страницах
+   «Слова» и «Упражнения»; при случае лучше подключить обычным тегом <script src="js/sess.js"> в words.html и practice.html. */
+(function(){if(window.KR&&KR.sess)return;var s=document.createElement("script"),b=(document.currentScript&&document.currentScript.src||"").replace(/assistant\.js.*$/,"");s.src=b+"sess.js?v=1";s.async=false;(document.head||document.documentElement).appendChild(s)})();
