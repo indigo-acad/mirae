@@ -77,6 +77,7 @@ function clear(name){
   o[name]={t:Date.now(),x:1};writeAll(o);schedule(true);note();
 }
 KR.sess={get:get,set:set,clear:clear,sync:sync};
+setTimeout(note,0);   // страницы, которые ждали KR.sess (блок «Практика»), перерисуют «Продолжить»
 
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){if(dirty){clearTimeout(timer);timer=0;sync()}}   // ушли со страницы: отправляем, что накопилось
