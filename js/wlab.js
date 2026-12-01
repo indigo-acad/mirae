@@ -29,6 +29,29 @@ var GEN=(window.CONFIG||{}).GEN_URL||((window.CONFIG||{}).SUPABASE_URL?window.CO
 var KEY=function(){return "kr_lab:"+(KR.user()||"")};
 var L=load(),RUN=null;   // RUN — открытое занятие из сгенерированных (или диктант)
 
+/* ---------- незаконченное занятие: не слетает при закрытии и переходит на другое устройство (KR.sess, js/sess.js) ---------- */
+var SESS="lab",SKIP={list:1,busy:1,busy2:1,err:1,err2:1,tok:1,playing:1,listen:1,wait:1},runTm=0;
+function runSave(){
+  clearTimeout(runTm);var r=RUN;if(!r||!KR.sess)return;
+  if(r.logged){KR.sess.clear(SESS);return}                          // всё отвечено и записано в журнал: занятие закончено
+  if(r.busy||r.err||r.k==="week")return;
+  var d={};Object.keys(r).forEach(function(k){if(!SKIP[k])d[k]=r[k]});
+  KR.sess.set(SESS,{v:1,k:r.k,lang:LG(),base:BASE(),ids:(r.list||[]).map(function(c){return c.id}),d:d,title:(r.d||{}).title||""});
+}
+function runSaveSoon(){clearTimeout(runTm);runTm=setTimeout(runSave,800)}
+var KIND={listen:"Аудирование",read:"Чтение",exam:"Как на экзамене",write:"Письмо",trans:"Перевод",dict:"Диктант",talk:"Разговор"};
+function resumeCard(){
+  var r=KR.sess&&KR.sess.get(SESS);if(!r||!r.d||!KIND[r.k])return "";
+  return '<div class="lab-resume" style="margin:0 0 14px"><p><b>Незаконченное занятие</b><br><span class="muted">'+KIND[r.k]+(r.title?" · "+esc(r.title):"")+(KR.LANGS[r.lang]?" · "+esc(KR.LANGS[r.lang].name):"")+'</span></p>'+
+    '<div class="fin-acts"><button type="button" class="btn pri" data-lab="resume">Продолжить</button><button type="button" data-lab="dropsess">Не нужно</button></div></div>';
+}
+function runResume(){
+  var r=KR.sess&&KR.sess.get(SESS);if(!r||!r.d||!KIND[r.k])return;
+  if(KR.LANGS[r.lang]){L.l=r.lang;if(r.base){L.base=Object.assign({},L.base);L.base[r.lang]=r.base}save()}
+  RUN=Object.assign({ans:{},w:{}},r.d,{k:r.k,list:(r.ids||[]).map(function(id){return V.get(id)}).filter(Boolean)});
+  drawRun();
+}
+
 function load(){var d={l:"",dir:"both",gl:[],sc:["today"],n:20,lf:"podcast",ll:"s",rf:"story",rl:"s",ex:"",sec:"",ws:"s",base:{},topic:""};
   try{var x=JSON.parse(localStorage.getItem("kr_lab:"+(KR.user()||""))||"null");if(x)Object.keys(d).forEach(function(k){if(x[k]!==undefined)d[k]=x[k]})}catch(e){}return d}
 function save(){try{localStorage.setItem(KEY(),JSON.stringify(L))}catch(e){}}
@@ -110,7 +133,7 @@ function draw(){
   if(RUN)return drawRun();
   var l=LG(),ls=langs(),all=words(true),pick=all.slice(0,L.n||20),studied=pick.filter(function(c){return c.st}).length,lv=level(),ex=curEx();
   var wk=weekStats();
-  var h='<div class="tb-h"><h3 id="lab-h">'+ic("sliders",20)+'Практика</h3></div>'+
+  var h='<div class="tb-h"><h3 id="lab-h">'+ic("sliders",20)+'Практика</h3></div>'+resumeCard()+
     '<button type="button" class="lab-week" data-lab="week">'+ic("cal",18)+'<span><b>Итог недели</b><small class="muted">'+wk.days+' '+plural(wk.days,"день","дня","дней")+' занятий · '+wk.ans+' ответов'+(wk.ans?' · '+wk.acc+'% верно':'')+'</small></span>'+ic("arrow",16)+'</button>'+'<p class="muted tb-sub">Собери занятие сам: язык, направление, слова — и что делать. Тексты и задания подстраиваются под уровень: <b>'+esc(lv)+'</b> · <button type="button" class="linkish" data-x="cx-cfg">сменить</button></p>';
   if(ls.length>1)h+='<div class="lab-row"><span class="lab-k">Язык</span><div class="opts">'+ls.map(function(x){return chip("data-ll",x,esc(KR.LANGS[x].name),x===l)}).join("")+'</div></div>';
   h+='<div class="lab-row"><span class="lab-k">Перевод и подсказки</span><div class="opts">'+bases().map(function(b){return chip("data-lb",b,BN[b],BASE()===b)}).join("")+'</div><span class="muted">'+(BASE()==="ru"?"":esc(KR.LANGS[LG()].name)+" через "+BNI[BASE()])+'</span></div>';
@@ -167,7 +190,7 @@ function go(k){
     if(k==="talk"){RUN.h=d.first?[{r:"P",s:d.first.s,t:d.first.t}]:[];RUN.reached=[];drawRun();if(d.first)KR.say(d.first.s,LG());return}drawRun()},
     function(e){if(!RUN||RUN.k!==k)return;RUN.busy=false;RUN.err=e.message;drawRun()});
 }
-function back(){KR.hush();RUN=null;draw();var b=$("#lab");if(b)b.scrollIntoView({block:"start"})}
+function back(){KR.hush();RUN=null;if(KR.sess)KR.sess.clear(SESS);draw();var b=$("#lab");if(b)b.scrollIntoView({block:"start"})}
 
 /* ---------- открытое занятие ---------- */
 function head(t){return '<div class="play-top"><span class="tag">'+t+'</span><span class="muted">'+esc(KR.LANGS[LG()].name)+' · '+esc(level())+(BASE()!=="ru"?' · через '+BNI[BASE()]:"")+'</span><button type="button" class="round" data-lab="back" aria-label="К выбору">'+ic("x",16)+'</button></div>'}
@@ -178,7 +201,7 @@ function drawRun(){
   if(r.busy)h+='<p class="muted lab-wait">'+ic("spark",18)+' Готовлю задание под уровень '+esc(level())+'…</p>';
   else if(r.err)h+='<p class="msg bad">'+esc(r.err)+'</p><div class="fin-acts"><button type="button" class="btn pri" data-lab="'+r.k+'">Ещё раз</button><button type="button" data-lab="back">К выбору</button></div>';
   else h+=({listen:vListen,read:vRead,exam:vExam,write:vWrite,trans:vTrans,dict:vDict,talk:vTalk,week:vWeek})[r.k](r);
-  box.innerHTML=h;
+  box.innerHTML=h;runSave();
 }
 /* вопросы с вариантами: общий вид для аудио, чтения, экзамена */
 function qs(list,pre){
@@ -450,6 +473,8 @@ document.addEventListener("click",function(e){
   if(d.wk)return wCheck(d.wk);
   if(d.wsend)return wSend(d.wsend);
   var k=d.lab;if(!k)return;
+  if(k==="resume")return runResume();
+  if(k==="dropsess"){if(KR.sess)KR.sess.clear(SESS);return draw()}
   if(k==="back")return back();
   if(k==="tsend")return talkSend();
   if(k==="tmic")return talkMic();
@@ -477,16 +502,18 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("input",function(e){
   var t=e.target;if(!t.closest||!t.closest("#lab"))return;
-  if(t.dataset.wt&&RUN&&RUN.w){var w=RUN.w[t.dataset.wt]||(RUN.w[t.dataset.wt]={text:"",hint:0});w.text=t.value;var box=document.querySelector('[data-wc="'+t.dataset.wt+'"]');if(box){var tmp=document.createElement("div");tmp.innerHTML=writeBox(wTask(t.dataset.wt),t.dataset.wt);var nb=tmp.querySelector(".lab-check");if(nb)box.innerHTML=nb.innerHTML}
+  if(t.dataset.tr!==undefined&&RUN&&RUN.k==="trans"){RUN.tv=RUN.tv||{};RUN.tv[t.dataset.tr]=t.value;runSaveSoon()}
+  if(t.dataset.wt&&RUN&&RUN.w){var w=RUN.w[t.dataset.wt]||(RUN.w[t.dataset.wt]={text:"",hint:0});w.text=t.value;runSaveSoon();var box=document.querySelector('[data-wc="'+t.dataset.wt+'"]');if(box){var tmp=document.createElement("div");tmp.innerHTML=writeBox(wTask(t.dataset.wt),t.dataset.wt);var nb=tmp.querySelector(".lab-check");if(nb)box.innerHTML=nb.innerHTML}
     var sb=document.querySelector('[data-wsend="'+t.dataset.wt+'"]');if(sb&&!w.sent)sb.disabled=!w.text.trim()}
 });
-document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.cl){var p=t.dataset.cl.split(":"),w=RUN.w[p[0]];w.cl=w.cl||{};w.cl[p[1]]=t.checked}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.cl){var p=t.dataset.cl.split(":"),w=RUN.w[p[0]];w.cl=w.cl||{};w.cl[p[1]]=t.checked;runSaveSoon()}});
 document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.ltopic!==undefined){L.topic=t.value.trim().slice(0,120);save()}});
 document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&!e.shiftKey&&e.target&&e.target.id==="ttin"){e.preventDefault();return talkSend()}
   if(e.key!=="Enter"||!RUN||RUN.k!=="dict")return;var id=e.target&&e.target.id;
   if(id==="ldin"){e.preventDefault();dCheck()}else if(id==="ltin"){e.preventDefault();var x=RUN.items[RUN.i];x.tv=e.target.value;x.stage="d";drawRun();var nb=$('[data-lab="dnext"]');if(nb)nb.focus()}
 });
+document.addEventListener("kr-sess",function(){if(!RUN)draw()});   // занятие подтянулось с другого устройства
 KR.lab={draw:function(){if(!RUN)draw()},go:go};
 /* «Слова»: ?lab=train | pod — пришли из «Практики», запускаем выбранное */
 if(ONW){var q=new URLSearchParams(location.search).get("lab");
