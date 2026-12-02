@@ -46,7 +46,7 @@ function errText(x){
   return 'Не получилось сохранить. Проверьте связь и попробуйте ещё раз.';
 }
 function curSet(){return sets.filter(function(s){return s.id===cur})[0]||null}
-function wordLine(w){return '<b'+(w.lang==='ko'?' class="ko"':'')+' lang="'+esc(w.lang)+'">'+esc(w.word)+'</b>'+(w.pos?' <span class="muted">'+esc(W2.POS[w.pos]||w.pos)+'</span>':'')+(w.sense?' <span class="muted">«'+esc(w.sense)+'»</span>':'')+
+function wordLine(w){return '<b'+(w.lang==='ko'?' class="ko"':'')+' lang="'+esc(w.lang)+'">'+esc(w.word)+'</b>'+(w.hanja?' <span class="ko muted" lang="zh-Hant">'+esc(w.hanja)+'</span>':'')+(w.pos?' <span class="muted">'+esc(W2.POS[w.pos]||w.pos)+'</span>':'')+(w.sense?' <span class="muted">«'+esc(w.sense)+'»</span>':'')+
   '<div class="muted">'+esc((w.tr_ru||[]).join('; ')||'без перевода')+'</div>'}
 
 async function boot(){
@@ -232,7 +232,7 @@ async function impAdd(b){
         catch(x){if(!/exists/.test(x.message||''))throw x;var m=await lookUp(s.lang,it);if(!m)throw x;it.id=m.id}
       }else if(it.st==='fill'){
         var o=it.match,card={id:o.id,lang:o.lang,word:o.word,pos:o.pos||'',sense:o.sense||'',level:o.level||'',tr_ru:it.tr,tr_ko:o.tr_ko||[],ipa_uk:o.ipa_uk||'',ipa_us:o.ipa_us||'',
-          examples:(o.examples||[]).length?o.examples:(it.ex?[it.ex]:[]),explanation:o.explanation||'',synonyms:o.synonyms||[],image:o.image||'',topics:o.topics||[]};
+          examples:(o.examples||[]).length?o.examples:(it.ex?[it.ex]:[]),explanation:o.explanation||'',synonyms:o.synonyms||[],image:o.image||'',topics:o.topics||[],hanja:o.hanja||''};
         await KR.api('teacher_word_save',{p_word:card});it.id=o.id;filled++;
       }else it.id=it.match.id;
     }catch(x){bad.push(it.word)}
@@ -270,6 +270,8 @@ function drawForm(){
     '<label class="field" for="wf-pos">Часть речи</label><select id="wf-pos" name="pos"><option value="">не указана</option>'+Object.keys(W2.POS).map(function(k){return '<option value="'+k+'"'+(w.pos===k?' selected':'')+'>'+W2.POS[k]+'</option>'}).join('')+'</select>'+
     f('sense','Значение',w.sense,'maxlength="80" placeholder="например: лёгкий (по весу)" aria-describedby="wf-sense-h"')+
     '<p class="hint" id="wf-sense-h">Нужно, если у слова несколько значений одной части речи: light «лёгкий» и light «светлый» — разные карточки.</p>'+
+    (en?'':f('hanja','Ханча (한자)',w.hanja||'','maxlength="20" lang="zh-Hant" placeholder="например: 人口" aria-describedby="wf-hanja-h"')+
+      '<p class="hint" id="wf-hanja-h">Знаки слова. Ученик увидит их в карточке, а на знак с данными письма сможет нажать и потренировать порядок черт. Омонимы (사과 «яблоко» и «извинение») — отдельные карточки с разным «Значением».</p>')+
     f('level','Уровень',w.level,'maxlength="20" list="levels"')+
     t('tr_ru','Перевод на русский',(w.tr_ru||[]).join('\n'),'Каждый вариант с новой строки.','rows="3"')+
     (en?t('tr_ko','Перевод на корейский',(w.tr_ko||[]).join('\n'),'','rows="2" lang="ko"')+
@@ -288,7 +290,7 @@ function readForm(){
   var w=form.w,lang=w.students>0?w.lang:g('lang');
   return {id:w.id||'',lang:lang,word:g('word').trim(),pos:g('pos'),sense:g('sense').trim(),level:g('level').trim(),tr_ru:W2.lines(g('tr_ru')),
     tr_ko:lang==='en'?W2.lines(g('tr_ko')):[],ipa_uk:lang==='en'?g('ipa_uk').trim():'',ipa_us:lang==='en'?g('ipa_us').trim():'',
-    examples:W2.exParse(g('examples')),explanation:g('explanation').trim(),synonyms:W2.commas(g('synonyms')),topics:W2.commas(g('topics')),image:g('image').trim()};
+    examples:W2.exParse(g('examples')),explanation:g('explanation').trim(),synonyms:W2.commas(g('synonyms')),topics:W2.commas(g('topics')),image:g('image').trim(),hanja:lang==='ko'?g('hanja').trim():''};
 }
 function preview(){var e=$('#wprev'),w=readForm();if(e&&w)e.innerHTML=W2.card(w,null)}
 function openForm(w,ctx){form={w:w,ctx:ctx};draw();var e=$('#wform');if(e){e.scrollIntoView({block:'start'});var i=e.querySelector(w.id?'#wf-tr_ru':'#wf-word');if(i)i.focus()}}
