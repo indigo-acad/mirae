@@ -111,6 +111,14 @@ window.MATERIALS=[
   "level": ""
  },
  {
+  "id": "en-hw-standup-tenses",
+  "section": "english",
+  "kind": "homework",
+  "title": "Homework · Narrative tenses through stand-up (Malik Elassal)",
+  "path": "materials/english/en-hw-standup-tenses/",
+  "level": "B1+/B2"
+ },
+ {
   "id": "en-test-places",
   "section": "english",
   "kind": "test",
