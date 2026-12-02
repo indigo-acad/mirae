@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ханча · письмо · MIRAÉ</title>
+<meta name="theme-color" content="#0B1535">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display+SC:wght@400;700&family=Jost:wght@400;500;600;700&family=Comforter+Brush&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+<div id="topbar"></div>
+<header class="band"><div class="in"><small>Ханча</small><h1>Письмо ханчи</h1><p>Показ порядка черт, обводка по контуру и письмо по памяти. Открой знак по ссылке: hanzi.html?c=人</p></div></header>
+<main>
+  <div class="card"><div id="hz"></div></div>
+  <p class="muted" style="text-align:center">Контуры: Make Me a Hanzi (Arphic Public License). Анимация: Hanzi Writer (MIT).</p>
+</main>
+<script src="js/config.js"></script><script src="js/common.js?v=8"></script>
+<script src="data/hanzi-data.js"></script><script src="js/vendor/hanzi-writer/hanzi-writer.min.js"></script><script src="js/hanzi.js"></script>
+<script>
+(function(){
+  try{if(window.KR){KR.theme('ko');KR.topbar('practice')}}catch(e){}
+  var SPEC={"chars": [{"c": "人", "h": "사람 인", "ru": "человек"}, {"c": "三", "h": "석 삼", "ru": "три"}, {"c": "十", "h": "열 십", "ru": "десять"}, {"c": "口", "h": "입 구", "ru": "рот"}, {"c": "大", "h": "큰 대", "ru": "большой"}, {"c": "小", "h": "작을 소", "ru": "малый"}, {"c": "中", "h": "가운데 중", "ru": "середина"}, {"c": "日", "h": "날 일", "ru": "день, солнце"}, {"c": "月", "h": "달 월", "ru": "луна, месяц"}, {"c": "子", "h": "아들 자", "ru": "сын, ребёнок"}, {"c": "水", "h": "물 수", "ru": "вода"}, {"c": "火", "h": "불 화", "ru": "огонь"}]},KEY='kr_hanzi_free',S={};
+  try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var q=new URLSearchParams(location.search).get('c'),start=0;
+  SPEC.chars.forEach(function(x,i){if(x.c===q)start=i});
+  KRHanzi.mount(document.getElementById('hz'),SPEC,{start:start,state:S,save:function(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}});
+})();
+</script>
+</body>
+</html>

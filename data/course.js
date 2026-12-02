@@ -27,6 +27,12 @@ window.COURSE4 = {
     { no: "🎬", tag: "Видео · 슈취타 EP.5 · 4", title: "신청곡과 시그니처", id: "sw5-l4", scene: "Шуга и Табло вспоминают, как появились «신청곡» и «새벽에» — и как в треке потерялся тег «슈가!»." }
   ]
 };
+window.COURSE5 = {
+  id: "hanja", title: "한자 · Ханча", subtitle: "Курс ханчи",
+  lessons: [
+    { no: 1, tag: "한자 · 1 · 人", title: "人 · человек и первые 12 знаков", id: "h1-ren" }
+  ]
+};
 window.PRACTICE_TOPICS = [
   { id: "p12-jiyo-1", lesson: 12, title: "-지요: формы и времена", desc: "Основа + -지요, прошедшее и будущее время", ready: true },
   { id: null, lesson: 12, title: "Вопросительные слова с -지요", desc: "누구, 언제, 어디, 얼마…", ready: false },
