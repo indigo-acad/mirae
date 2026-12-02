@@ -47,7 +47,8 @@ let blocks=[];          // все блоки страницы по порядк�
 /* Урок из двух частей: «Теория» (объяснения, слова, примеры) и «Отработка» (упражнения и задания «поговорить»),
    часть раздела определяет KR.part (js/common.js). Раздел «Домашнее задание» в уроке не показывается: домашку задаёт
    преподаватель. Доп. упражнения (L.back) и домашка (L.hw) показываются одним списком. */
-const partOf=s=>window.KR&&KR.part?KR.part(s):"theory";
+let PREVIEW=false;   // lesson.html?l=…&preview=hw: преподаватель видит скрытый раздел «Домашнее задание», ученик — нет
+const partOf=s=>{const p=window.KR&&KR.part?KR.part(s):"theory";return p==="hw"&&PREVIEW?"practice":p};
 let SECS=[],SPLIT=false,PART="theory";
 const EXT=["fill","choice","build","match","order","sort"];   // упражнения с проверкой (кнопка «Проверить»)
 const OWN=EXT.concat(["write","speak"]);   // блоки со своей строкой внизу (без «Отметить пройденным»)
@@ -57,6 +58,7 @@ function setup(lid,lesson){
   LANG=L.lang||"ko";
   VOC=window.KR&&KR.vocab&&!L.back&&!L.hw?KR.vocab:null;
   PV=window.KR&&KR.vocab||null;
+  PREVIEW=!L.hw&&Q.get("preview")==="hw"&&!!(window.KR&&KR.ctx&&KR.ctx.teacher);
   SECS=L.hw?L.sections:L.sections.filter(s=>partOf(s)!=="hw");
   blocks=[];SECS.forEach(s=>{const pt=partOf(s);s.blocks.forEach((b,i)=>{b._key=s.id+"-"+i;b._part=pt;blocks.push(b)})});
   SPLIT=!L.stages&&!L.back&&!L.hw&&blocks.some(b=>b._part==="theory")&&blocks.some(b=>b._part==="practice");
