@@ -14,7 +14,7 @@
 <div id="topbar"></div>
 <header class="band course-hero"><div class="in"><small id="sub"></small><h1 id="ct"></h1><p id="cp"></p><div id="cta" class="hero-cta"></div></div></header>
 <main class="course"><div id="list"></div></main>
-<script src="data/course.js"></script><script src="data/materials.js?v=2"></script><script src="data/hangul.js"></script><script src="data/clt-a1.js"></script><script src="data/l12-jiyo.js"></script><script src="data/l11-adaju.js"></script><script src="data/l10-banmal.js"></script><script src="data/v2-invite.js?v=1"></script><script src="data/q2a-yuki.js"></script><script src="data/r2a-review2.js"></script><script src="data/sw5-l4.js"></script><script src="data/l3-pidong.js?v=3"></script><script src="data/p12-jiyo-1.js"></script><script src="js/config.js"></script><script src="js/common.js?v=8"></script><script src="js/assistant.js"></script>
+<script src="data/course.js"></script><script src="data/materials.js?v=2"></script><script src="data/hangul.js"></script><script src="data/clt-a1.js"></script><script src="data/l12-jiyo.js"></script><script src="data/h1-ren.js"></script><script src="data/l11-adaju.js"></script><script src="data/l10-banmal.js"></script><script src="data/v2-invite.js?v=1"></script><script src="data/q2a-yuki.js"></script><script src="data/r2a-review2.js"></script><script src="data/sw5-l4.js"></script><script src="data/l3-pidong.js?v=3"></script><script src="data/p12-jiyo-1.js"></script><script src="js/config.js"></script><script src="js/common.js?v=8"></script><script src="js/assistant.js"></script>
 <script>
 /* Программа показана как путь: части и главы на одной линии. Раздел зависит от языка (переключатель в шапке).
    Корейский: уроки 서울대 한국어+ с прогрессом по блокам. Английский: материалы программы из каталога,
@@ -60,6 +60,7 @@ function programKo(){
   if(C3&&C3.lessons.some(function(l){return KR.can('lesson-'+l.id)}))parts.splice(C0&&parts[0].t==='한글'?1:0,0,{t:'CLT · A1',items:C3.lessons.map(function(l){return ch(Object.assign({ru:true},l))})});
   if(C2)parts.push({t:C2.title.split(' · ')[1]||'',ko:true,items:C2.lessons.map(ch)});
   var C4=window.COURSE4; if(C4)parts.push({t:C4.title.split(' · ')[1]||'',ko:true,items:C4.lessons.map(ch)});
+  var C5=window.COURSE5; if(C5)parts.push({t:C5.title.split(' · ')[1]||'',ko:true,items:C5.lessons.map(ch)});
   return {sub:C.subtitle,title:C2?C.title.split(' · ')[0]:C.title,ko:true,note:'Основной курс идёт по учебнику, методику потом настроим под себя',unit:'блоков',parts:parts};
 }
 // Английский: курсы из window.EN_COURSES (data/materials.js) идут отдельными частями, по полю course у материала;

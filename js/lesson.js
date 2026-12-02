@@ -101,8 +101,16 @@ function render(){
   h+="</main>";
   document.body.innerHTML=h;
   if(window.KR){KR.theme(LANG);KR.onLang=()=>{location.href=L.hw?"cabinet.html":"course.html"};KR.topbar(L.hw?"cabinet":L.back?"practice":"course");if(KR.assistant)KR.assistant.sync()}
-  drawNav();wire();refresh();vocabInit();if(L.hw)hwWords();
+  drawNav();wire();refresh();vocabInit();mountHanzi();if(L.hw)hwWords();
   if(!L.hw&&!L.back)hwHere();
+}
+// письмо ханчи внутри урока: состояние знаков хранится в P[ключ блока].hz, блок закрывается, когда все знаки написаны по памяти
+function mountHanzi(){
+  if(!window.KRHanzi)return;
+  document.querySelectorAll(".hz[data-hz]").forEach(el=>{
+    const k=el.dataset.hz,b=blocks.find(x=>x._key===k);if(!b)return;
+    KRHanzi.mount(el,b,{state:(P[k]&&P[k].hz)||{},save:s=>{P[k]=P[k]||{};P[k].hz=s;save()},done:()=>{P[k]=P[k]||{};if(!P[k].done){P[k].done=true;save();refresh()}}})
+  })
 }
 // тест по словам урока (test.html): ученик проверяет себя, преподаватель проводит его на уроке
 function testCard(){
@@ -296,6 +304,8 @@ function block(b){
     const ord=sortOrder(b);
     h+=`<p class="muted">${esc(b.instr||"Перетаскивай карточки, пока история не сложится: сверху — то, что было раньше.")}</p><ol class="srt" data-srt="${b._key}">`+
       ord.map((j,pos)=>`<li class="srt-it" data-j="${j}"><span class="srt-h" aria-hidden="true">⠿</span><span class="srt-n">${pos+1}</span><span class="ko srt-q">${esc(b.items[j].q)}</span><span class="srt-mv"><button type="button" class="icb" data-smv="-1" aria-label="Выше">↑</button><button type="button" class="icb" data-smv="1" aria-label="Ниже">↓</button></span></li>`).join("")+`</ol>`+doneRow(b);
+  }else if(b.type==="hanzi"){   // письмо ханчи: показ, обводка, по памяти (js/hanzi.js); b.chars [{c, h, ru}]
+    h+=`<p class="muted">${esc(b.instr||"")}</p><div class="hz" data-hz="${b._key}"></div>`+doneRow(b);
   }else if(b.type==="talk"){
     h+=`<p class="muted">${esc(b.instr)}</p>`+b.prompts.map(p=>`<div class="line"><div class="kolg ko">${esc(p)} ${sayBtn(p)}</div></div>`).join("");
   }else if(b.type==="wtest"){   // тест по словам внутри домашки: проходится на test.html, результат пишется сюда

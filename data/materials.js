@@ -527,6 +527,14 @@ window.MATERIALS=[
   "level": "дошкольник"
  },
  {
+  "id": "lesson-h1-ren",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 1 · 人 · человек и первые 12 знаков",
+  "path": "lesson.html?l=h1-ren",
+  "level": "ханча"
+ },
+ {
   "id": "lesson-l12-jiyo",
   "section": "course",
   "kind": "lesson",
