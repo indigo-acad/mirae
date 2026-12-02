@@ -53,6 +53,9 @@ function card(i,c){
   if(col.length)h+='<div class="wc-sec"><h4>Устойчивые выражения</h4>'+col.map(function(x){
     return '<div class="wc-ex"><p'+lk+'>'+esc(x.s)+sayBtn(x.s,l,'Послушать выражение')+'</p>'+(x.t?'<p class="muted">'+esc(x.t)+'</p>':'')+'</div>'}).join('')+'</div>';
   if(i.explanation)h+='<div class="wc-sec"><h4>Объяснение</h4><p>'+esc(i.explanation)+'</p></div>';
+  var hj=ko?(i.hanja||(window.HANJA_WORDS&&HANJA_WORDS[w])||''):'',hzl=false;   // ханча: знаки слова, у знаков с данными письма — ссылка на hanzi.html
+  if(hj){var hzs=Array.from(hj).map(function(z){var ok=window.HANZI_DATA&&HANZI_DATA[z];if(ok)hzl=true;return ok?'<a class="chip ko" lang="zh-Hant" href="hanzi.html?c='+encodeURIComponent(z)+'" aria-label="Потренировать письмо: '+esc(z)+'">'+esc(z)+'</a>':'<span class="chip ko" lang="zh-Hant">'+esc(z)+'</span>'}).join('');
+    h+='<div class="wc-sec"><h4>Ханча</h4><p class="chips">'+hzs+'</p>'+(hzl?'<p class="muted">Нажми на знак: покажем порядок черт, обводку и письмо по памяти.</p>':'')+'</div>'}
   if(ex.length)h+='<div class="wc-sec"><h4>'+(ex.length>1?'Примеры':'Пример')+'</h4>'+ex.slice(0,5).map(function(x){
     return '<div class="wc-ex"><p'+lk+'>'+esc(x.s)+sayBtn(x.s,l,'Послушать пример')+'</p>'+(x.t?'<p class="muted">'+esc(x.t)+'</p>':'')+'</div>'}).join('')+'</div>';
   if(syn.length)h+='<div class="wc-sec"><h4>Синонимы</h4><p class="chips">'+syn.map(function(s){return chip(s,ko?'ko':'')}).join('')+'</p></div>';
