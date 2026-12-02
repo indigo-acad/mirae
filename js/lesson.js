@@ -249,7 +249,7 @@ function block(b){
       const v=(P[b._key]&&P[b._key].v&&P[b._key].v[i])||"";
       const parts=it.q.split("___");
       const br=t=>esc(t).replace(/\n/g,"<br>");
-      return `<div class="ex${it.q.indexOf("\n")>=0?" dlg":""}" data-i="${i}"><span class="q ko">${br(parts[0])}<input class="ans ko" data-b="${b._key}" data-i="${i}" value="${esc(v)}" aria-label="Ответ ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">${br(parts[1]||"")}</span><span class="fb" id="fb-${b._key}-${i}"></span></div>`}).join("")+doneRow(b);
+      return `<div class="ex${it.q.indexOf("\n")>=0?" dlg":""}" data-i="${i}"><span class="q ko">${br(parts[0])}<input class="ans ko" data-b="${b._key}" data-i="${i}" value="${esc(v)}" aria-label="Ответ ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">${br(parts[1]||"")}</span><span class="fb" id="fb-${b._key}-${i}"></span>${it.tip?`<details class="wr-hint"><summary>${ic("spark",14)} Подсказка</summary><div>${esc(it.tip).replace(/\n/g,"<br>")}</div></details>`:""}</div>`}).join("")+doneRow(b);
   }else if(b.type==="choice"&&Array.isArray(b.story)){   // текст с выбором прямо в строке: story[i] — текст перед пропуском i, последний — хвост
     h+=`<p class="muted">${esc(b.instr)}</p><div class="reading ko">`+b.items.map((it,i)=>{
       const sel=(P[b._key]&&P[b._key].v&&P[b._key].v[i])||"";
