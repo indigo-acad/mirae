@@ -12,7 +12,8 @@
    Блок живёт во вкладке «Упражнения» (practice.html, раздел «Практика»). Упражнения, тест и подкаст по словам
    открывают «Слова» (words.html?lab=train | pod): там этот же файл берёт сохранённый выбор (kr_lab) и сразу запускает занятие.
    Тексты, аудирование и экзамен можно сохранить в кабинет (ключ ls состояния ученика), отправить результат преподавателю
-   или, у преподавателя, задать на дом (урок из библиотеки + teacher_hw_save).
+   или, у преподавателя, задать на дом (урок из библиотеки + teacher_hw_save). Так же — письмо, перевод, диктант и разговор:
+   в домашке разговор превращается в сцену и письменные реплики по целям (сам чат с собеседником остаётся в «Практике»).
    На странице «Слова» файл ничего не рисует, а пользуется её функциями (start, podStart, exOf …). */
 (function(){
 "use strict";
@@ -122,7 +123,7 @@ function canSend(){return !!KR.user()&&!(KR.ctx&&KR.ctx.teacher)}
    поэтому видны на любом устройстве. Преподаватель вместо этого задаёт набор на дом: вопросы превращаются в блоки
    библиотеки и урок lib-N (teacher_lib_save, teacher_liblesson_save), дальше обычная домашка (teacher_hw_save):
    ученик делает её в lesson.html?hw=…, сдаёт, и баллы с ошибками видны в панели преподавателя. Новый SQL не нужен. */
-var SAVABLE={listen:1,read:1,exam:1},SAVE_MAX=10,PRACTICE=["fill","choice","build","match","order","talk","write","speak"];
+var SAVABLE={listen:1,read:1,exam:1,write:1,trans:1,dict:1,talk:1},RSEND={listen:1,read:1,exam:1,trans:1,dict:1},SAVE_MAX=10,PRACTICE=["fill","choice","build","match","order","talk","write","speak"];
 var SVK=function(){return "kr_labsaved:"+(KR.user()||"")};
 function svAll(){try{var a=JSON.parse(localStorage.getItem(SVK())||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
 function svList(){return svAll().filter(function(x){return x&&!x.x&&x.d&&KIND[x.k]}).sort(function(a,b){return (b.u||0)-(a.u||0)}).slice(0,SAVE_MAX)}
@@ -132,18 +133,32 @@ function svWrite(a){
   try{localStorage.setItem(SVK(),JSON.stringify(live.concat(dead)))}catch(e){}
   KR.push();
 }
+function titleOf(r){
+  var d=r.d||{},n;if(d.title)return String(d.title).slice(0,120);
+  if(r.k==="write")return String(d.task||d.prompt||"").slice(0,60);
+  if(r.k==="trans"){n=(d.items||[]).length;return n+" "+plural(n,"предложение","предложения","предложений")}
+  if(r.k==="dict"){n=(r.items||[]).length;return n+" "+plural(n,"предложение","предложения","предложений")}
+  return "";
+}
+function hasRun(r){return !!r&&(r.k==="dict"?(r.items||[]).length>0:!!r.d)}
+function svData(r){return r.k==="dict"?{items:r.items.map(function(x){return {s:x.s,t:x.t||"",id:x.id||null}})}:r.d}
 function svSave(){
-  var r=RUN;if(!r||!r.d||!SAVABLE[r.k]||!KR.user())return false;
+  var r=RUN;if(!hasRun(r)||!SAVABLE[r.k]||!KR.user())return false;
   var a=svAll(),it=r.svId&&a.filter(function(x){return x.id===r.svId})[0];
   var rec={id:it?it.id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:it?it.t:Date.now(),u:Date.now(),k:r.k,lang:LG(),base:BASE(),level:level(),
-    title:String((r.d||{}).title||"").slice(0,120),d:JSON.parse(JSON.stringify(r.d))};
+    title:titleOf(r),d:JSON.parse(JSON.stringify(svData(r)))};
   if(JSON.stringify(rec).length>30000)return false;
   a=a.filter(function(x){return x.id!==rec.id});a.push(rec);svWrite(a);r.svId=rec.id;r.svErr=0;return true;
 }
 function svOpen(id){
   var it=svList().filter(function(x){return x.id===id})[0];if(!it)return;
   if(KR.LANGS[it.lang]){L.l=it.lang;if(it.base){L.base=Object.assign({},L.base);L.base[it.lang]=it.base}save()}
-  RUN={k:it.k,d:JSON.parse(JSON.stringify(it.d)),ans:{},w:{},list:[],svId:it.id};drawRun();
+  var d=JSON.parse(JSON.stringify(it.d)),r={k:it.k,ans:{},w:{},list:[],svId:it.id};
+  if(it.k==="dict")Object.assign(r,{items:(d.items||[]).map(function(x){return {s:x.s,t:x.t||"",id:x.id&&V.get(x.id)?x.id:null}}),i:0});
+  else if(it.k==="talk")Object.assign(r,{d:d,h:d.first?[{r:"P",s:d.first.s,t:d.first.t}]:[],reached:[]});
+  else r.d=d;
+  RUN=r;drawRun();
+  if(it.k==="talk"&&d.first)KR.say(d.first.s,LG());
 }
 function svDel(id){svWrite(svAll().map(function(x){return x.id===id?{id:id,x:1,u:Date.now()}:x}))}
 function savedCard(){
@@ -154,30 +169,33 @@ function savedCard(){
 }
 /* что ученик ответил в тексте или экзамене: для отправки результата преподавателю */
 function summ(){
-  var r=RUN,d=r.d||{},qa=[],total=0;
+  var r=RUN,d=r.d||{},qa=[],total=0,it;
   if(r.k==="exam"){(d.tasks||[]).forEach(function(t,i){if(t.type==="write")return;total++;var a=r.ans["e"+i];if(a===undefined)return;var nm=t.q||("Задание "+(i+1));
     if((t.opts||[]).length)qa.push({q:nm,ok:a===+t.a,y:t.opts[a],r:t.opts[+t.a]});else qa.push({q:nm,ok:!!a.ok,y:a.v,r:t.a})})}
+  else if(r.k==="trans"){it=d.items||[];total=it.length;(r.res||[]).forEach(function(v,i){if(it[i])qa.push({q:it[i].t,ok:v.v==="ok",y:(r.tv||{})[i],r:it[i].s})})}
+  else if(r.k==="dict"){total=(r.items||[]).length;(r.items||[]).forEach(function(x){if(x.ok!==undefined)qa.push({q:x.t||x.s,ok:!!x.ok,y:x.v,r:x.s})})}
   else{(d.questions||[]).forEach(function(q,i){total++;var a=r.ans["q"+i];if(a===undefined)return;qa.push({q:q.q,ok:a===+q.a,y:(q.opts||[])[a],r:(q.opts||[])[+q.a]})})}
   return {qa:qa,total:total};
 }
 async function rSend(){
-  var r=RUN;if(!r||!r.d||r.snd==="busy"||r.snd==="ok")return;var s=summ();if(!s.qa.length)return;
+  var r=RUN;if(!r||!hasRun(r)||r.snd==="busy"||r.snd==="ok")return;var s=summ();if(!s.qa.length)return;
   r.snd="busy";drawRun();
   var ok=s.qa.filter(function(x){return x.ok}).length,
     t="Верно: "+ok+" из "+s.total+(s.qa.length<s.total?" (отвечено "+s.qa.length+")":"")+"\nЯзык и уровень: "+KR.LANGS[LG()].name+" · "+level();
   s.qa.filter(function(x){return !x.ok}).slice(0,12).forEach(function(x){
     t+="\n✗ "+String(x.q||"").slice(0,120)+" — ответ ученика: "+String(x.y==null?"":x.y).slice(0,80)+"; верно: "+String(x.r==null?"":x.r).slice(0,80)});
-  var res=await toTeacher(KIND[r.k]+" · "+String((r.d||{}).title||"").slice(0,100),t);
+  var res=await toTeacher(KIND[r.k]+" · "+titleOf(r).slice(0,100),t);
   r.snd=res?"ok":"fail";if(RUN===r)drawRun();
 }
 /* вопросы набора → блоки урока (вид блоков библиотеки, js/library.js) */
 function hwBlocks(){
-  var r=RUN,d=r.d||{},k=r.k,lg=LG(),cl=lg==="ko"?' class="ko" lang="ko"':' lang="'+lg+'"',bl=[],ttl=String(d.title||"").slice(0,100);
+  var r=RUN,d=r.d||{},k=r.k,lg=LG(),cl=lg==="ko"?' class="ko" lang="ko"':' lang="'+lg+'"',bl=[],ttl=titleOf(r).slice(0,100);
   var items=function(list){return (list||[]).filter(function(q){return q&&q.q&&(q.opts||[]).length>1&&q.opts[+q.a]!==undefined}).map(function(q){
     return {q:String(q.q),opts:q.opts.map(String),a:String(q.opts[+q.a])}})};
   var choice=function(list){var it=items(list);if(it.length)bl.push({type:"choice",title:"Вопросы",instr:"Выбери правильный ответ.",items:it})};
-  var audio=function(lines,t){return {type:"text",title:t,html:'<p class="muted">Послушай запись: нажимай кнопки по порядку. Текст скрыт.</p><div class="lab-audio">'+(lines||[]).map(function(ln,i){
-    return '<button type="button" class="say" data-say="'+esc(ln.s)+'" aria-label="Реплика '+(i+1)+'">▶ '+(i+1)+'</button>'}).join(" ")+'</div>'}};
+  var play=function(s,n){return '<button type="button" class="say" data-say="'+esc(s)+'" aria-label="Реплика '+n+'">▶ '+n+'</button>'};
+  var audio=function(lines,t,note){return {type:"text",title:t,html:'<p class="muted">'+esc(note||"Послушай запись: нажимай кнопки по порядку. Текст скрыт.")+'</p><div class="lab-audio">'+(lines||[]).map(function(ln,i){return play(ln.s,i+1)}).join(" ")+'</div>'}};
+  var lst=function(a){return (a||[]).map(function(x){return "• "+x}).join("\n")};
   if(k==="read"){
     bl.push({type:"text",title:ttl||"Текст",html:'<h4'+cl+'>'+esc(ttl)+'</h4>'+(d.paras||[]).map(function(p){return '<p'+cl+'>'+esc(p.s)+'</p>'}).join("")});
     if((d.glossary||[]).length)bl.push({type:"words",title:"Словарик",items:d.glossary.map(function(g){return [String(g.w),String(g.t||"")]})});
@@ -194,6 +212,25 @@ function hwBlocks(){
       if((t.opts||[]).length)choice([t]);
       else if(t.q&&t.a!=null)bl.push({type:"fill",title:"Задание "+n,instr:"Впиши ответ.",items:[{q:String(t.q)+" ___",a:[String(t.a)]}]});
     });
+  }else if(k==="write"){
+    var ins=[];if(d.grammar)ins.push("Грамматика: "+d.grammar);if((d.must||[]).length)ins.push("используй слова: "+d.must.join(", "));if(+d.min)ins.push("объём: от "+d.min+" "+unit());
+    var hs=[];if((d.checklist||[]).length)hs.push("Чек-лист:\n"+lst(d.checklist));if((d.hints||[]).length)hs.push("Подсказки:\n"+lst(d.hints));
+    if((d.phrases||[]).length)hs.push("Полезные фразы:\n"+lst(d.phrases.map(function(p){return p.s+(p.t?" — "+p.t:"")})));if(d.start)hs.push("Можно начать так: "+d.start);
+    bl.push({type:"write",title:ttl||"Письмо",instr:ins.length?ins.join("; ").replace(/^./,function(c0){return c0.toUpperCase()})+".":"Напиши ответ.",prompts:[String(d.task||d.prompt||"")],hints:[hs.join("\n\n")],rows:6});
+  }else if(k==="trans"){
+    var tr=(d.items||[]).filter(function(x){return x&&x.t&&x.s});
+    if(tr.length)bl.push({type:"write",title:"Перевод",instr:"Переведи с языка «"+BNI[BASE()]+"» на "+(lg==="ko"?"корейский":"английский")+". После сохранения появится образец.",prompts:tr.map(function(x){return String(x.t)}),model:tr.map(function(x){return String(x.s)}),rows:2});
+  }else if(k==="dict"){
+    var ds=(r.items||[]).filter(function(x){return x&&x.s});
+    if(ds.length){bl.push(audio(ds,"Диктант","Послушай каждое предложение, нажимая кнопки по порядку, и запиши его ниже."));
+      bl.push({type:"fill",title:"Диктант",instr:"Запиши предложения, которые услышал. Пробелы и знаки . , ? ! не важны.",items:ds.map(function(x,i){return {q:(i+1)+". ___",a:[String(x.s)]}})})}
+  }else if(k==="talk"){
+    var gl=(d.goals||[]).map(String);
+    bl.push({type:"text",title:ttl||"Разговор",html:'<p>'+esc(d.scene||"")+'</p>'+(d.partner?'<p class="muted">Собеседник: '+esc(d.partner)+'</p>':"")+
+      (d.first&&d.first.s?'<p'+cl+'>'+esc(d.first.s)+' '+play(d.first.s,1)+'</p>'+(d.first.t?'<p class="muted">'+esc(d.first.t)+'</p>':""):"")});
+    var ph=(d.phrases||[]).length?"Полезные фразы:\n"+lst(d.phrases.map(function(p){return p.s+(p.t?" — "+p.t:"")})):"";
+    bl.push({type:"write",title:"Твои реплики",instr:"Собеседник начал разговор. Напиши, что ты скажешь, чтобы выполнить каждую цель.",
+      prompts:gl.length?gl.map(function(g){return "Цель: "+g}):["Ответь собеседнику одной-двумя репликами."],hints:(gl.length?gl:[""]).map(function(_,i){return i?"":ph}),rows:2});
   }
   return bl.slice(0,60);
 }
@@ -217,7 +254,7 @@ async function hwGo(){
   if(!s.sel){s.err="Выбери ученика.";return drawRun()}
   s.busy=true;drawRun();
   try{
-    var title=(KIND[r.k]+" · "+String((r.d||{}).title||"")).slice(0,200);
+    var title=(KIND[r.k]+" · "+titleOf(r)).slice(0,200);
     if(!s.les){   // урок собираем один раз: тот же набор можно задать нескольким ученикам
       var bl=hwBlocks();if(!bl.length)throw new Error("В этом задании нет вопросов, которые можно задать.");
       var th=[],pr=[];
@@ -241,9 +278,9 @@ async function hwGo(){
   s.busy=false;if(RUN===r)drawRun();
 }
 function actsRow(){
-  var r=RUN;if(!r||!r.d||!SAVABLE[r.k]||!KR.user())return "";
+  var r=RUN;if(!hasRun(r)||!SAVABLE[r.k]||!KR.user())return "";
   if(KR.ctx&&KR.ctx.teacher)return '<div class="fin-acts"><button type="button" class="btn" data-lab="hwopen">'+ic("home",16)+'Задать на дом</button></div>'+hwPanel();
-  var n=summ().qa.length,h='<div class="fin-acts"><button type="button" class="btn" data-lab="svsave"'+(r.svId?" disabled":"")+'>'+(r.svId?"Сохранено ✓":"Сохранить в кабинет")+'</button>'+
+  var n=RSEND[r.k]?summ().qa.length:0,h='<div class="fin-acts"><button type="button" class="btn" data-lab="svsave"'+(r.svId?" disabled":"")+'>'+(r.svId?"Сохранено ✓":"Сохранить в кабинет")+'</button>'+
     (n?'<button type="button" class="btn" data-lab="rsend"'+(r.snd==="busy"||r.snd==="ok"?" disabled":"")+'>'+(r.snd==="ok"?"Отправлено ✓":r.snd==="busy"?"Отправляю…":"Отправить результат преподавателю")+'</button>':"")+'</div>';
   if(r.svErr)h+='<p class="msg bad">Задание слишком большое, чтобы сохранить.</p>';
   if(r.snd==="fail")h+='<p class="msg bad">Не получилось отправить. Проверь связь и попробуй ещё раз.</p>';
@@ -462,13 +499,14 @@ function vDict(r){
   if(r.i>=r.items.length){var ok=r.items.filter(function(x){return x.ok}).length;
     if(!r.logged){r.logged=1;logLab("dict",ok,r.items.length)}
     return '<div class="fin"><h3>Диктант закончен</h3><p class="muted">Записано верно: '+ok+' из '+r.items.length+'.</p>'+r.items.map(function(x){return '<p'+L2()+'>'+(x.ok?"✓ ":"✗ ")+esc(x.s)+'<br><small class="muted">'+esc(x.t)+'</small></p>'}).join("")+
-      '<div class="fin-acts"><button type="button" class="btn pri" data-lab="dict">Ещё раз</button><button type="button" data-lab="dgen">Новые предложения</button><button type="button" data-lab="back">К выбору</button></div></div>';}
+      actsRow()+'<div class="fin-acts"><button type="button" class="btn pri" data-lab="dict">Ещё раз</button><button type="button" data-lab="dgen">Новые предложения</button><button type="button" data-lab="back">К выбору</button></div></div>';}
   var x=r.items[r.i],st=x.stage||"w";
   var h='<p class="muted">Предложение '+(r.i+1)+' из '+r.items.length+'. Послушай и запиши, потом переведи на русский.</p><div class="tb-more"><button type="button" class="btn pri" data-lab="dsay">'+ic("play",16)+'Слушать</button><button type="button" data-lab="dslow">Медленно</button></div>';
   h+='<div class="lab-in"><input class="name"'+L2()+' id="ldin" autocomplete="off" value="'+esc(x.v||"")+'"'+(st!=="w"?" disabled":"")+'>'+(st==="w"?'<button type="button" data-lab="dchk">Проверить</button>':"")+'</div>';
   if(st!=="w")h+='<p class="'+(x.ok?"ok":"bad")+'">'+(x.ok?(x.typo?"Почти верно: ":"Верно: "):"Правильно: ")+'<span'+L2()+'>'+esc(x.s)+'</span></p>';
   if(st==="t"||st==="d"){h+='<p>Переведи ('+BNI[BASE()]+'):</p><div class="lab-in"><input class="name" id="ltin" value="'+esc(x.tv||"")+'"'+(st==="d"?" disabled":"")+'>'+(st==="t"?'<button type="button" data-lab="tchk">Сравнить</button>':"")+'</div>'}
   if(st==="d")h+='<p class="muted">Перевод: '+esc(x.t||"—")+'</p><div class="tb-more"><button type="button" class="btn pri" data-lab="dnext">Дальше'+ic("arrow",16)+'</button></div>';
+  if(r.i===0&&!x.stage)h+=actsRow();
   return h;
 }
 function dSay(rate){var x=RUN.items[RUN.i];if(x)KR.say(x.s,LG(),rate?{rate:rate}:undefined)}
@@ -503,7 +541,7 @@ function vTalk(r){
     (can?'<button type="button" class="say mic'+(r.listen?" on":"")+'" data-lab="tmic" aria-label="Сказать">'+ic("mic",16)+'</button>':"")+'<button type="button" class="btn pri" data-lab="tsend"'+(r.wait?" disabled":"")+'>Ответить</button></div>'+
     (r.msg?'<p class="muted">'+esc(r.msg)+'</p>':"")+(r.err?'<p class="msg bad">'+esc(r.err)+'</p>':"")+
     '<div class="tb-more">'+((d.phrases||[]).length?'<button type="button" data-lab="tph">'+(r.ph?"Скрыть фразы":"Полезные фразы")+'</button>':"")+
-    '<button type="button"'+(h.filter(function(m){return m.r==="S"}).length?' class="btn pri"':"")+' data-lab="tend"'+(r.wait||!h.some(function(m){return m.r==="S"})?" disabled":"")+'>'+(r.done?"Цели выполнены — получить оценку":"Закончить и получить оценку")+'</button></div>';
+    '<button type="button"'+(h.filter(function(m){return m.r==="S"}).length?' class="btn pri"':"")+' data-lab="tend"'+(r.wait||!h.some(function(m){return m.r==="S"})?" disabled":"")+'>'+(r.done?"Цели выполнены — получить оценку":"Закончить и получить оценку")+'</button></div>'+actsRow();
   return o;
 }
 function hist(r){return (r.h||[]).slice(-16).map(function(m){return {who:m.r,s:m.s}})}
