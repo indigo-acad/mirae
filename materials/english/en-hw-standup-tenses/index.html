@@ -57,6 +57,21 @@ body.t-watch nav{position:static}
 .kn input{margin-right:5px}
 .bank{margin:6px 0 10px}
 .bk{display:inline-block;background:#eef3ff;color:var(--accent);padding:3px 11px;border-radius:99px;margin:2px 5px 2px 0;font-size:14px}
+.chapters{display:none;flex-direction:column;gap:4px;margin-top:10px}
+.chap{text-align:left;margin:0;padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.chap .tc{display:inline-block;min-width:40px;color:var(--accent);font-weight:700}
+/* компьютер: видео и главы слева, задания справа; на телефоне остаётся компактный закреплённый вариант */
+@media(min-width:1000px){
+ body.t-watch .wrap{max-width:1180px}
+ #tab-watch{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;gap:0 22px;align-items:start}
+ #tab-watch>*{grid-column:2}
+ #tab-watch>.vbox{grid-column:1;grid-row:1 / span 30;position:sticky;top:44px;display:block;padding:0;background:none;box-shadow:none;max-height:calc(100vh - 56px);overflow-y:auto}
+ #tab-watch .vbox.pin #player{max-width:none}
+ #tab-watch .vbox .mp-note{display:block}
+ #tab-watch .vbox .mp-btns{display:flex}
+ #tab-watch .vbox .vtools{display:none}
+ #tab-watch .chapters{display:flex}
+}
 </style>
 </head>
 <body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
@@ -84,12 +99,13 @@ body.t-watch nav{position:static}
     <div class="vbox pin" id="vbox">
       <div id="player"></div>
       <div class="vtools"><select id="jump" onchange="jump(this)"><option value="">Jump to chapter…</option></select><button class="chip pb" id="pinBtn" onclick="pin()">📌 Unpin video</button></div>
+      <div class="chapters" id="chapters"></div>
     </div>
     <div class="card">
       <h3>🎬 Watch, then listen and fill</h3>
       <p><b>Step 1.</b> Watch the whole set <b>once</b>, without writing anything. Just enjoy the stories and notice what happened first, what was going on in the background and what the main event was.</p>
       <button class="primary" id="watchedBtn" onclick="watched()">I’ve watched it once ✓</button>
-      <p style="margin-top:12px"><b>Step 2.</b> Now do the clips below. The video stays pinned at the top while you scroll (the 📌 button unpins it). Use the “Jump to chapter” menu or the “Play this clip” buttons to find a clip, pause as often as you like and write the verb forms Malik <b>actually says</b>. The sentences <b>summarise</b> each story; the verb in brackets is the base verb. Can’t remember the rule? Press 💡 for a reminder.</p>
+      <p style="margin-top:12px"><b>Step 2.</b> Now do the clips below. The video stays in view: on a computer it is on the left with a list of chapters, on a phone it is pinned at the top (the 📌 button unpins it). Use the chapter list (or the “Jump to chapter” menu on a phone) or the “Play this clip” buttons to find a clip, pause as often as you like and write the verb forms Malik <b>actually says</b>. The sentences <b>summarise</b> each story; the verb in brackets is the base verb. Can’t remember the rule? Press 💡 for a reminder.</p>
       <p class="muted">Red = not quite: listen again or use 💡, fix it and press Check again.</p>
       <p class="muted">Content note: strong language, religion and politics (family history in Lebanon, celebrities). Tell your teacher if you would rather skip a part.</p>
     </div>
@@ -427,6 +443,7 @@ function progress(){document.querySelectorAll("nav [data-tab]").forEach(b=>b.cla
 function init(){
   if(window.MIRAE_PLAYER)MIRAE_PLAYER.mount($("player"),{file:VIDEO.file||undefined,alt:VIDEO.alt||undefined,yt:VIDEO.yt||undefined,hint:"If the video does not load, tell your teacher."});
   $("jump").innerHTML='<option value="">Jump to chapter…</option>'+CHAPTERS.map(c=>'<option value="'+c[1]+'">'+fmt(c[1])+" "+esc(c[0])+'</option>').join("");
+  $("chapters").innerHTML=CHAPTERS.map(c=>'<button class="chap" onclick="seek('+c[1]+')"><span class="tc">'+fmt(c[1])+"</span> "+esc(c[0])+'</button>').join("");
   let pinned=true;try{pinned=localStorage.getItem("hw_standup_pin")!=="0"}catch(e){}
   setPin(pinned);
   ["watch","words","practice"].forEach(t=>{let bonus=false,h="";EX.filter(e=>e.tab===t).forEach(ex=>{if(ex.opt&&!bonus){bonus=true;h+='<p class="muted" style="margin:18px 4px 0">Bonus clips: only if you want more practice.</p>'}h+=renderEx(ex)});$("exs-"+t).innerHTML=h});
