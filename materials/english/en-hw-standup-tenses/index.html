@@ -37,10 +37,15 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
 .chk label{display:block;margin:4px 0}
 @media(max-width:560px){input.gap{width:120px}}
 .vbox{margin:0 0 4px}
-.vbox.pin{position:sticky;top:0;z-index:8;background:var(--bg);padding:6px 0 4px;box-shadow:0 6px 8px -8px #00000055}
-.vbox.pin .mp-vid{max-height:36vh}
 .vtools{display:flex;gap:6px;align-items:center;margin-top:6px}
-.chips{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;flex:1;padding-bottom:2px}
+.vtools select{flex:1;min-width:0;padding:6px 8px;font-size:14px}
+.vbox.pin{position:sticky;top:0;z-index:8;background:var(--bg);display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px;padding:6px 0 6px;box-shadow:0 6px 8px -8px #00000066}
+.vbox.pin #player{flex:0 0 50%;max-width:320px;min-width:0}
+.vbox.pin .mp-box{margin-top:0}
+.vbox.pin .mp-note,.vbox.pin .mp-btns{display:none}
+.vbox.pin .vtools{flex:1;min-width:0;flex-direction:column;align-items:stretch;margin-top:0;padding-top:34px}
+.vbox.pin .vtools .chip{margin:0;text-align:center}
+@media(max-height:480px){.vbox.pin{position:static}}
 .chip{font:inherit;font-size:13px;padding:4px 10px;border-radius:99px;background:#e6e9f0;border:0;cursor:pointer;margin:0;flex:none}
 .chip.pb{background:#eef3ff;color:var(--accent);margin-left:8px}
 body.t-watch nav{position:static}
@@ -78,13 +83,13 @@ body.t-watch nav{position:static}
   <section id="tab-watch">
     <div class="vbox pin" id="vbox">
       <div id="player"></div>
-      <div class="vtools"><div class="chips" id="chips"></div><button class="chip pb" id="pinBtn" onclick="pin()">📌 Pinned</button></div>
+      <div class="vtools"><select id="jump" onchange="jump(this)"><option value="">Jump to chapter…</option></select><button class="chip pb" id="pinBtn" onclick="pin()">📌 Unpin video</button></div>
     </div>
     <div class="card">
       <h3>🎬 Watch, then listen and fill</h3>
       <p><b>Step 1.</b> Watch the whole set <b>once</b>, without writing anything. Just enjoy the stories and notice what happened first, what was going on in the background and what the main event was.</p>
       <button class="primary" id="watchedBtn" onclick="watched()">I’ve watched it once ✓</button>
-      <p style="margin-top:12px"><b>Step 2.</b> Now do the clips below. The video stays pinned at the top while you scroll (the 📌 button unpins it). Use the buttons to jump to a clip, pause as often as you like and write the verb forms Malik <b>actually says</b>. The sentences <b>summarise</b> each story; the verb in brackets is the base verb. Can’t remember the rule? Press 💡 for a reminder.</p>
+      <p style="margin-top:12px"><b>Step 2.</b> Now do the clips below. The video stays pinned at the top while you scroll (the 📌 button unpins it). Use the “Jump to chapter” menu or the “Play this clip” buttons to find a clip, pause as often as you like and write the verb forms Malik <b>actually says</b>. The sentences <b>summarise</b> each story; the verb in brackets is the base verb. Can’t remember the rule? Press 💡 for a reminder.</p>
       <p class="muted">Red = not quite: listen again or use 💡, fix it and press Check again.</p>
       <p class="muted">Content note: strong language, religion and politics (family history in Lebanon, celebrities). Tell your teacher if you would rather skip a part.</p>
     </div>
@@ -322,7 +327,8 @@ function seek(sec){
   const f=document.querySelector("#player iframe");
   if(f&&/youtube/.test(f.src)&&VIDEO.yt&&VIDEO.yt.id)f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(VIDEO.yt.id)+"?start="+sec+"&autoplay=1&rel=0";
 }
-function setPin(on){$("vbox").classList.toggle("pin",on);$("pinBtn").textContent=on?"📌 Pinned":"📌 Pin video"}
+function setPin(on){$("vbox").classList.toggle("pin",on);$("pinBtn").textContent=on?"📌 Unpin video":"📌 Pin video"}
+function jump(sel){if(sel.value!=="")seek(+sel.value);sel.value=""}
 function pin(){const on=!$("vbox").classList.contains("pin");setPin(on);try{localStorage.setItem("hw_standup_pin",on?"1":"0")}catch(e){}}
 
 /* ---- упражнения с пропусками ---- */
@@ -420,7 +426,7 @@ function progress(){document.querySelectorAll("nav [data-tab]").forEach(b=>b.cla
 
 function init(){
   if(window.MIRAE_PLAYER)MIRAE_PLAYER.mount($("player"),{file:VIDEO.file||undefined,alt:VIDEO.alt||undefined,yt:VIDEO.yt||undefined,hint:"If the video does not load, tell your teacher."});
-  $("chips").innerHTML=CHAPTERS.map(c=>'<button class="chip" onclick="seek('+c[1]+')">'+fmt(c[1])+" "+esc(c[0])+'</button>').join("");
+  $("jump").innerHTML='<option value="">Jump to chapter…</option>'+CHAPTERS.map(c=>'<option value="'+c[1]+'">'+fmt(c[1])+" "+esc(c[0])+'</option>').join("");
   let pinned=true;try{pinned=localStorage.getItem("hw_standup_pin")!=="0"}catch(e){}
   setPin(pinned);
   ["watch","words","practice"].forEach(t=>{let bonus=false,h="";EX.filter(e=>e.tab===t).forEach(ex=>{if(ex.opt&&!bonus){bonus=true;h+='<p class="muted" style="margin:18px 4px 0">Bonus clips: only if you want more practice.</p>'}h+=renderEx(ex)});$("exs-"+t).innerHTML=h});
