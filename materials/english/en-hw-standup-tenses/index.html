@@ -36,6 +36,22 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
 .mp-vid{max-width:100%}
 .chk label{display:block;margin:4px 0}
 @media(max-width:560px){input.gap{width:120px}}
+.vbox{margin:0 0 4px}
+.vbox.pin{position:sticky;top:0;z-index:8;background:var(--bg);padding:6px 0 4px;box-shadow:0 6px 8px -8px #00000055}
+.vbox.pin .mp-vid{max-height:36vh}
+.vtools{display:flex;gap:6px;align-items:center;margin-top:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;flex:1;padding-bottom:2px}
+.chip{font:inherit;font-size:13px;padding:4px 10px;border-radius:99px;background:#e6e9f0;border:0;cursor:pointer;margin:0;flex:none}
+.chip.pb{background:#eef3ff;color:var(--accent);margin-left:8px}
+body.t-watch nav{position:static}
+.note{background:#fff8e6;border-left:4px solid #e8b931;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+.wd{padding:10px 0;border-bottom:1px dashed var(--line)}
+.wd:last-child{border-bottom:0}
+.wd b{font-size:17px}.wd .ru{color:var(--muted);font-size:14px}.wd .ex{font-style:italic;font-size:15px;margin-top:2px}
+.kn{display:inline-block;font-size:13px;color:var(--muted);margin-top:3px}
+.kn input{margin-right:5px}
+.bank{margin:6px 0 10px}
+.bk{display:inline-block;background:#eef3ff;color:var(--accent);padding:3px 11px;border-radius:99px;margin:2px 5px 2px 0;font-size:14px}
 </style>
 </head>
 <body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
@@ -44,6 +60,7 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
 <div id="login" class="card">
   <h2>📒 Homework</h2>
   <p class="muted">Narrative tenses through stand-up comedy · Malik Elassal, “Woke Flat Earthers” (12:45) · B1+/B2</p>
+  <p id="noSite" class="note hidden">⚠️ You are not logged in to MIRAÉ, so your teacher will <b>not</b> see your answers automatically. Open this homework from your cabinet (the “← MIRAÉ” button, top left).</p>
   <p>What’s your name?</p>
   <input type="text" id="nameInput" placeholder="Your name" autocomplete="off" onkeydown="if(event.key==='Enter')start()">
   <p><button class="primary" onclick="start()">Start →</button></p>
@@ -51,30 +68,40 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
 <div id="app" class="hidden">
   <header><h1>Homework · Narrative tenses</h1><div class="who">👤 <span id="who"></span></div></header>
   <nav>
-    <button data-tab="watch" class="active" onclick="show('watch')">1 · Watch</button>
-    <button data-tab="listen" onclick="show('listen')">2 · Listen &amp; fill</button>
+    <button data-tab="watch" class="active" onclick="show('watch')">1 · Watch &amp; fill</button>
+    <button data-tab="words" onclick="show('words')">2 · Words</button>
     <button data-tab="why" onclick="show('why')">3 · Why this tense?</button>
     <button data-tab="practice" onclick="show('practice')">4 · Practice</button>
     <button data-tab="write" onclick="show('write')">5 · Write</button>
   </nav>
 
   <section id="tab-watch">
-    <div class="card">
-      <h3>🎬 Watch the set</h3>
-      <p>Watch the whole set <b>once</b>, without writing anything. Just enjoy the stories and notice what happened first, what was going on in the background and what the main event was.</p>
-      <p class="muted">Content note: strong language, religion and politics (family history in Lebanon, celebrities). Tell your teacher if you would rather skip a part.</p>
+    <div class="vbox pin" id="vbox">
       <div id="player"></div>
-      <p class="muted" style="margin-top:12px">Chapters: 00:00 Teachers’ doubts · 01:29 Life at home · 02:13 Protecting Mom · 03:31 The hijab business plan · 04:33 Therapy with Helen · 07:15 Celebrity controversies · 09:36 Family history · 11:19 Airport mishap</p>
-      <p><b>Next:</b> tab 2. Watch each clip again, pause as often as you like and write exactly the verb forms you hear (sometimes 2–3 words).</p>
-      <button class="primary" id="watchedBtn" onclick="watched()">I’ve watched it ✓</button>
+      <div class="vtools"><div class="chips" id="chips"></div><button class="chip pb" id="pinBtn" onclick="pin()">📌 Pinned</button></div>
     </div>
+    <div class="card">
+      <h3>🎬 Watch, then listen and fill</h3>
+      <p><b>Step 1.</b> Watch the whole set <b>once</b>, without writing anything. Just enjoy the stories and notice what happened first, what was going on in the background and what the main event was.</p>
+      <button class="primary" id="watchedBtn" onclick="watched()">I’ve watched it once ✓</button>
+      <p style="margin-top:12px"><b>Step 2.</b> Now do the clips below. The video stays pinned at the top while you scroll (the 📌 button unpins it). Use the buttons to jump to a clip, pause as often as you like and write the verb forms Malik <b>actually says</b>. The sentences <b>summarise</b> each story; the verb in brackets is the base verb. Can’t remember the rule? Press 💡 for a reminder.</p>
+      <p class="muted">Red = not quite: listen again or use 💡, fix it and press Check again.</p>
+      <p class="muted">Content note: strong language, religion and politics (family history in Lebanon, celebrities). Tell your teacher if you would rather skip a part.</p>
+    </div>
+    <div id="exs-watch"></div>
+    <div class="card"><button class="primary" onclick="show('words')">Next: Words →</button></div>
   </section>
 
-  <section id="tab-listen" class="hidden">
-    <div class="card"><h3>👂 Listen and fill the gaps</h3>
-      <p>The sentences <b>summarise</b> each story. The gaps are the verb forms Malik <b>actually says</b>. Write exactly what you hear. The verb in brackets is the base verb. Can’t remember the rule? Press 💡 for a reminder.</p>
-      <p class="muted">Red = not quite: listen again or use 💡, fix it and press Check again.</p></div>
-    <div id="exs-listen"></div>
+  <section id="tab-words" class="hidden">
+    <div class="card">
+      <h3>📚 Words from the set</h3>
+      <p><b>A · Meet the words.</b> Read the cards below and tick the words you already knew. <b>B · Practise them</b> with the questions and gaps further down.</p>
+      <p class="muted">Slang is fine with friends, in comedy and in chat, but not in an essay or a formal email. Malik also uses strong language; those words are not included here.</p>
+    </div>
+    <div id="vocab"></div>
+    <div class="card"><h3>B · What does it mean?</h3><p class="muted">Choose the meaning in context. Press 💡 if you need a reminder of how to work it out.</p></div>
+    <div id="mcw"></div>
+    <div id="exs-words"></div>
   </section>
 
   <section id="tab-why" class="hidden">
@@ -94,7 +121,7 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
       <h3>✍️ Your own anecdote</h3>
       <p>Write <b>180–220 words</b>. Choose a theme:</p>
       <select id="theme" onchange="wsave()"></select>
-      <p class="muted">Build it like Malik: earlier / habit → scene → main event → twist last. Put *stars* round one example of each tense, e.g. *had been waiting*. Use at least one would / used to habit and four time linkers (one day, by the time, suddenly, meanwhile, in the end…).</p>
+      <p class="muted">Build it like Malik: earlier / habit → scene → main event → twist last. Put *stars* round one example of each tense (Past Simple, Past Continuous, Past Perfect), e.g. *had missed*. Use at least one would / used to habit and four time linkers (one day, by the time, suddenly, meanwhile, in the end…).</p>
       <textarea id="story" rows="12" oninput="wsave()" placeholder="Start writing here…"></textarea>
       <div id="wc" class="muted"></div>
       <div class="chk" id="chk"></div>
@@ -102,20 +129,19 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
   </section>
 
   <div class="card">
-    <h3>📨 Send to your teacher</h3>
-    <p class="muted">Send your results when you finish (or after each session). Your progress is saved in this browser.</p>
-    <button class="primary" id="sendBtn" onclick="sendResults()">Send results</button>
+    <h3>📨 Your teacher sees your answers</h3>
+    <p class="muted" id="sendInfo">Everything you type and check is saved automatically, and your teacher can see it, including your first attempts. Press the button if you want to be sure it has arrived.</p>
+    <button class="primary" id="sendBtn" onclick="sendResults()">Send now</button>
     <div class="fb" id="sendFb"></div>
     <textarea id="copyBox" class="hidden" style="height:180px;font:13px monospace;margin-top:8px"></textarea>
   </div>
 </div>
 </div>
 <script>
-const TG_TOKEN="9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU";
-const TG_CHAT_ID="347625701";
-/* Видео: положите mp4 в media/video/ и впишите имя файла (file:"standup-tenses.mp4"),
-   либо ссылку на VK/Rutube (alt) или YouTube (yt:{id:"…"}). Пока пусто — показывается «учитель добавит позже». */
-const VIDEO={file:"standup-tenses.mp4",alt:"",yt:{id:"Vy96iuq94Ko"}};   // основной — свой файл media/video/standup-tenses.mp4 (работает без VPN), YouTube — запасной
+/* Видео: основной — свой файл media/video/standup-tenses.mp4 (работает без VPN), YouTube — запасной. */
+const VIDEO={file:"standup-tenses.mp4",alt:"",yt:{id:"Vy96iuq94Ko"}};
+/* Главы видео: [название, секунда начала] — кнопки перемотки под плеером. */
+const CHAPTERS=[["Teachers’ doubts",0],["Life at home",89],["Protecting Mom",133],["Hijab business plan",211],["Therapy with Helen",273],["Celebrities",435],["Family history",576],["Airport mishap",679]];
 
 /* Теория для подсказок 💡: правило и пример про другую ситуацию, без готовых ответов. */
 const TIPS={
@@ -123,46 +149,68 @@ const TIPS={
  pc:["Past Continuous (was / were + verb-ing)","Background: an action or state in progress at a past moment, often interrupted by a Past Simple event. Example: I was walking home when it started to rain."],
  pp:["Past Perfect (had + past participle)","An action that happened earlier than another past moment. Example: When I arrived, the film had already started. With never: I had never seen snow before that trip."],
  hab:["would / used to (past habits)","Repeated actions in the past, not single events. used to + base verb, or would + base verb (often with always / often). Example: When I was a kid, we would visit my grandma every Sunday. One event on one day = Past Simple."],
- ppc:["Past Perfect Continuous (had been + verb-ing)","An activity that went on for some time up to a past moment, often with a visible result. Example: She was tired because she had been working all night. Not for one completed action."],
- neg:["Negatives in the past","didn’t / did not + base verb (the base verb has no -ed). Example: She didn’t call me."]
+ neg:["Negatives in the past","didn’t / did not + base verb (the base verb has no -ed). Example: She didn’t call me."],
+ ppc:["Past Perfect Continuous (had been + verb-ing): just so you know","This form is for recognition only. You do not need to use it in this homework. It describes an activity that went on for some time up to a past moment, often with a visible result. Example: She was tired because she had been working all night. In the video Malik uses its present version, the Present Perfect Continuous (have been + verb-ing), for something that started in the past and is still true now."],
+ vslang:["Slang and informal words","Informal words are fine with friends, in comedy and in chat, but not in an essay or a formal email. Many slang words are ordinary words with a new meaning. Use the rest of the sentence to decide: is the speaker praising, criticising or showing off?"],
+ vctx:["Guess the meaning from context","First decide the part of speech (noun, verb, adjective, adverb). Then ask: is the sentence positive or negative? Cross out options that do not fit the grammar. Beware of words that look like another word you know (apologist ≠ apologise)."],
+ vphr:["Phrasal verbs","A verb + a small word (up, off, out, aside, away) often has a meaning that is different from the verb alone. Only the verb changes for the tense (pull up → pulled up); the small word stays. Some can be split by an object (kick him out), some cannot (look up to him)."],
+ vform:["Word forms in gaps","Look at the words around the gap: after to you need the base verb; after a subject in a story you usually need the past tense; after a / the / good you need a noun. Change the form of the word if the sentence needs it."]
 };
+const TKEYS=["ps","pc","pp","hab","neg","ppc"];
 /* P(номер, предложение с {} на месте пропуска, "ответ|вариант;ответ2", ключ подсказки) */
 const P=(n,s,a,t)=>({n,s,a:a.split(";").map(g=>g.split("|")),t});
-/* Ответы взяты из фанатской расшифровки выступления: сверить с аудио. */
+/* Ответы сверены с фанатской расшифровкой выступления (Scraps from the Loft). */
 const EX=[
- {id:"c1",tab:"listen",name:"Clip 1 · Teachers who doubted him",time:"00:00–01:29",items:[
+ {id:"c1",tab:"watch",sec:0,name:"Clip 1 · Teachers who doubted him",time:"00:00–01:29",items:[
   P(1,"Malik {} (go) to an Islamic private school, and he {} (tell) his teachers he wanted to do comedy.","went;told","ps"),
   P(2,"His teachers {} (never / hear) of that before.","had never even heard|had never heard","pp"),
   P(3,"One teacher, the Imam, {} (find out) about it and {} (take) him aside.","found out;took","ps"),
   P(4,"One day Malik {} (listen) to a Meek Mill song when he {} (hear) a lyric about teachers.","was listening;heard","pc"),
   P(5,"After that, he {} (become) a comedian.","became","ps"),
   P(6,"Another teacher {} (tell) him in front of the class that he would starve.","told","ps")]},
- {id:"c2",tab:"listen",name:"Clip 2 · Mom and the driver",time:"02:13–03:31",items:[
+ {id:"c2",tab:"watch",sec:133,name:"Clip 2 · Mom and the driver",time:"02:13–03:31",items:[
   P(7,"Malik’s mom {} (tell) him a story about a man in traffic.","told","ps"),
   P(8,"She {} (drive) around when the man {} (pull up) next to her.","was driving;pulled up","pc"),
   P(9,"He {} (see) that she {} (wear) a hijab.","saw;was wearing","pc"),
   P(10,"He {} (flip) her off, and then he {} (follow) her for a while.","flipped;followed","ps"),
   P(11,"Malik {} (not / want) to ask her a certain question, but he {} (ask) anyway.","didn't want|did not want;asked","neg")]},
- {id:"c3",tab:"listen",name:"Clip 3 · Helen the therapist",time:"04:33–07:15",items:[
+ {id:"c3",tab:"watch",sec:273,name:"Clip 3 · Helen the therapist",time:"04:33–07:15",items:[
   P(12,"Malik {} (not / get) a referral from a doctor. He {} (go) online and {} (google) for help.","didn't get|did not get;went;googled","neg"),
   P(13,"He {} (select) “anxiety” because that is what he {} (have).","selected;was having","pc"),
   P(14,"He {} (know) he needed someone new when Helen {} (ask) about his star sign.","knew;asked","ps")]},
- {id:"c5",tab:"listen",name:"Clip 5 · The airport gate",time:"11:19–end",items:[
+ {id:"c5",tab:"watch",sec:679,name:"Clip 5 · The airport gate",time:"11:19–end",items:[
   P(21,"On earlier trips, something {} (always / go) wrong. Malik {} (lose) his boarding pass.","would always go|'d always go;would lose|'d lose|he'd lose|he would lose","hab"),
   P(22,"Then he {} (be) in the line, fumbling with his email. (a repeated scene)","'d be|he'd be|i'd be|would be|he would be|i would be","hab"),
   P(23,"So he {} (start) a new routine. He {} (make) his phone background his boarding pass.","started;would make|'d make|he'd make|i'd make|he would make|i would make","hab"),
   P(25,"And he {} (forget) to switch it back.","forgot|had forgotten","pp"),
   P(26,"He {} (go) to get on the plane and {} (show) a lady the list.","went;showed","ps"),
   P(27,"He {} (sit) there thinking, “Oh no.”","was sitting|was just sitting|was just sitting there","pc")]},
- {id:"c4",tab:"listen",opt:true,name:"Bonus · Clip 4 · Lebanon, 1982",time:"09:36–11:19",note:"Optional. Talks about war.",items:[
+ {id:"c4",tab:"watch",sec:576,opt:true,name:"Bonus · Clip 4 · Lebanon, 1982",time:"09:36–11:19",note:"Optional. Talks about war.",items:[
   P(16,"In 1982, Israel {} (invade) Lebanon.","invaded","ps"),
-  P(17,"Soldiers {} (come) into the house for check stops all the time. (a repeated habit)","used to come","hab"),
+  P(17,"Soldiers {} (come) into the house for check stops all the time. (a repeated habit)","used to come|would come","hab"),
   P(18,"One day the military {} (fire) a missile. It {} (break) through the wall and {} (land) inside.","fired;broke;landed","ps"),
   P(19,"The missile {} (not / explode).","didn't explode|did not explode","neg"),
   P(20,"Then the soldiers {} (come) and {} (scoop) it up.","came;scooped","ps")]},
- {id:"cx",tab:"listen",opt:true,name:"Bonus · Kyrie and Kanye",time:"07:15–09:36",note:"Optional. Talks about politics and antisemitism.",items:[
+ {id:"cx",tab:"watch",sec:435,opt:true,name:"Bonus · Kyrie and Kanye",time:"07:15–09:36",note:"Optional. Talks about politics and antisemitism.",items:[
   P(28,"Kyrie {} (get) in trouble because he {} (share) a documentary.","got;shared","ps"),
   P(30,"Every time Kanye {} (say) something stupid, Malik {} (always / be) the guy defending him.","said;was always","ps")]},
+ {id:"vb",tab:"words",name:"C · Complete with the word bank",bank:["streamline","fumble","boundaries","referral","prototype","peace of mind","checkpoint","doomed"],note:"Use each word once. Change its form if the sentence needs it.",items:[
+  P(1,"The doctor wrote a {} so that I could see a specialist at the hospital.","referral","vform"),
+  P(2,"The company wants to {} its hiring process to save time.","streamline","vform"),
+  P(3,"She {} in her bag for her ticket while the queue got longer.","fumbled","vform"),
+  P(4,"Soldiers stopped every car at the {} outside the town.","checkpoint|check point","vform"),
+  P(5,"Good {} are important: it is OK to say no to extra work.","boundaries","vform"),
+  P(6,"The first {} of the app was ugly, but it worked.","prototype","vform"),
+  P(7,"Having travel insurance gives me {}.","peace of mind","vform"),
+  P(8,"Without a map, we were {} to get lost.","doomed","vform")]},
+ {id:"vp",tab:"words",name:"D · Phrasal verbs",note:"Write the phrasal verb in the form the sentence needs.",items:[
+  P(1,"A black car {} (pull up) outside the house and two men got out.","pulled up","vphr"),
+  P(2,"My alarm {} (go off) at five, but I turned it off and went back to sleep.","went off","vphr"),
+  P(3,"She {} (scoop up) her keys and ran out the door.","scooped up","vphr"),
+  P(4,"After the lesson, the teacher {} (take me aside) and asked if everything was OK.","took me aside","vphr"),
+  P(5,"He was {} (kick out) of the club for breaking the rules.","kicked out","vphr"),
+  P(6,"In the middle of dinner I {} (catch myself) checking my phone again.","caught myself","vphr"),
+  P(7,"When the dog growled, we slowly {} (back away).","backed away","vphr")]},
  {id:"p1",tab:"practice",name:"Exercise 1 · Complete with the best form",items:[
   P(1,"While Malik’s mom {} (drive), a stranger {} (pull up) beside her.","was driving;pulled up","pc"),
   P(2,"Before Malik told his teachers about comedy, they {} (never / hear) of it as a career.","had never heard|had never even heard","pp"),
@@ -170,8 +218,7 @@ const EX=[
   P(4,"When the agent looked at the screen, Malik {} (already / forget) to change the wallpaper.","had already forgotten","pp"),
   P(5,"The missile {} (not / explode), so the family survived.","didn't explode|did not explode","neg"),
   P(6,"Malik {} (be) angry about Kyrie until he {} (realise) that Kyrie {} (say) the Earth was flat a year earlier.","was|got;realised|realized;had said","pp"),
-  P(7,"At the gate, Malik {} (stand) in line when he {} (show) the agent his phone.","was standing;showed","pc"),
-  P(8,"He was exhausted at the airport because he {} (travel) all week.","had been travelling|had been traveling","ppc")]},
+  P(7,"At the gate, Malik {} (stand) in line when he {} (show) the agent his phone.","was standing;showed","pc")]},
  {id:"p2",tab:"practice",name:"Exercise 2 · Habit or single event?",note:"Choose would / used to or Past Simple.",items:[
   P(1,"When Malik travelled, he often {} (lose) his pass. (habit)","would lose|used to lose|'d lose","hab"),
   P(2,"That one day, he {} (forget) to change the screen. (one event)","forgot","hab"),
@@ -179,23 +226,78 @@ const EX=[
   P(4,"One day, a missile {} (land) inside. (one event)","landed","hab")]}
 ];
 const MC=[
- {id:"m1",q:"Malik says: “I’ve been going to a therapist for four years.” What does this describe?",o:["A finished action in the past","Something that started in the past and is still true now","A habit he no longer has"],a:1,t:"ppc",why:"Present perfect continuous links the past with now. Move it back to a past moment and you get Past Perfect Continuous: had been + verb-ing."},
+ {id:"m7",q:"Malik says the missile “broke through the wall and landed inside.” Why are both verbs in the Past Simple?",o:["They are two finished events, one after the other","They are both background actions in progress","They both happened before the main event"],a:0,t:"ps",why:"Past Simple pushes the story forward: one finished event after another."},
  {id:"m2",q:"“Before I come on stage, I make my phone background…” Malik switches to the present simple here. Why?",o:["He made a grammar mistake","He is telling the main event of the story","He is describing a routine that is still true today"],a:2,t:"hab",why:"Steps out of the story: a present habit, not a past event."},
  {id:"m3",q:"Malik says Kyrie “said” the Earth was flat a year before (Past Simple). Which tense could also show that this happened earlier than the main moment?",o:["Past Perfect: had said","Past Continuous: was saying","Present Perfect: has said"],a:0,t:"pp",why:"In fast speech the order is clear from context. In writing, or when it could be confusing, Past Perfect makes the flashback unmistakable."},
  {id:"m4",q:"Why would “She drove around when a guy pulled up” sound strange in the story?",o:["Pulled up should be Past Perfect","Driving is background in progress, so it needs Past Continuous: was driving","Drove is not a past form"],a:1,t:"pc",why:"Past Continuous sets the scene; Past Simple gives the interruption."},
  {id:"m5",q:"Which sentence describes a repeated habit in the past, not one event?",o:["I lost my boarding pass.","I had lost my boarding pass.","I would always lose my boarding pass."],a:2,t:"hab",why:"would / used to describe repeated past habits; Past Simple is for one event."},
- {id:"m6",q:"Complete: By the time Helen asked about star signs, Malik ___ her for a while.",o:["was seeing","had been seeing","has been seeing"],a:1,t:"ppc",why:"Activity going on up to a past moment: had been + verb-ing."}
+ {id:"m8",q:"Which sentence shows that forgetting to change the wallpaper happened BEFORE the moment at the gate?",o:["At the gate, he forgot to switch the wallpaper.","At the gate, he realised he had forgotten to switch the wallpaper.","At the gate, he was forgetting to switch the wallpaper."],a:1,t:"pp",why:"Past Perfect (had + past participle) marks the earlier event."}
 ];
 const THEMES=["Someone told you that you could not do something, and an unexpected moment changed your mind.","A funny misunderstanding with a parent or relative.","Advice you asked for that turned out to be completely unexpected.","A habit or routine that backfired at an airport, school or workplace."];
-const CHK=["Past Simple moves the story forward","Past Continuous sets the scene","Past Perfect shows an earlier event","Past Perfect Continuous at least once","A would / used to habit","At least 4 time linkers","The twist comes last"];
+const CHK=["Past Simple moves the story forward","Past Continuous sets the scene","Past Perfect shows an earlier event","A would / used to habit","At least 4 time linkers","The twist comes last"];
+
+/* Слова из выступления: w — слово, pos — часть речи/регистр, d — значение по-английски, ru — перевод, ex — свой пример (не цитата). */
+const VOCAB=[
+ {g:"A1 · Slang and informal",w:[
+  {w:"legit",pos:"adv. · informal",d:"really, honestly (also: real, allowed by law)",ru:"реально, по-настоящему",ex:"I legit thought the show had been cancelled."},
+  {w:"flex",pos:"verb · slang",d:"to show off something you are proud of",ru:"хвастаться, выпендриваться",ex:"He posted a photo of his new car just to flex."},
+  {w:"dope",pos:"adj. · slang",d:"really good, cool",ru:"классный, крутой",ex:"That’s a dope jacket. Where did you get it?"},
+  {w:"wild",pos:"adj. · informal",d:"crazy, shocking, hard to believe",ru:"безумный, невероятный",ex:"The queue at the airport was wild; we waited for three hours."},
+  {w:"nuts",pos:"adj. · slang",d:"crazy, not sensible",ru:"чокнутый, безумный",ex:"Walking to work in the snow? That’s nuts."},
+  {w:"toxic",pos:"adj. · informal",d:"harmful and unpleasant to be around",ru:"токсичный",ex:"I left the group chat because it was so toxic."},
+  {w:"chill out",pos:"phrasal verb · informal",d:"to relax and stop worrying or being angry",ru:"успокоиться, расслабиться",ex:"Chill out! We still have an hour before the flight."},
+  {w:"drop (an album)",pos:"verb · slang",d:"to release music to the public, often suddenly",ru:"выпустить (альбом, трек)",ex:"She dropped her new single at midnight."},
+  {w:"on top of it",pos:"idiom · informal",d:"in control; well organised",ru:"держать всё под контролем",ex:"Don’t worry about the deadline. I’m on top of it."},
+  {w:"flip someone off",pos:"phrasal verb · very rude",d:"to make a rude finger gesture at someone",ru:"показать кому-то средний палец",ex:"The driver flipped him off and drove away. (Know it, but do not use it.)"}]},
+ {g:"A2 · Harder words for B1+",w:[
+  {w:"boundaries",pos:"noun (plural)",d:"limits you set for how other people treat you or your space",ru:"личные границы",ex:"She keeps clear boundaries between work and home."},
+  {w:"referral",pos:"noun",d:"an official recommendation to see a specialist (verb: refer)",ru:"направление (к специалисту)",ex:"After the test, the nurse sent a referral to the hospital."},
+  {w:"streamline",pos:"verb",d:"to make a process simpler and faster",ru:"оптимизировать, упростить",ex:"We streamlined the sign-up form to three questions."},
+  {w:"fumble",pos:"verb",d:"to handle something clumsily; to search for something with your hands",ru:"неловко возиться, шарить",ex:"I fumbled for my keys in the dark."},
+  {w:"apologist",pos:"noun",d:"someone who defends a person or an idea that others criticise",ru:"апологет, защитник",ex:"He is an apologist for every decision his team makes."},
+  {w:"conflicted",pos:"adj.",d:"having mixed feelings, pulled in two directions",ru:"разрываться, испытывать противоречивые чувства",ex:"I feel conflicted about leaving: I love the team but hate the commute."},
+  {w:"doomed",pos:"adj.",d:"certain to fail or end badly",ru:"обречённый",ex:"Without a plan, the project was doomed."},
+  {w:"prototype",pos:"noun",d:"the first model of something, made to test an idea",ru:"прототип",ex:"The engineers tested the prototype for a week."},
+  {w:"deceptively",pos:"adv.",d:"in a way that gives a false impression",ru:"обманчиво",ex:"The hill looks deceptively easy, but it is very steep."},
+  {w:"short-circuit",pos:"verb",d:"to make something stop working normally; (informal) to confuse",ru:"замкнуть; «заклинить»",ex:"Her question short-circuited my brain."},
+  {w:"peace of mind",pos:"idiom",d:"a calm feeling because you are not worried",ru:"душевное спокойствие",ex:"A good lock gives me peace of mind."},
+  {w:"checkpoint",pos:"noun",d:"a place where police or soldiers stop and check people or vehicles (Malik says “check stops”)",ru:"контрольно-пропускной пункт, блокпост",ex:"There was a police checkpoint on the road to the border."}]},
+ {g:"A3 · Phrasal verbs from the stories",w:[
+  {w:"pull up",pos:"phrasal verb",d:"to arrive in a vehicle and stop (next to something)",ru:"подъехать и остановиться",ex:"A taxi pulled up outside the hotel."},
+  {w:"go off",pos:"phrasal verb",d:"to explode; (an alarm) to start ringing",ru:"взорваться; сработать, зазвонить",ex:"The fire alarm went off during the lesson."},
+  {w:"scoop up",pos:"phrasal verb",d:"to lift something quickly with your hand or a flat tool",ru:"подхватить, сгрести",ex:"She scooped up the toys and put them in a box."},
+  {w:"look up to",pos:"phrasal verb",d:"to admire and respect someone",ru:"равняться на, уважать",ex:"I looked up to my older cousin when I was a teenager."},
+  {w:"take someone aside",pos:"phrasal verb",d:"to lead someone away from others to talk privately",ru:"отвести в сторонку (поговорить)",ex:"The coach took me aside after practice."},
+  {w:"kick someone out (of)",pos:"phrasal verb",d:"to force someone to leave a place or a group",ru:"выгнать, исключить",ex:"They kicked him out of the team."},
+  {w:"back away (from)",pos:"phrasal verb",d:"to move slowly backwards, away from something",ru:"отступить, попятиться",ex:"We backed away from the angry goose."},
+  {w:"catch yourself (doing)",pos:"phrasal verb",d:"to suddenly notice that you are doing something",ru:"поймать себя на том, что…",ex:"I caught myself talking to the TV again."},
+  {w:"figure out",pos:"phrasal verb",d:"to understand something or find a solution",ru:"разобраться, понять",ex:"I can’t figure out how this app works."}]}
+];
+const MCW=[
+ {id:"vq1",q:"“That jacket is dope.” What does the speaker think?",o:["It is very expensive","It is really cool","It is old-fashioned"],a:1,t:"vslang",why:"dope = really good, cool (slang)."},
+ {id:"vq2",q:"“I legit forgot my passport.” Here legit means…",o:["legally","really, honestly","almost"],a:1,t:"vslang",why:"In informal speech legit = really, honestly. It is also a normal adjective meaning real or allowed by law."},
+ {id:"vq3",q:"“He posted the photo just to flex.” Why did he post it?",o:["To show off","To ask for advice","To say sorry"],a:0,t:"vslang",why:"to flex = to show off something you are proud of."},
+ {id:"vq4",q:"“My old flatmate was toxic.” What does this mean?",o:["He was ill","He was unpleasant and bad for the people around him","He was very quiet"],a:1,t:"vslang",why:"toxic (informal) = harmful and unpleasant to be around."},
+ {id:"vq5",q:"“The alarm went off at six.” What happened?",o:["It started ringing","It broke","Someone switched it off"],a:0,t:"vphr",why:"go off = explode, or (for an alarm) start ringing."},
+ {id:"vq6",q:"“The path looks deceptively easy.” What is the real situation?",o:["It is very easy","It looks easy, but it is not","It looks difficult, but it is easy"],a:1,t:"vctx",why:"deceptively = in a way that gives a false impression."},
+ {id:"vq7",q:"“She is an apologist for the company.” What does she do?",o:["She says sorry for its mistakes","She defends it when others criticise it","She hides its mistakes"],a:1,t:"vctx",why:"An apologist defends a person or an idea. It does not mean someone who apologises."},
+ {id:"vq8",q:"“I caught myself talking to the TV.” What does this mean?",o:["Someone saw me do it","I suddenly noticed I was doing it","I was told to stop"],a:1,t:"vphr",why:"catch yourself doing something = suddenly notice that you are doing it."}
+];
+/* Слова для кнопки «В словарь» (js/bridge.js читает window.MIRAE_WORDS). */
+window.MIRAE_WORDS=VOCAB.map(g=>({g:g.g.replace(/^A\d · /,""),words:g.w.map(x=>({w:x.w,t:x.ru,ex:x.ex}))}));
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>(s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/'/g,"").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
 const KEY="hw_standup_tenses_v1";
-const fresh=n=>({name:n||"",v:{},r:{},m:{},watched:false,w:{theme:0,text:"",chk:{}}});
-let S=fresh();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const fresh=n=>({name:n||"",v:{},r:{},m:{},k:{},watched:false,w:{theme:0,text:"",chk:{}}});
+const ALLW=VOCAB.flatMap(g=>g.w);
+const ALLMC=MC.concat(MCW);
+let S=fresh(),liveTm=null;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(window.MIRAE&&S.name){clearTimeout(liveTm);liveTm=setTimeout(saveLive,2500)}
+}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.name)S=Object.assign(fresh(),s)}catch(e){}}
 
 function start(){
@@ -206,15 +308,29 @@ function start(){
 function show(t){
   document.querySelectorAll("nav [data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
   document.querySelectorAll("section[id^=tab-]").forEach(s=>s.classList.toggle("hidden",s.id!=="tab-"+t));
+  ["watch","words","why","practice","write"].forEach(x=>document.body.classList.toggle("t-"+x,x===t));
   window.scrollTo(0,0);
 }
-function watched(){S.watched=true;save();progress();show("listen")}
+function watched(){S.watched=true;save();progress();watchedBtn()}
+function watchedBtn(){const b=$("watchedBtn");if(S.watched){b.textContent="✓ Marked as watched";b.disabled=true}}
+
+/* ---- видео: перемотка и закрепление ---- */
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function seek(sec){
+  const v=document.querySelector("#player video");
+  if(v){try{v.currentTime=sec;const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}return}
+  const f=document.querySelector("#player iframe");
+  if(f&&/youtube/.test(f.src)&&VIDEO.yt&&VIDEO.yt.id)f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(VIDEO.yt.id)+"?start="+sec+"&autoplay=1&rel=0";
+}
+function setPin(on){$("vbox").classList.toggle("pin",on);$("pinBtn").textContent=on?"📌 Pinned":"📌 Pin video"}
+function pin(){const on=!$("vbox").classList.contains("pin");setPin(on);try{localStorage.setItem("hw_standup_pin",on?"1":"0")}catch(e){}}
 
 /* ---- упражнения с пропусками ---- */
 function renderEx(ex){
   let h='<div class="card" id="ex-'+ex.id+'"><h3>'+esc(ex.name)+(ex.opt?' <span class="tag">bonus</span>':'')+'</h3>';
-  if(ex.time)h+='<div class="muted">🎬 '+ex.time+'</div>';
+  if(ex.time)h+='<div class="muted">🎬 '+ex.time+(ex.sec!=null?' <button class="chip pb" onclick="seek('+ex.sec+')">▶ Play this clip</button>':'')+'</div>';
   if(ex.note)h+='<p class="muted">'+ex.note+'</p>';
+  if(ex.bank)h+='<p class="bank">'+ex.bank.map(w=>'<span class="bk">'+esc(w)+'</span>').join("")+'</p>';
   ex.items.forEach((it,i)=>{
     const parts=it.s.split("{}");let line="";
     parts.forEach((p,k)=>{line+=esc(p);if(k<parts.length-1){const key=ex.id+":"+i+":"+k;
@@ -243,25 +359,36 @@ function check(id){
     if(r.first===null)r.first=all?"ok":vals;
     if(all){r.ok=true;ins.forEach(x=>x.readOnly=true)}
   });
-  save();paint(ex);progress();
+  save();paint(ex);progress();saveLiveSoon();
   const left=ex.items.filter((_,i)=>!(R[i]&&R[i].ok)).length;
-  if(left)$("fb-"+id).textContent=($("fb-"+id).textContent||"")+" · Red = not quite: listen again or press 💡, fix it and check again.";
+  if(left)$("fb-"+id).textContent=($("fb-"+id).textContent||"")+" · Red = not quite: think again or press 💡, fix it and check again.";
 }
 
 /* ---- вопросы с выбором ---- */
 function renderMC(){
-  $("mc").innerHTML=MC.map((q,qi)=>{const m=S.m[q.id]||{};
-    return '<div class="card" id="q-'+q.id+'"><div><span class="qn">'+(qi+1)+'</span>'+esc(q.q)+'</div><div class="opts">'+
-      q.o.map((o,oi)=>'<button class="'+(m.ok&&oi===q.a?"ok":"")+'" '+(m.ok?"disabled":"")+' onclick="pick(this,\''+q.id+'\','+oi+')">'+esc(o)+'</button>').join("")+
-      '</div><button class="tipb" onclick="tip(this,\''+q.t+'\')">💡</button><div class="tipbox hidden"></div><div class="fb">'+(m.ok?"✅ "+esc(q.why):"")+'</div></div>'}).join("");
+  [[MC,"mc"],[MCW,"mcw"]].forEach(([list,el])=>{
+    $(el).innerHTML=list.map((q,qi)=>{const m=S.m[q.id]||{};
+      return '<div class="card" id="q-'+q.id+'"><div><span class="qn">'+(qi+1)+'</span>'+esc(q.q)+'</div><div class="opts">'+
+        q.o.map((o,oi)=>'<button class="'+(m.ok&&oi===q.a?"ok":"")+'" '+(m.ok?"disabled":"")+' onclick="pick(this,\''+q.id+'\','+oi+')">'+esc(o)+'</button>').join("")+
+        '</div><button class="tipb" onclick="tip(this,\''+q.t+'\')">💡</button><div class="tipbox hidden"></div><div class="fb">'+(m.ok?"✅ "+esc(q.why):"")+'</div></div>'}).join("");
+  });
 }
 function pick(btn,id,oi){
-  const q=MC.find(x=>x.id===id),m=S.m[id]=S.m[id]||{ok:false,first:null,tries:0};if(m.ok)return;
+  const q=ALLMC.find(x=>x.id===id),m=S.m[id]=S.m[id]||{ok:false,first:null,tries:0};if(m.ok)return;
   m.tries++;const card=$("q-"+id);
-  if(oi===q.a){m.ok=true;if(m.first===null)m.first="ok";save();renderMC();progress();return}
+  if(oi===q.a){m.ok=true;if(m.first===null)m.first="ok";save();renderMC();progress();saveLiveSoon();return}
   if(m.first===null)m.first=q.o[oi];
-  btn.classList.add("bad");card.querySelector(".fb").textContent="Not quite. Press 💡 for a reminder and try another answer.";save();
+  btn.classList.add("bad");card.querySelector(".fb").textContent="Not quite. Press 💡 for a reminder and try another answer.";save();saveLiveSoon();
 }
+
+/* ---- карточки слов ---- */
+function renderVocab(){
+  let i=0;
+  $("vocab").innerHTML=VOCAB.map(g=>'<div class="card"><h3>'+esc(g.g)+'</h3>'+g.w.map(x=>{const idx=i++;
+    return '<div class="wd"><b>'+esc(x.w)+'</b> <span class="tag">'+esc(x.pos)+'</span><div>'+esc(x.d)+'</div><div class="ru">'+esc(x.ru)+'</div><div class="ex">“'+esc(x.ex)+'”</div>'+
+      '<label class="kn"><input type="checkbox" '+(S.k[x.w]?"checked":"")+' onchange="known('+idx+',this.checked)">I already knew this word</label></div>'}).join("")+'</div>').join("");
+}
+function known(i,v){S.k[ALLW[i].w]=v;save()}
 
 /* ---- письмо ---- */
 function wc(){return S.w.text.replace(/\*/g,"").trim().split(/\s+/).filter(Boolean).length}
@@ -280,46 +407,96 @@ function initWrite(){
 }
 
 /* ---- прогресс ---- */
+function exDone(t){return EX.filter(e=>e.tab===t&&!e.opt).every(ex=>{const R=S.r[ex.id]||{};return ex.items.every((_,i)=>R[i]&&R[i].ok)})}
+function mcDone(list){return list.every(q=>S.m[q.id]&&S.m[q.id].ok)}
 function tabDone(t){
-  if(t==="watch")return !!S.watched;
+  if(t==="watch")return !!S.watched&&exDone("watch");
   if(t==="write")return wc()>=180;
-  if(t==="why")return MC.every(q=>S.m[q.id]&&S.m[q.id].ok);
-  return EX.filter(e=>e.tab===t&&!e.opt).every(ex=>{const R=S.r[ex.id]||{};return ex.items.every((_,i)=>R[i]&&R[i].ok)});
+  if(t==="why")return mcDone(MC);
+  if(t==="words")return mcDone(MCW)&&exDone("words");
+  return exDone(t);
 }
 function progress(){document.querySelectorAll("nav [data-tab]").forEach(b=>b.classList.toggle("done",tabDone(b.dataset.tab)))}
 
 function init(){
   if(window.MIRAE_PLAYER)MIRAE_PLAYER.mount($("player"),{file:VIDEO.file||undefined,alt:VIDEO.alt||undefined,yt:VIDEO.yt||undefined,hint:"If the video does not load, tell your teacher."});
-  ["listen","practice"].forEach(t=>{let bonus=false,h="";EX.filter(e=>e.tab===t).forEach(ex=>{if(ex.opt&&!bonus){bonus=true;h+='<p class="muted" style="margin:18px 4px 0">Bonus clips: only if you want more practice.</p>'}h+=renderEx(ex)});$("exs-"+t).innerHTML=h});
+  $("chips").innerHTML=CHAPTERS.map(c=>'<button class="chip" onclick="seek('+c[1]+')">'+fmt(c[1])+" "+esc(c[0])+'</button>').join("");
+  let pinned=true;try{pinned=localStorage.getItem("hw_standup_pin")!=="0"}catch(e){}
+  setPin(pinned);
+  ["watch","words","practice"].forEach(t=>{let bonus=false,h="";EX.filter(e=>e.tab===t).forEach(ex=>{if(ex.opt&&!bonus){bonus=true;h+='<p class="muted" style="margin:18px 4px 0">Bonus clips: only if you want more practice.</p>'}h+=renderEx(ex)});$("exs-"+t).innerHTML=h});
   EX.forEach(paint);
-  $("theory").innerHTML=Object.keys(TIPS).map(k=>'<details><summary>'+TIPS[k][0]+'</summary><p>'+TIPS[k][1]+'</p></details>').join("");
-  renderMC();initWrite();progress();
+  $("theory").innerHTML=TKEYS.map(k=>'<details><summary>'+TIPS[k][0]+'</summary><p>'+TIPS[k][1]+'</p></details>').join("");
+  renderVocab();renderMC();initWrite();watchedBtn();progress();
+  document.body.classList.add("t-watch");
+  saveLiveSoon();
 }
 
-/* ---- отчёт учителю ---- */
-function buildReport(){
-  let t="📒 <b>Homework · Narrative tenses (stand-up)</b>\n👤 "+esc(S.name)+"\nWatched: "+(S.watched?"yes":"not marked")+"\n";
-  EX.forEach(ex=>{
-    const R=S.r[ex.id]||{},n=ex.items.length,first=ex.items.filter((_,i)=>R[i]&&R[i].first==="ok").length,done=ex.items.filter((_,i)=>R[i]&&R[i].ok).length;
-    if(ex.opt&&!Object.keys(R).length)return;
-    t+="\n<b>"+esc(ex.name)+"</b>: first try "+first+"/"+n+(done<n?", finished "+done+"/"+n:"")+"\n";
-    ex.items.forEach((it,i)=>{const r=R[i];if(r&&Array.isArray(r.first))t+="   ✗ "+it.n+". typed: "+esc(r.first.join(" / "))+" → "+esc(it.a.map(g=>g[0]).join(" / "))+(r.ok?" (fixed, "+r.tries+" tries)":" (not fixed)")+"\n"});
+/* ---- результаты в кабинет учителя (без бота) ---- */
+const gaps=it=>it.s.split("{}").length-1;
+function exReport(ex){
+  const R=S.r[ex.id]||{},n=ex.items.length;let tried=0,first=0,done=0;const lines=[],typed=[];
+  ex.items.forEach((it,i)=>{
+    const r=R[i];
+    if(r&&r.tries>0){
+      tried++;if(r.first==="ok")first++;if(r.ok)done++;
+      if(Array.isArray(r.first))lines.push("• "+it.n+". typed: "+r.first.join(" / ")+" → "+it.a.map(g=>g[0]).join(" / ")+(r.ok?" (fixed, "+r.tries+" tries)":" (not fixed)"));
+    }else{
+      const vals=[];for(let k=0;k<gaps(it);k++)vals.push((S.v[ex.id+":"+i+":"+k]||"").trim());
+      if(vals.some(Boolean))typed.push("• "+it.n+". typed, not checked yet: "+vals.join(" / "));
+    }
   });
-  const mf=MC.filter(q=>S.m[q.id]&&S.m[q.id].first==="ok").length,md=MC.filter(q=>S.m[q.id]&&S.m[q.id].ok).length;
-  t+="\n<b>Why this tense?</b>: first try "+mf+"/"+MC.length+(md<MC.length?", finished "+md+"/"+MC.length:"")+"\n";
-  MC.forEach((q,i)=>{const m=S.m[q.id];if(m&&m.first&&m.first!=="ok")t+="   ✗ "+(i+1)+". chose: "+esc(m.first)+(m.ok?" (fixed)":" (not fixed)")+"\n"});
+  const nm=(ex.tab==="words"?"Words · ":"")+ex.name;
+  if(!tried&&!typed.length)return ex.opt?"":"\n▫️ "+nm+": not started\n";
+  const sym=!tried?"▫️":first===n?"✅":"🔸";
+  let badge=!tried?"typed, not checked yet":"first try "+first+"/"+n+(done<n?", finished "+done+"/"+n:"");
+  if(tried&&typed.length)badge+=", "+typed.length+" typed, not checked";
+  return "\n"+sym+" "+nm+": "+badge+"\n"+lines.concat(typed).join("\n")+(lines.length||typed.length?"\n":"");
+}
+function mcReport(list,title){
+  const n=list.length;let tried=0,first=0,done=0;const lines=[];
+  list.forEach((q,i)=>{const m=S.m[q.id];
+    if(m&&m.tries>0){tried++;if(m.first==="ok")first++;if(m.ok)done++;
+      if(m.first&&m.first!=="ok")lines.push("• "+(i+1)+". chose: "+m.first+(m.ok?" (fixed)":" (not fixed)"))}});
+  if(!tried)return "\n▫️ "+title+": not started\n";
+  return "\n"+(first===n?"✅":"🔸")+" "+title+": first try "+first+"/"+n+(done<n?", finished "+done+"/"+n:"")+"\n"+lines.join("\n")+(lines.length?"\n":"");
+}
+function buildReport(){
+  let t="📒 Homework · Narrative tenses (stand-up)\n👤 "+S.name+"\n";
+  t+="\n"+(S.watched?"✅":"▫️")+" Watched the set once: "+(S.watched?"yes":"not marked")+"\n";
+  EX.filter(e=>e.tab==="watch").forEach(ex=>{t+=exReport(ex)});
+  const kn=ALLW.filter(x=>S.k[x.w]);
+  t+="\n▫️ Words · cards: "+(kn.length?kn.length+"/"+ALLW.length+" marked as already known":"none marked as already known")+"\n"+(kn.length?"Already knew: "+kn.map(x=>x.w).join(", ")+"\n":"");
+  t+=mcReport(MCW,"Words · what does it mean?");
+  EX.filter(e=>e.tab==="words").forEach(ex=>{t+=exReport(ex)});
+  t+=mcReport(MC,"Why this tense?");
+  EX.filter(e=>e.tab==="practice").forEach(ex=>{t+=exReport(ex)});
   const n=wc();
-  t+="\n<b>Anecdote</b> ("+n+" words) · theme "+(S.w.theme+1)+"\nSelf-check: "+CHK.filter((_,i)=>S.w.chk[i]).length+"/"+CHK.length+" ticked\n"+(S.w.text.trim()?esc(S.w.text.trim()):"(not written yet)");
+  t+="\n▫️ Anecdote · theme "+(S.w.theme+1)+": "+n+" words\nSelf-check: "+CHK.filter((_,i)=>S.w.chk[i]).length+"/"+CHK.length+" ticked\n"+(S.w.text.trim()||"(not written yet)");
   return t;
 }
-function chunks(text){const out=[];let cur="";text.split("\n").forEach(l=>{if((cur+"\n"+l).length>3800){out.push(cur);cur=l}else cur=cur?cur+"\n"+l:l});if(cur)out.push(cur);return out}
+function saveLive(){if(!window.MIRAE||!S.name)return;try{MIRAE.live(buildReport())}catch(e){}}
+function saveLiveSoon(){if(window.MIRAE&&S.name){clearTimeout(liveTm);liveTm=setTimeout(saveLive,1200)}}
 async function sendResults(){
-  const text=buildReport();$("sendBtn").disabled=true;$("sendFb").textContent="Sending…";
-  try{for(const part of chunks(text)){const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})});const j=await r.json();if(!j.ok)throw new Error(j.description)}
-    $("sendFb").textContent="✅ Sent! Well done!";$("sendBtn").disabled=false}
-  catch(e){$("sendBtn").disabled=false;$("sendFb").textContent="Couldn’t send ("+e.message+"). Copy the text and send it to your teacher:";const b=$("copyBox");b.value=text.replace(/<\/?b>/g,"");b.classList.remove("hidden");b.select()}
+  const b=$("sendBtn");b.disabled=true;
+  if(window.MIRAE){
+    clearTimeout(liveTm);saveLive();$("sendFb").textContent="Sending…";
+    let ok=false;try{ok=await MIRAE.flush()}catch(e){}
+    $("sendFb").textContent=ok?"✅ Sent! Your teacher can see your answers.":"Saved on this device. It will reach your teacher when you are online. Press the button again later.";
+  }else{
+    const c=$("copyBox");c.value=buildReport();c.classList.remove("hidden");c.select();
+    $("sendFb").textContent="You are not logged in to MIRAÉ, so your teacher cannot see this automatically. Copy the text below and send it to your teacher.";
+  }
+  b.disabled=false;
 }
-load();if(S.name)$("nameInput").value=S.name;
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearTimeout(liveTm);saveLive()}});
+addEventListener("pagehide",saveLive);
+
+load();
+if(!window.MIRAE)$("noSite").classList.remove("hidden");
+if(window.MIRAE&&MIRAE.user){
+  $("nameInput").value=(S.name&&S.name.toLowerCase()===String(MIRAE.user).toLowerCase())?S.name:MIRAE.user;
+  start();
+}else if(S.name)$("nameInput").value=S.name;
 </script>
 </body>
 </html>
