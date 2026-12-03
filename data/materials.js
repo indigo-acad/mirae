@@ -543,6 +543,70 @@ window.MATERIALS=[
   "level": "ханча"
  },
  {
+  "id": "lesson-h2-da",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 2 · 大 · большой",
+  "path": "lesson.html?l=h2-da",
+  "level": "ханча"
+ },
+ {
+  "id": "lesson-h3-sheng",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 3 · 生 · жизнь, рождаться",
+  "path": "lesson.html?l=h3-sheng",
+  "level": "ханча"
+ },
+ {
+  "id": "lesson-h4-xue",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 4 · 學 · учиться",
+  "path": "lesson.html?l=h4-xue",
+  "level": "ханча"
+ },
+ {
+  "id": "lesson-h5-guo",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 5 · 國 · страна",
+  "path": "lesson.html?l=h5-guo",
+  "level": "ханча"
+ },
+ {
+  "id": "lesson-h6-ri",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 6 · 日 · солнце, день",
+  "path": "lesson.html?l=h6-ri",
+  "level": "ханча"
+ },
+ {
+  "id": "lesson-h7-jia",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 7 · 家 · дом, семья",
+  "path": "lesson.html?l=h7-jia",
+  "level": "ханча"
+ },
+ {
+  "id": "lesson-h8-nian",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 8 · 年 · год, возраст",
+  "path": "lesson.html?l=h8-nian",
+  "level": "ханча"
+ },
+ {
+  "id": "lesson-h9-fuxi",
+  "section": "course",
+  "kind": "lesson",
+  "title": "한자 · 9 · Повторение · 8 знаков",
+  "path": "lesson.html?l=h9-fuxi",
+  "level": "ханча"
+ },
+ {
   "id": "lesson-l12-jiyo",
   "section": "course",
   "kind": "lesson",

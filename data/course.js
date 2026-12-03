@@ -30,7 +30,15 @@ window.COURSE4 = {
 window.COURSE5 = {
   id: "hanja", title: "한자 · Ханча", subtitle: "Курс ханчи",
   lessons: [
-    { no: 1, tag: "한자 · 1 · 人", title: "人 · человек и первые 12 знаков", id: "h1-ren" }
+    { no: 1, tag: "한자 · 1 · 人", title: "人 · человек и первые 12 знаков", id: "h1-ren" },
+    { no: 2, tag: "한자 · 2 · 大", title: "大 · большой", id: "h2-da" },
+    { no: 3, tag: "한자 · 3 · 生", title: "生 · жизнь, рождаться", id: "h3-sheng" },
+    { no: 4, tag: "한자 · 4 · 學", title: "學 · учиться", id: "h4-xue" },
+    { no: 5, tag: "한자 · 5 · 國", title: "國 · страна", id: "h5-guo" },
+    { no: 6, tag: "한자 · 6 · 日", title: "日 · солнце, день", id: "h6-ri" },
+    { no: 7, tag: "한자 · 7 · 家", title: "家 · дом, семья", id: "h7-jia" },
+    { no: 8, tag: "한자 · 8 · 年", title: "年 · год, возраст", id: "h8-nian" },
+    { no: 9, tag: "한자 · 9 · 복습", title: "Повторение · 8 знаков", id: "h9-fuxi" }
   ]
 };
 window.PRACTICE_TOPICS = [
