@@ -37,7 +37,7 @@ function takenObj(u){const v=J("kr_taken:"+u,[]);return Array.isArray(v)?{l:v,t:
 // Материалы из папки materials/ пишут сюда через js/bridge.js: mat — открытия и время, rep — отчёты «Отправить учителю».
 function matObj(u){const v=J("kr_mat:"+u,{});return{mat:v.mat||{},rep:Array.isArray(v.rep)?v.rep:[]}}
 function collect(){
-  const u=U(),pre="kr_progress:"+u+":",m=matObj(u),s={progress:{},taken:takenObj(u),mat:m.mat,rep:m.rep,wl:J("kr_wlog:"+u,{})};
+  const u=U(),pre="kr_progress:"+u+":",m=matObj(u),s={progress:{},taken:takenObj(u),mat:m.mat,rep:m.rep,wl:J("kr_wlog:"+u,{}),ls:J("kr_labsaved:"+u,[])};
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(pre))s.progress[k.slice(pre.length)]=J(k,{})}
   return s;
 }
@@ -47,6 +47,7 @@ function apply(s){
   if(s.taken)localStorage.setItem("kr_taken:"+u,JSON.stringify(s.taken));
   if(s.mat||s.rep)localStorage.setItem("kr_mat:"+u,JSON.stringify({mat:s.mat||{},rep:s.rep||[]}));
   if(s.wl)localStorage.setItem("kr_wlog:"+u,JSON.stringify(s.wl));
+  if(Array.isArray(s.ls))localStorage.setItem("kr_labsaved:"+u,JSON.stringify(s.ls));   // сохранённые задания «Практики» (js/wlab.js)
 }
 // журнал слов по дням (js/vocab.js): с двух устройств за один день берём большие счётчики, храним 60 дней
 function mergeWl(a,b){
@@ -72,10 +73,16 @@ function mergeRep(a,b){
   out.sort((x,y)=>(y.t||0)-(x.t||0));
   let total=0;return out.filter((r,i)=>{total+=(r.x||"").length;return i<40&&total<90000});
 }
+/* сохранённые задания «Практики»: по id берём более свежую запись; удалённые остаются «меткой» (x:1) на 30 дней, чтобы не вернуться с другого устройства */
+function mergeLs(a,b){
+  const m={};(Array.isArray(a)?a:[]).concat(Array.isArray(b)?b:[]).forEach(r=>{if(!r||!r.id)return;const o=m[r.id];if(!o||(r.u||0)>(o.u||0))m[r.id]=r});
+  const all=Object.values(m).sort((x,y)=>(y.u||0)-(x.u||0)),now=Date.now();
+  return all.filter(r=>!r.x&&r.d).slice(0,10).concat(all.filter(r=>r.x&&now-(r.u||0)<2592e6).map(r=>({id:r.id,x:1,u:r.u})).slice(0,20));
+}
 const newer=(x,y)=>!x?y:!y?x:((y.t||0)>(x.t||0)?y:x);
 function mergeState(a,b){
   // незнакомые ключи состояния (например, будущий сюжет) не теряем: берём их из облака как есть
-  a=a||{};b=b||{};const out=Object.assign({},b,a,{email:a.email||b.email,progress:{},taken:newer(a.taken,b.taken)||{l:[],t:0},mat:mergeMat(a.mat,b.mat),rep:mergeRep(a.rep,b.rep),wl:mergeWl(a.wl,b.wl)});
+  a=a||{};b=b||{};const out=Object.assign({},b,a,{email:a.email||b.email,progress:{},taken:newer(a.taken,b.taken)||{l:[],t:0},mat:mergeMat(a.mat,b.mat),rep:mergeRep(a.rep,b.rep),wl:mergeWl(a.wl,b.wl),ls:mergeLs(a.ls,b.ls)});
   const ids=new Set([...Object.keys(a.progress||{}),...Object.keys(b.progress||{})]);
   ids.forEach(id=>{const pa=(a.progress||{})[id]||{},pb=(b.progress||{})[id]||{},m={};
     new Set([...Object.keys(pa),...Object.keys(pb)]).forEach(k=>{m[k]=newer(pa[k],pb[k])});out.progress[id]=m});
