@@ -72,7 +72,21 @@ body.t-watch nav{position:static}
  #tab-watch .vbox .vtools{display:none}
  #tab-watch .chapters{display:flex}
 }
+.tlb{padding:10px 0;border-bottom:1px dashed var(--line)}
+.tlb:last-child{border-bottom:0}
+.tlb h4{margin:0 0 4px;font-size:15px}
+.tlb svg{width:100%;max-width:520px;height:auto;display:block}
+.tl-ax{stroke:#8a93a6;stroke-width:2}.tl-ar{fill:#8a93a6}
+.tl-bar{fill:#dbe5ff;stroke:var(--accent);stroke-width:1.5}
+.tl-dash{stroke:#8a93a6;stroke-width:1.5;stroke-dasharray:3 3}
+.td-a{fill:var(--accent)}.td-b{fill:#e8892b}.td-s{fill:#9fb3f5}
+.tl-l{fill:var(--ink);font-size:12px;text-anchor:middle}
+.tl-g{fill:var(--muted);font-size:11px;text-anchor:middle;font-style:italic}
+.tl-t{fill:var(--muted);font-size:11px}
+.storybox{background:#f6f7fb;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+input.gap.sm{width:46px;text-align:center}
 </style>
+
 </head>
 <body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
 <script src="../../../js/player.js"></script>
@@ -91,8 +105,9 @@ body.t-watch nav{position:static}
     <button data-tab="watch" class="active" onclick="show('watch')">1 · Watch &amp; fill</button>
     <button data-tab="words" onclick="show('words')">2 · Words</button>
     <button data-tab="why" onclick="show('why')">3 · Why this tense?</button>
-    <button data-tab="practice" onclick="show('practice')">4 · Practice</button>
-    <button data-tab="write" onclick="show('write')">5 · Write</button>
+    <button data-tab="link" onclick="show('link')">4 · Linkers &amp; timelines</button>
+    <button data-tab="practice" onclick="show('practice')">5 · Practice</button>
+    <button data-tab="write" onclick="show('write')">6 · Write</button>
   </nav>
 
   <section id="tab-watch">
@@ -132,7 +147,20 @@ body.t-watch nav{position:static}
     <div id="mc"></div>
   </section>
 
+  <section id="tab-link" class="hidden">
+    <div class="card"><h3>🧭 Linkers &amp; timelines</h3>
+      <p>Linkers are the small words that hold a story together: <i>then, while, after, by the time, suddenly…</i> First see how events sit on a timeline, then meet the linkers and practise them.</p></div>
+    <div class="card"><h3>A · See it on a timeline</h3>
+      <p class="muted">Read each line from left (earlier) to right (later). Big dots are finished events, a long bar is an action in progress, small dots are a repeated habit.</p>
+      <div id="timelines"></div></div>
+    <div id="linkers"></div>
+    <div class="card"><h3>C · Which linker fits?</h3><p class="muted">Choose the linker. Press 💡 if you forget how it works.</p></div>
+    <div id="mcl"></div>
+    <div id="exs-link"></div>
+  </section>
+
   <section id="tab-practice" class="hidden">
+
     <div class="card"><h3>✏️ Practice</h3><p class="muted">Sentences about the stories. Choose the best form. Press 💡 if you forget the rule.</p></div>
     <div id="exs-practice"></div>
   </section>
@@ -177,6 +205,10 @@ const TIPS={
  vphr:["Phrasal verbs","A verb + a small word (up, off, out, aside, away) often has a meaning that is different from the verb alone. Only the verb changes for the tense (pull up → pulled up); the small word stays. Some can be split by an object (kick him out), some cannot (look up to him)."],
  vform:["Word forms in gaps","Look at the words around the gap: after to you need the base verb; after a subject in a story you usually need the past tense; after a / the / good you need a noun. Change the form of the word if the sentence needs it."]
 };
+Object.assign(TIPS,{
+ lk:["Linkers (time words in a story)","while + Past Continuous: an action in progress at the same time as another one. when + Past Simple: the short event that interrupts a longer action. after / before + clause: the order of two events (the earlier one can use Past Perfect). by the time + clause: the main clause usually needs Past Perfect (had + past participle). until / as soon as + Past Simple. suddenly and then introduce one Past Simple event."],
+ tlo:["Telling order is not real order","On a timeline the real order goes from left (first) to right (last). A story can tell a later event first and then go back. Past Perfect (had + past participle), before, already and by the time are clues that something happened earlier than the moment being told."]
+});
 const TKEYS=["ps","pc","pp","hab","neg","ppc"];
 /* P(номер, предложение с {} на месте пропуска, "ответ|вариант;ответ2", ключ подсказки) */
 const P=(n,s,a,t)=>({n,s,a:a.split(";").map(g=>g.split("|")),t});
@@ -232,6 +264,42 @@ const EX=[
   P(5,"He was {} (kick out) of the club for breaking the rules.","kicked out","vphr"),
   P(6,"In the middle of dinner I {} (catch myself) checking my phone again.","caught myself","vphr"),
   P(7,"When the dog growled, we slowly {} (back away).","backed away","vphr")]},
+ {id:"ve",tab:"words",name:"E · Storytelling phrases",bank:["ended up","turned out","out of nowhere","long story short","punchline","the next thing I knew","twist"],note:"Use each phrase once. Change its form if the sentence needs it.",items:[
+  P(1,"We took the wrong train and {} in a village with no hotels.","ended up","vform"),
+  P(2,"The “expert” {} to be a student.","turned out","vform"),
+  P(3,"A dog ran across the road {}.","out of nowhere","vform"),
+  P(4,"{}, we missed the flight, so we stayed one more week.","long story short","vform"),
+  P(5,"He forgot the {} of the joke, so nobody laughed.","punchline","vform"),
+  P(6,"I closed my eyes for a second, and {} it was morning.","the next thing i knew","vform"),
+  P(7,"The film has a great {}: the hero was the villain all along.","twist","vform")]},
+ {id:"lb",tab:"link",name:"D · Complete with a linker",bank:["while","then","after","by the time","suddenly","until","every time","in the end"],note:"Use each linker once.",items:[
+  P(1,"{} Malik was fumbling with his email, the queue got longer.","while|as","lk"),
+  P(2,"He packed his bag. {} he went to the airport.","then|after that|afterwards","lk"),
+  P(3,"{} he had checked in, he went to find the gate.","after|once|when","lk"),
+  P(4,"{} he reached the gate, the plane had already started boarding.","by the time","lk"),
+  P(5,"He was smiling at the lady when, {}, he noticed the wrong list on the screen.","suddenly|all of a sudden","lk"),
+  P(6,"He didn’t notice the mistake {} he showed his phone to the agent.","until|till","lk"),
+  P(7,"{} Malik travels, something goes wrong.","every time|whenever|each time","lk"),
+  P(8,"{}, he laughed and told the story on stage.","in the end|finally|eventually|at last","lk")]},
+ {id:"lt",tab:"link",name:"E · Tense + linker",note:"Put the verbs in the right form. The linker tells you which tense you need.",items:[
+  P(1,"While Malik {} (wait) at the gate, his phone {} (ring).","was waiting;rang","lk"),
+  P(2,"After the soldiers {} (leave), the family {} (come out) of the house.","had left|left;came out","lk"),
+  P(3,"By the time the agent {} (look) at the screen, Malik {} (already / forget) to change it.","looked;had already forgotten|had forgotten","lk"),
+  P(4,"Malik {} (not / realise) his mistake until he {} (reach) the gate.","didn't realise|didn't realize|did not realise|did not realize;reached","lk"),
+  P(5,"As soon as the missile {} (stop) moving, everyone {} (back away).","stopped;backed away","lk"),
+  P(6,"Whenever Malik {} (arrive) at an airport, he {} (fumble) for his boarding pass.","arrived;would fumble|used to fumble|fumbled","lk"),
+  P(7,"He {} (wait) in line when, all of a sudden, an announcement {} (start).","was waiting;started","lk")]},
+ {id:"o1",tab:"link",short:true,name:"F · Timeline order 1 · Malik at the airport",note:"Malik tells this story in a different order from the one in which things happened. Imagine the events on a timeline and write 1, 2, 3 or 4 for the real order (1 = first).",items:[
+  P(1,"{} At the gate he showed a lady his phone.","4","tlo"),
+  P(2,"{} He had made his phone background a list of jokes.","1","tlo"),
+  P(3,"{} He went to the gate to get on the plane.","3","tlo"),
+  P(4,"{} He forgot to switch the background back.","2","tlo")]},
+ {id:"o2",tab:"link",short:true,name:"G · Timeline order 2 · Sara’s bad morning",note:"Read the story, then write 1–5 for the order in which the events really happened (1 = first).",story:"Sara was late for work. She had missed the bus because her alarm hadn’t gone off. By the time she arrived, the meeting had already started. Her boss looked at her and said nothing.",items:[
+  P(1,"{} Sara arrived at the office.","4","tlo"),
+  P(2,"{} Her alarm didn’t go off.","1","tlo"),
+  P(3,"{} The meeting started.","3","tlo"),
+  P(4,"{} Her boss looked at her.","5","tlo"),
+  P(5,"{} She missed the bus.","2","tlo")]},
  {id:"p1",tab:"practice",name:"Exercise 1 · Complete with the best form",items:[
   P(1,"While Malik’s mom {} (drive), a stranger {} (pull up) beside her.","was driving;pulled up","pc"),
   P(2,"Before Malik told his teachers about comedy, they {} (never / hear) of it as a career.","had never heard|had never even heard","pp"),
@@ -292,7 +360,16 @@ const VOCAB=[
   {w:"kick someone out (of)",pos:"phrasal verb",d:"to force someone to leave a place or a group",ru:"выгнать, исключить",ex:"They kicked him out of the team."},
   {w:"back away (from)",pos:"phrasal verb",d:"to move slowly backwards, away from something",ru:"отступить, попятиться",ex:"We backed away from the angry goose."},
   {w:"catch yourself (doing)",pos:"phrasal verb",d:"to suddenly notice that you are doing something",ru:"поймать себя на том, что…",ex:"I caught myself talking to the TV again."},
-  {w:"figure out",pos:"phrasal verb",d:"to understand something or find a solution",ru:"разобраться, понять",ex:"I can’t figure out how this app works."}]}
+  {w:"figure out",pos:"phrasal verb",d:"to understand something or find a solution",ru:"разобраться, понять",ex:"I can’t figure out how this app works."}]},
+ {g:"A4 · Storytelling phrases",w:[
+  {w:"long story short",pos:"idiom · informal",d:"used to give the end of a story quickly",ru:"короче говоря",ex:"Long story short, we missed the train and walked home."},
+  {w:"out of nowhere",pos:"idiom",d:"suddenly and unexpectedly",ru:"ни с того ни с сего, из ниоткуда",ex:"Out of nowhere, it started to pour."},
+  {w:"end up (doing)",pos:"phrasal verb",d:"to finally be in a situation you did not plan",ru:"в итоге оказаться, закончить тем, что…",ex:"We got lost and ended up in a different town."},
+  {w:"turn out",pos:"phrasal verb",d:"to be found to be true; to end in a certain way",ru:"оказаться (в итоге)",ex:"The “expert” turned out to be a student."},
+  {w:"the next thing I knew",pos:"idiom",d:"used when events change suddenly, as if time jumped",ru:"не успел я оглянуться, как…",ex:"I closed my eyes for a second, and the next thing I knew, it was morning."},
+  {w:"I was like…",pos:"informal",d:"used in stories instead of “I said” or “I thought”",ru:"я такой: …",ex:"He asked me for money and I was like, “No way.”"},
+  {w:"punchline",pos:"noun",d:"the last, funny line of a joke",ru:"кульминация шутки, панчлайн",ex:"He forgot the punchline halfway through."},
+  {w:"twist",pos:"noun",d:"an unexpected change in a story",ru:"неожиданный поворот",ex:"The story had a twist at the end."}]}
 ];
 const MCW=[
  {id:"vq1",q:"“That jacket is dope.” What does the speaker think?",o:["It is very expensive","It is really cool","It is old-fashioned"],a:1,t:"vslang",why:"dope = really good, cool (slang)."},
@@ -304,16 +381,68 @@ const MCW=[
  {id:"vq7",q:"“She is an apologist for the company.” What does she do?",o:["She says sorry for its mistakes","She defends it when others criticise it","She hides its mistakes"],a:1,t:"vctx",why:"An apologist defends a person or an idea. It does not mean someone who apologises."},
  {id:"vq8",q:"“I caught myself talking to the TV.” What does this mean?",o:["Someone saw me do it","I suddenly noticed I was doing it","I was told to stop"],a:1,t:"vphr",why:"catch yourself doing something = suddenly notice that you are doing it."}
 ];
+const MCL=[
+ {id:"lq1",q:"I was fumbling for my keys ___ a stranger pulled up.",o:["until","when","while"],a:1,t:"lk",why:"when + Past Simple introduces the short event that interrupts a longer action."},
+ {id:"lq2",q:"___ Malik was waiting, his mom was making lunch.",o:["After","Suddenly","While"],a:2,t:"lk",why:"while joins two actions that were in progress at the same time."},
+ {id:"lq3",q:"She phoned me ___ she had landed.",o:["after","while","until"],a:0,t:"lk",why:"after joins two events in order; the earlier one can be in the Past Perfect."},
+ {id:"lq4",q:"___ we reached the hotel, the restaurant had closed.",o:["While","By the time","Suddenly"],a:1,t:"lk",why:"by the time marks a moment when something was already finished; the main clause takes the Past Perfect."},
+ {id:"lq5",q:"He didn’t notice the mistake ___ he reached the gate.",o:["while","then","until"],a:2,t:"lk",why:"didn’t … until = only at that moment, not before."},
+ {id:"lq6",q:"I finished my coffee. ___, I called a taxi.",o:["Until","Then","While"],a:1,t:"lk",why:"then links two finished events, one after the other."},
+ {id:"lq7",q:"It was a quiet flight. ___, the engine made a loud noise.",o:["Meanwhile","Every time","Suddenly"],a:2,t:"lk",why:"suddenly introduces one unexpected Past Simple event."}
+];
+/* Слова-связки: w — слово, pat — модель, ru — перевод, ex — свой пример. */
+const LINKERS=[
+ {g:"B1 · One thing after another",note:"Finished events, one after the other (mostly Past Simple).",w:[
+  {w:"then",pat:"event 1. Then event 2.",ru:"потом, затем",ex:"He took out his phone. Then he showed it to the agent."},
+  {w:"after that / afterwards",pat:"adverb: starts a new sentence",ru:"после этого, потом",ex:"We ate. Afterwards, we walked along the river."},
+  {w:"after",pat:"after + clause, main clause (Past Simple or Past Perfect)",ru:"после того как",ex:"After she left the shop, she realised she had lost her wallet."},
+  {w:"as soon as",pat:"as soon as + Past Simple",ru:"как только",ex:"As soon as the plane landed, I switched on my phone."},
+  {w:"finally / in the end",pat:"the last event of the story",ru:"наконец; в конце концов",ex:"In the end, we found the right gate."}]},
+ {g:"B2 · At the same time",note:"Two things going on together (often Past Continuous).",w:[
+  {w:"while",pat:"while + Past Continuous (action in progress)",ru:"пока, в то время как",ex:"While I was waiting, I wrote half of my set."},
+  {w:"as",pat:"as + Past Simple or Continuous",ru:"когда, по мере того как",ex:"As I was leaving, the phone rang."},
+  {w:"meanwhile",pat:"adverb: new sentence, other place or person",ru:"тем временем",ex:"I was cooking. Meanwhile, my brother was setting the table."},
+  {w:"at the same time",pat:"adverb phrase",ru:"в то же время",ex:"She laughed and cried at the same time."}]},
+ {g:"B3 · Earlier than another moment",note:"Going back in time. The earlier event often needs the Past Perfect.",w:[
+  {w:"before",pat:"before + clause; the earlier event can be Past Perfect",ru:"до того как, перед тем как",ex:"Before he went on stage, he had changed his phone background."},
+  {w:"by the time",pat:"by the time + Past Simple, main clause Past Perfect",ru:"к тому времени как",ex:"By the time we arrived, the show had started."},
+  {w:"already",pat:"had already + past participle",ru:"уже",ex:"When I got there, they had already left."},
+  {w:"until / till",pat:"didn’t … until + Past Simple",ru:"пока не; только когда",ex:"She didn’t answer until I said her name."},
+  {w:"earlier / previously",pat:"adverb: takes the story back in time",ru:"ранее, раньше",ex:"Earlier that day, he had lost his pass."}]},
+ {g:"B4 · Something happens suddenly",note:"One short event, usually Past Simple.",w:[
+  {w:"suddenly / all of a sudden",pat:"+ Past Simple (a single event)",ru:"вдруг, внезапно",ex:"We were chatting when, all of a sudden, the lights went out."},
+  {w:"just then",pat:"at that exact moment",ru:"как раз в этот момент",ex:"Just then, my alarm went off."},
+  {w:"when",pat:"Past Continuous (long action) + when + Past Simple (short event)",ru:"когда",ex:"I was walking home when it started to rain."}]},
+ {g:"B5 · Habits and the one day that was different",note:"Repeated moments (would, used to, Past Simple), then one single event.",w:[
+  {w:"every time / whenever",pat:"+ Past Simple, would or used to",ru:"каждый раз, когда; всякий раз",ex:"Every time it rained, we stayed at home and played cards."},
+  {w:"always / often",pat:"with would, used to or Past Simple",ru:"всегда; часто",ex:"She would always check the gate twice."},
+  {w:"one day / one time",pat:"marks a single event after a habit (one time is informal, American)",ru:"однажды",ex:"He always lost his pass. One day, he forgot his phone instead."}]}
+];
+/* Таймлайны: ev — события на оси (k: dot / bar / line / txt; dn — подпись снизу; g — серая подпись; c — цвет точки). */
+const TLS=[
+ {h:"Past Simple: one event after another",alt:"Timeline: three finished events in a row",cap:"He pulled up, flipped her off and followed her. Past Simple + Past Simple + Past Simple: each event is finished before the next one starts.",ev:[
+  {k:"dot",x:60,l:"pulled up"},{k:"dot",x:170,l:"flipped her off",dn:true},{k:"dot",x:280,l:"followed her"}]},
+ {h:"Past Continuous + Past Simple: background and interruption",alt:"Timeline: a long action interrupted by a short event",cap:"She was driving when a guy pulled up. The bar is the action in progress (Past Continuous). The dot is the short event that happens inside it (Past Simple).",ev:[
+  {k:"bar",x1:30,x2:260,l:"was driving"},{k:"line",x:190},{k:"dot",x:190,c:"b",l:"pulled up",dn:true}]},
+ {h:"Past Perfect: the earlier event",alt:"Timeline: an earlier event before the main moment",cap:"At the gate he realised he had forgotten to switch the wallpaper. Forgetting is earlier than the moment at the gate, so it takes the Past Perfect.",ev:[
+  {k:"dot",x:90,c:"b",l:"had forgotten"},{k:"txt",x:90,dn:true,g:true,l:"earlier"},
+  {k:"dot",x:250,l:"realised (at the gate)"},{k:"txt",x:250,dn:true,g:true,l:"main moment"}]},
+ {h:"would / used to: a habit, then one event",alt:"Timeline: repeated small events and then one single event",cap:"He would always lose his boarding pass. Then he started a new routine. The small dots are the repeated habit (would / used to). The big dot is one single event (Past Simple).",ev:[
+  {k:"dot",x:30,c:"s",r:5},{k:"dot",x:60,c:"s",r:5},{k:"dot",x:90,c:"s",r:5},{k:"dot",x:120,c:"s",r:5},{k:"dot",x:150,c:"s",r:5},{k:"dot",x:180,c:"s",r:5},
+  {k:"txt",x:105,l:"would lose his pass"},{k:"txt",x:105,dn:true,g:true,l:"again and again"},
+  {k:"dot",x:270,l:"started a new routine"},{k:"txt",x:270,dn:true,g:true,l:"one event"}]}
+];
 /* Слова для кнопки «В словарь» (js/bridge.js читает window.MIRAE_WORDS). */
 window.MIRAE_WORDS=VOCAB.map(g=>({g:g.g.replace(/^A\d · /,""),words:g.w.map(x=>({w:x.w,t:x.ru,ex:x.ex}))}));
 
+window.MIRAE_WORDS=window.MIRAE_WORDS.concat(LINKERS.map(g=>({g:"Story linkers · "+g.g.replace(/^B\d · /,""),words:g.w.map(x=>({w:x.w,t:x.ru,ex:x.ex}))})));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>(s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/'/g,"").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
 const KEY="hw_standup_tenses_v1";
 const fresh=n=>({name:n||"",v:{},r:{},m:{},k:{},watched:false,w:{theme:0,text:"",chk:{}}});
 const ALLW=VOCAB.flatMap(g=>g.w);
-const ALLMC=MC.concat(MCW);
+const ALLMC=MC.concat(MCW,MCL);
 let S=fresh(),liveTm=null;
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -329,7 +458,7 @@ function start(){
 function show(t){
   document.querySelectorAll("nav [data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
   document.querySelectorAll("section[id^=tab-]").forEach(s=>s.classList.toggle("hidden",s.id!=="tab-"+t));
-  ["watch","words","why","practice","write"].forEach(x=>document.body.classList.toggle("t-"+x,x===t));
+  ["watch","words","why","link","practice","write"].forEach(x=>document.body.classList.toggle("t-"+x,x===t));
   window.scrollTo(0,0);
 }
 function watched(){S.watched=true;save();progress();watchedBtn()}
@@ -352,11 +481,12 @@ function renderEx(ex){
   let h='<div class="card" id="ex-'+ex.id+'"><h3>'+esc(ex.name)+(ex.opt?' <span class="tag">bonus</span>':'')+'</h3>';
   if(ex.time)h+='<div class="muted">🎬 '+ex.time+(ex.sec!=null?' <button class="chip pb" onclick="seek('+ex.sec+')">▶ Play this clip</button>':'')+'</div>';
   if(ex.note)h+='<p class="muted">'+ex.note+'</p>';
+  if(ex.story)h+='<div class="storybox">'+esc(ex.story)+'</div>';
   if(ex.bank)h+='<p class="bank">'+ex.bank.map(w=>'<span class="bk">'+esc(w)+'</span>').join("")+'</p>';
   ex.items.forEach((it,i)=>{
     const parts=it.s.split("{}");let line="";
     parts.forEach((p,k)=>{line+=esc(p);if(k<parts.length-1){const key=ex.id+":"+i+":"+k;
-      line+='<input class="gap" data-k="'+key+'" value="'+esc(S.v[key]||"")+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="sv(this)" onkeydown="if(event.key===\'Enter\')check(\''+ex.id+'\')">'}});
+      line+='<input class="gap'+(ex.short?' sm':'')+'" data-k="'+key+'" value="'+esc(S.v[key]||"")+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="sv(this)" onkeydown="if(event.key===\'Enter\')check(\''+ex.id+'\')">'}});
     h+='<div class="it" id="it-'+ex.id+'-'+i+'"><span class="qn">'+it.n+'</span>'+line+'<button class="tipb" onclick="tip(this,\''+it.t+'\')">💡</button><div class="tipbox hidden"></div></div>';
   });
   return h+'<button class="primary" onclick="check(\''+ex.id+'\')">Check</button><span class="fb" id="fb-'+ex.id+'"></span></div>';
@@ -388,7 +518,7 @@ function check(id){
 
 /* ---- вопросы с выбором ---- */
 function renderMC(){
-  [[MC,"mc"],[MCW,"mcw"]].forEach(([list,el])=>{
+  [[MC,"mc"],[MCW,"mcw"],[MCL,"mcl"]].forEach(([list,el])=>{
     $(el).innerHTML=list.map((q,qi)=>{const m=S.m[q.id]||{};
       return '<div class="card" id="q-'+q.id+'"><div><span class="qn">'+(qi+1)+'</span>'+esc(q.q)+'</div><div class="opts">'+
         q.o.map((o,oi)=>'<button class="'+(m.ok&&oi===q.a?"ok":"")+'" '+(m.ok?"disabled":"")+' onclick="pick(this,\''+q.id+'\','+oi+')">'+esc(o)+'</button>').join("")+
@@ -412,7 +542,34 @@ function renderVocab(){
 }
 function known(i,v){S.k[ALLW[i].w]=v;save()}
 
+/* ---- таймлайны и слова-связки ---- */
+function tlSvg(o){
+  const W=360,H=118,Y=62;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.alt)+'">';
+  s+='<line class="tl-ax" x1="10" y1="'+Y+'" x2="338" y2="'+Y+'"/><polygon class="tl-ar" points="348,'+Y+' 337,'+(Y-5)+' 337,'+(Y+5)+'"/>';
+  o.ev.forEach(e=>{
+    if(e.k==="bar")s+='<rect class="tl-bar" x="'+e.x1+'" y="'+(Y-9)+'" width="'+(e.x2-e.x1)+'" height="18" rx="9"/>';
+    else if(e.k==="line")s+='<line class="tl-dash" x1="'+e.x+'" y1="'+(Y-22)+'" x2="'+e.x+'" y2="'+(Y+22)+'"/>';
+    else if(e.k==="dot")s+='<circle class="td-'+(e.c||"a")+'" cx="'+e.x+'" cy="'+Y+'" r="'+(e.r||7)+'"/>';
+  });
+  o.ev.forEach(e=>{
+    if(!e.l)return;
+    const x=e.k==="bar"?(e.x1+e.x2)/2:e.x;
+    s+='<text class="'+(e.g?"tl-g":"tl-l")+'" x="'+x+'" y="'+(e.dn?Y+28:Y-17)+'">'+esc(e.l)+'</text>';
+  });
+  return s+'<text class="tl-t" x="10" y="'+(H-4)+'">earlier</text><text class="tl-t" x="348" y="'+(H-4)+'" text-anchor="end">later</text></svg>';
+}
+function renderTimelines(){
+  $("timelines").innerHTML=TLS.map(o=>'<div class="tlb"><h4>'+esc(o.h)+'</h4>'+tlSvg(o)+'<p class="muted">'+esc(o.cap)+'</p></div>').join("");
+}
+function renderLinkers(){
+  $("linkers").innerHTML='<div class="card"><h3>B · Linkers by job</h3><p class="muted">Each linker comes with a pattern. The examples are about other situations: use them as a model. In the video you can hear, for example: and then, one time, when, before, every time, as soon as, a year before this.</p></div>'+
+    LINKERS.map(g=>'<div class="card"><h3>'+esc(g.g)+'</h3>'+(g.note?'<p class="muted">'+esc(g.note)+'</p>':'')+g.w.map(x=>
+      '<div class="wd"><b>'+esc(x.w)+'</b><div class="ru">'+esc(x.ru)+'</div><div class="muted">Pattern: '+esc(x.pat)+'</div><div class="ex">“'+esc(x.ex)+'”</div></div>').join("")+'</div>').join("");
+}
+
 /* ---- письмо ---- */
+
 function wc(){return S.w.text.replace(/\*/g,"").trim().split(/\s+/).filter(Boolean).length}
 function wsave(){
   S.w.text=$("story").value;S.w.theme=+$("theme").value;
@@ -436,6 +593,7 @@ function tabDone(t){
   if(t==="write")return wc()>=180;
   if(t==="why")return mcDone(MC);
   if(t==="words")return mcDone(MCW)&&exDone("words");
+  if(t==="link")return mcDone(MCL)&&exDone("link");
   return exDone(t);
 }
 function progress(){document.querySelectorAll("nav [data-tab]").forEach(b=>b.classList.toggle("done",tabDone(b.dataset.tab)))}
@@ -446,10 +604,10 @@ function init(){
   $("chapters").innerHTML=CHAPTERS.map(c=>'<button class="chap" onclick="seek('+c[1]+')"><span class="tc">'+fmt(c[1])+"</span> "+esc(c[0])+'</button>').join("");
   let pinned=true;try{pinned=localStorage.getItem("hw_standup_pin")!=="0"}catch(e){}
   setPin(pinned);
-  ["watch","words","practice"].forEach(t=>{let bonus=false,h="";EX.filter(e=>e.tab===t).forEach(ex=>{if(ex.opt&&!bonus){bonus=true;h+='<p class="muted" style="margin:18px 4px 0">Bonus clips: only if you want more practice.</p>'}h+=renderEx(ex)});$("exs-"+t).innerHTML=h});
+  ["watch","words","link","practice"].forEach(t=>{let bonus=false,h="";EX.filter(e=>e.tab===t).forEach(ex=>{if(ex.opt&&!bonus){bonus=true;h+='<p class="muted" style="margin:18px 4px 0">Bonus clips: only if you want more practice.</p>'}h+=renderEx(ex)});$("exs-"+t).innerHTML=h});
   EX.forEach(paint);
   $("theory").innerHTML=TKEYS.map(k=>'<details><summary>'+TIPS[k][0]+'</summary><p>'+TIPS[k][1]+'</p></details>').join("");
-  renderVocab();renderMC();initWrite();watchedBtn();progress();
+  renderVocab();renderTimelines();renderLinkers();renderMC();initWrite();watchedBtn();progress();
   document.body.classList.add("t-watch");
   saveLiveSoon();
 }
@@ -468,7 +626,7 @@ function exReport(ex){
       if(vals.some(Boolean))typed.push("• "+it.n+". typed, not checked yet: "+vals.join(" / "));
     }
   });
-  const nm=(ex.tab==="words"?"Words · ":"")+ex.name;
+  const nm=({words:"Words · ",link:"Linkers · "}[ex.tab]||"")+ex.name;
   if(!tried&&!typed.length)return ex.opt?"":"\n▫️ "+nm+": not started\n";
   const sym=!tried?"▫️":first===n?"✅":"🔸";
   let badge=!tried?"typed, not checked yet":"first try "+first+"/"+n+(done<n?", finished "+done+"/"+n:"");
@@ -492,6 +650,8 @@ function buildReport(){
   t+=mcReport(MCW,"Words · what does it mean?");
   EX.filter(e=>e.tab==="words").forEach(ex=>{t+=exReport(ex)});
   t+=mcReport(MC,"Why this tense?");
+  t+=mcReport(MCL,"Linkers · which fits?");
+  EX.filter(e=>e.tab==="link").forEach(ex=>{t+=exReport(ex)});
   EX.filter(e=>e.tab==="practice").forEach(ex=>{t+=exReport(ex)});
   const n=wc();
   t+="\n▫️ Anecdote · theme "+(S.w.theme+1)+": "+n+" words\nSelf-check: "+CHK.filter((_,i)=>S.w.chk[i]).length+"/"+CHK.length+" ticked\n"+(S.w.text.trim()||"(not written yet)");
