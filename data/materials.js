@@ -31,6 +31,15 @@ window.MATERIALS=[
   "level": "band 4–5"
  },
  {
+  "id": "en-ielts45-l4-past-simple",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 4 · Past Simple & People’s lives (Unit 04 + Unit 2)",
+  "path": "materials/english/en-ielts45-l4-past-simple/",
+  "level": "band 4–5"
+ },
+ {
   "id": "en-ielts-unit1-places",
   "section": "english",
   "kind": "trainer",
