@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 4–5 · Lesson 4 · Past Simple &amp; People’s lives · MIRAÉ</title>
+<meta name="theme-color" content="#0B1535">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161a2b;--muted:#636a80;--line:#e6e8f0;--ok:#18935a;--okbg:#e6f7ee;--bad:#d23f3f;--badbg:#fdecec;--indigo:#0B1535;--indigo2:#1E2A56;--gold:#D4AF7C;--ivory:#F8F7F2;--silver:#C0C6D4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,var(--indigo),var(--indigo2));background-attachment:fixed;color:var(--ink);line-height:1.55;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.hero{background:url(../../../img/scene-en.svg) bottom/100% 110px no-repeat;margin:0 -14px 10px;padding:40px 18px 120px;color:#fff}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(212,175,124,.5);color:var(--gold);padding:3px 10px;border-radius:99px}
+.hero h1{margin:8px 0 4px;font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--gold);font-size:clamp(34px,8vw,50px);line-height:1.1}
+.hero p,.who{margin:0;color:var(--silver)}.who{font-size:14px;margin-top:8px}
+.card{background:var(--ivory);color:#1a2040;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 14px #0003}
+.card h2{margin:0 0 6px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:29px;color:var(--indigo);line-height:1.15}
+.muted{color:var(--muted);font-size:14.5px}
+button{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#eceef4;color:var(--ink);margin:4px 4px 4px 0}
+button:active{transform:scale(.97)}button.primary{background:var(--indigo);color:var(--gold)}button.sm{font-size:14px;padding:6px 12px}button:disabled{opacity:.45}
+input[type=text],textarea,select{font:inherit;padding:8px 10px;border:1.5px solid #cdd1dc;border-radius:11px;background:#fff;max-width:100%}
+textarea{width:100%;margin-top:6px}input.gap{width:150px;text-align:center;padding:3px 8px}select{padding:4px 6px;font-size:15.5px}
+input.ok,select.ok{border-color:var(--ok)!important;background:var(--okbg)!important}input.bad,select.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.ch button{margin:0;padding:5px 11px;background:#fff;border:1.5px solid #ddd8c6;font-size:15px}
+.ch button.on{background:var(--indigo);color:var(--gold)}.ch.ok button.on{background:var(--okbg);color:var(--ink);outline:2px solid var(--ok)}.ch.bad button.on{background:var(--badbg);color:var(--ink);outline:2px solid var(--bad)}.ch .right{outline:2px solid var(--ok)}
+.fix{color:var(--ok);font-weight:700;font-size:14px;margin-left:6px}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;padding:8px 0;z-index:5;scrollbar-width:none;backdrop-filter:blur(6px)}nav::-webkit-scrollbar{display:none}
+nav button{margin:0;font-size:14.5px;white-space:nowrap;background:transparent;color:var(--gold);border:1px solid rgba(212,175,124,.45);border-radius:99px}
+nav button.active{background:var(--gold);color:var(--indigo)}nav .done:after{content:" ✓";color:#8fe0b0}nav button.active.done:after{color:var(--indigo)}
+.bar{height:7px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden;margin:2px 0 4px}.bar div{height:100%;background:var(--gold);width:0;transition:width .4s}
+.hidden{display:none!important}
+.tip{background:var(--okbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}.warn{background:var(--badbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.step{display:inline-block;background:var(--indigo);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.q{padding:10px 0;border-bottom:1px dashed var(--line);line-height:2.1}
+.n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--indigo);color:var(--gold);font-size:13px;font-weight:700;margin-right:6px;padding:0 4px}
+.score,.feedback{font-weight:700;margin-top:8px}.actions{margin-top:12px}
+.pill{display:inline-block;background:#efe9da;border-radius:99px;padding:2px 10px;font-size:14px;margin:2px}
+.story{background:#fffdf6;border:1px solid #eee5c7;border-radius:14px;padding:14px 16px;font-family:Georgia,serif;font-size:17px;line-height:1.75}.story h4{margin:0 0 8px;text-align:center;font-size:20px}.story p{margin:6px 0}
+.hl{background:#fff3a8;padding:0 2px;border-radius:3px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:8px 0}.words>div{background:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.words button{margin:0;padding:6px 9px;background:#f0ece0;flex:none}.emo{font-size:26px}
+.sub{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px}
+.player{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.player audio{width:100%}
+table.res{width:100%;border-collapse:collapse}table.res td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.sendstat{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0B1535;color:#D4AF7C;border-radius:999px;padding:6px 14px;font:600 13px system-ui;opacity:0;transition:opacity .4s;pointer-events:none}.sendstat.on{opacity:.93}
+.mw{cursor:pointer;padding:1px 3px;border-radius:5px}.mw.on{background:#fff3a8;text-decoration:underline}.mw.good{background:var(--okbg);outline:2px solid var(--ok)}.mw.miss{outline:2px dashed var(--bad)}.mw.wrong{background:var(--badbg);outline:2px solid var(--bad)}
+.eg{font-style:italic;color:#44507a}th{font-size:13px;color:var(--muted)}sup{font-size:11px;font-weight:700;color:var(--muted)}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
+<div class="wrap"><div id="sendStat" class="sendstat"></div>
+<div class="hero">
+  <span class="tag">IELTS · Band 4–5 · Lesson 4</span>
+  <h1>Past Simple &amp; People’s lives</h1>
+  <p>Words · Irregular verbs · Grammar step by step · Reading · Speaking · Homework</p>
+  <div class="who hidden" id="whoLine"></div>
+</div>
+<div id="login" class="card">
+  <h2>👋 Hi! What's your name?</h2>
+  <p class="muted">Напишите имя — результаты увидит преподаватель.</p>
+  <input type="text" id="nameInput" placeholder="Your name">
+  <div class="actions"><button class="primary" onclick="start()">Start →</button></div>
+</div>
+<div id="app" class="hidden"><div class="bar"><div id="pbar"></div></div><nav id="nav"></nav><div id="pane"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let STATE={name:"",res:{}},liveTm=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(STATE))}catch(e){}if(window.MIRAE&&STATE.name){clearTimeout(liveTm);liveTm=setTimeout(saveLive,2500)}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.name)STATE=Object.assign(STATE,s)}catch(e){}}
+function saveLive(){if(!window.MIRAE||!STATE.name)return;MIRAE.live(plain(rep(ALL_EX())));const st=$("sendStat");st.textContent="✓ Результаты сохраняются, преподаватель их видит";st.className="sendstat on";setTimeout(()=>st.className="sendstat",4000)}
+function plain(t){return t.replace(/<\/?b>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function norm(s){s=" "+String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"—–-]/g," ")+" ";s=s.replace(/n't /g," not ").replace(/ can not /g," cannot ");return s.replace(/\s+/g," ").trim()}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ===== CONTENT ===== */
+const KEY="ielts45_l4_past_simple_v1",TITLE="IELTS 4–5 · Lesson 4 · Past Simple & People’s lives (Unit 04 + Unit 2)";
+const wl=a=>a.map(x=>`<div><button onclick="say('${x[1]}')">🔊</button>${x[0]?`<span class="emo">${x[0]}</span>`:""}<div><b>${x[1]}</b><br><span class="muted">${x[2]}</span></div></div>`).join("");
+const srt=a=>[...a].sort();
+const S=(n,t,b)=>`<div class="step">${n}</div><h2>${t}</h2>${b}`;
+const TB=(h,rows)=>`<table class="res"><tr>${h.map(x=>`<th style="text-align:left;padding:6px 4px">${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+const pills=a=>`<p>${a.map(x=>`<span class="pill">${x}</span>`).join("")}</p>`;
+
+/* ---------- vocabulary ---------- */
+const VT=[["🧭","explorer","исследователь"],["🛤️","journey","дорога, путь (из A в B)"],["🧳","trip","поездка (отпуск, работа, учёба)"],["✈️","travel (verb)","путешествовать"],["🏕️","expedition","экспедиция"],["🎁","souvenir","сувенир"],["🗼","sights","достопримечательности"],["🏅","award / prize","награда, премия"],["🗣️","fluent","свободно говорящий"],["🏹","tribe","племя"],["🏔️","remote","отдалённый, глухой"],["🔭","distant","далёкий"],["🦸","hero","герой"],["💰","save money","копить деньги"],["🗺️","map","карта"],["🫏","donkey","осёл"]];
+const VO=[["🌊","ocean","океан"],["🤿","dive","погружение; нырять"],["🏭","pollution","загрязнение"],["🪸","coral reef","коралловый риф"],["🐟","fish farm","рыбная ферма"],["🦐","seafood","морепродукты"],["🦖","extinct","вымерший"],["⚓","captain","капитан"],["🔬","research","исследование"],["🐠","marine life","морская жизнь"],["🦋","species","вид (животных, растений)"],["👨‍🚀","astronaut","космонавт"]];
+const V1B=["trip","explorer","journey","souvenir","fluent","remote","award","expedition","sights","tribe"];
+const V1=["We went on a school {trip} to the museum last Friday.","He is an {explorer}: he walks through jungles for months.","The {journey} from Moscow to Tbilisi took two days.","I always buy a small {souvenir} for my mum.","She speaks Turkish and Persian very well: she is {fluent} in both.","The village is very {remote}: there is no road and no shop.","The writer won an {award} for her book.","The {expedition} to the Amazon lasted six months.","We saw all the famous {sights} of Rome in two days.","A {tribe} lived in the forest and had never met other people."];
+const V2=[["карта","map"],["осёл","donkey"],["племя","tribe"],["награда","award"],["экспедиция","expedition"],["исследователь","explorer"],["сувенир","souvenir"],["достопримечательности","sights"],["копить деньги","save money"],["загрязнение","pollution"],["океан","ocean"],["коралловый риф","coral reef"]].map(x=>`${x[0]} → {=${x[1]}}`);
+const V3B=["pollution","dive","captain","research","species","extinct","seafood","ocean","marine life","fish farms","coral reefs"];
+const V3=["She made her first {dive} when she was sixteen.","The {captain} of the team was a woman.","{pollution} is killing the fish in the river.","Many {species} are in danger of becoming {extinct}.","Scientists do {research} about life under the sea.","Many people eat {seafood}, for example fish and shrimps.","We can get fish from {fish farms}, not only from the sea.","The Pacific is the biggest {ocean} in the world.","{coral reefs} are beautiful places full of {marine life}."];
+const V4=["We had a long {*journey|trip|travel} by train: twelve hours.","How often do you {*travel|journey|trip} for work?","Last summer I went on a {*trip|travel|journey} to Spain with my family.","The {*journey|trip|travel} to the airport took one hour.","She loves to {*travel|trip|journey} alone.","The class went on a {*trip|journey|travel} to the science museum."];
+
+/* ---------- irregular verbs [inf, past, ru] ---------- */
+const GA=[["be","was|were","быть"],["have","had","иметь"],["do","did","делать"],["go","went","идти, ехать"],["see","saw","видеть"],["come","came","приходить"],["get","got","получать"],["give","gave","давать"],["take","took","брать"],["make","made","делать, создавать"]];
+const GB=[["buy","bought","покупать"],["think","thought","думать"],["bring","brought","приносить"],["catch","caught","ловить"],["teach","taught","преподавать"],["find","found","находить"],["lose","lost","терять"],["leave","left","уходить, оставлять"],["meet","met","встречать"],["spend","spent","тратить, проводить"],["feel","felt","чувствовать"],["say","said","говорить"],["tell","told","рассказывать"]];
+const GC=[["write","wrote","писать"],["drive","drove","водить"],["ride","rode","ехать верхом"],["speak","spoke","говорить"],["forget","forgot","забывать"],["eat","ate","есть"],["drink","drank","пить"],["swim","swam","плавать"],["fly","flew","летать"],["know","knew","знать"],["grow","grew","расти"],["win","won","побеждать"],["become","became","становиться"],["begin","began","начинать"],["put","put","класть"],["read","read","читать"],["rise","rose","подниматься"],["run","ran","бегать"],["sit","sat","сидеть"],["sleep","slept","спать"],["learn","learned|learnt","учить"]];
+const IVs=a=>a.map(v=>`<b>${v[0]}</b> → {=${v[1]}}`);
+const IV1=IVs(GA.concat(GB));
+const IV2=GB.concat(GC).filter(v=>!v[1].includes("|")&&v[0]!==v[1]).slice(0,20).map(v=>`<b>${v[1]}</b> → {=${v[0]}}`);
+const IV3=["Last night we {*ate|eated|eat} in a Spanish restaurant.","She {*wrote|writed|written} a long email to her friend.","They {buyed|*bought|boughted} souvenirs for their families.","He {*drove|drived|drave} the car to the airport.","I {forgetted|*forgot|forget} my passport at home.","My parents {gived|*gave|given} me a bicycle.","We {*saw|seed|seen} the Eiffel Tower.","She {winned|*won|win} a prize for her book.","He {*spent|spended|spenden} a month in Peru.","I {finded|*found|find} an old map."];
+const IV4=[["visit","visited"],["buy","bought"],["enjoy","enjoyed"],["find","found"],["travel","travelled|traveled"],["learn","learned|learnt"],["write","wrote"],["stop","stopped"],["give","gave"],["study","studied"],["take","took"],["decide","decided"],["win","won"],["explain","explained"],["spend","spent"],["become","became"]].map(v=>`<b>${v[0]}</b> → {=${v[1]}}`);
+
+/* ---------- grammar theory ---------- */
+const TH=[[
+S("Block 1 · Step 1","Сначала — просто время",`<p>Посмотрите на два предложения про Анну:</p>${TB(["Когда","Пример"],[["<b>Сейчас, всегда</b> (Present)","Anna <b>studies</b> French at school."],["<b>Раньше</b> (Past)","Last summer Anna <b>went</b> to Spain."]])}<p>Past Simple — это <b>прошедшее время</b>. Мы используем его, когда говорим о том, что <b>уже закончилось</b>: вчера, на прошлой неделе, в детстве, в 1975 году.</p><div class="tip">Не бойтесь: сейчас мы только учимся <b>видеть</b>, где история про «сейчас», а где про «раньше». Менять глаголы будем в следующих блоках.</div>`),
+S("Block 1 · Step 2","Слова-подсказки",`<p>Слова про время подсказывают, какое время нужно.</p>${TB(["Past (раньше)","Present (сейчас / всегда)"],[["yesterday","now, at the moment"],["last week / month / year / summer","usually, normally, often, always"],["two days ago","every day, every year"],["in 1975, in 2020","twice a week, on Saturdays"],["when I was ten","never, sometimes"]])}<div class="warn"><b>Правило №1:</b> видите слово из левой колонки — рассказ в прошлом. Видите слово из правой — это Present Simple (его вы уже знаете).</div>`),
+S("Block 1 · Step 3","Что важно запомнить",`<p>В прошедшем времени <b>нет</b> разных форм для «я / он / они». Форма одна для всех:</p><p class="eg">I went · you went · he went · she went · we went · they went</p><p>Это проще, чем в русском: нет «ходил / ходила / ходили».</p>`)
+],[
+S("Block 2 · Step 1","Правильные глаголы: добавляем -ed",`<p>Большинство глаголов — <b>правильные</b>. Чтобы сказать о прошлом, просто добавьте <b>-ed</b>:</p>${TB(["Infinitive","Past"],[["visit","visit<b>ed</b>"],["walk","walk<b>ed</b>"],["watch","watch<b>ed</b>"],["start","start<b>ed</b>"],["play","play<b>ed</b>"]])}<p class="eg">I visited Madrid. · We watched a film.</p>`),
+S("Block 2 · Step 2","В прошлом нет -s!",`<p>В Present Simple у he / she / it появляется <b>-s</b>. В Past Simple <b>этого нет</b>: окончание -ed одинаково для всех.</p>${TB(["Present","Past"],[["I walk","I walked"],["She walk<b>s</b>","She walk<b>ed</b>"],["He visit<b>s</b>","He visit<b>ed</b>"],["They walk","They walked"]])}<div class="tip">Было -s → в прошлом -s исчезает, появляется -ed.</div>`),
+S("Block 2 · Step 3","4 правила написания",`${TB(["Какой глагол","Что делаем","Пример"],[["обычный","+ ed","visit → visited"],["заканчивается на -e","+ d","like → liked, decide → decided"],["согласная + <b>y</b>","y → <b>ied</b>","study → studied, try → tried"],["гласная + y","+ ed (y не меняем)","play → played, stay → stayed"],["короткий: согл.–гласн.–согл.","удвоить последнюю букву","stop → stopped, plan → planned"]])}<p class="muted">В британском английском: travel → <b>travelled</b>.</p>`),
+S("Block 2 · Step 4","Как читаем -ed",`${TB(["Звук","Примеры"],[["/t/ — после глухих","walked, looked, watched, stopped"],["/d/ — после звонких и гласных","played, enjoyed, explained, learned"],["/ɪd/ — после t и d","visited, started, decided, wanted"]])}<button class="sm" onclick="say('walked, played, visited, decided')">🔊 walked · played · visited · decided</button>`)
+],[
+S("Block 3 · Step 1","Неправильные глаголы",`<p>Некоторые очень частые глаголы не берут -ed. У каждого — своя форма. Их нужно просто выучить.</p>${TB(["Infinitive","Past"],[["go","<b>went</b>"],["see","<b>saw</b>"],["buy","<b>bought</b>"],["eat","<b>ate</b>"],["have","<b>had</b>"]])}<p class="eg">I went to Spain. · We saw the Palace. · She bought souvenirs.</p>`),
+S("Block 3 · Step 2","Одна форма для всех, без -s",`${TB(["Present","Past"],[["She goes","She <b>went</b>"],["He buys","He <b>bought</b>"],["It takes","It <b>took</b>"]])}<div class="tip">Было goes / buys / takes → в прошлом просто <b>went / bought / took</b>. Без -s и без -es.</div>`),
+S("Block 3 · Step 3","Как учить",`<p>Учите по <b>5 глаголов</b> за раз из вкладки «2 · Irregular verbs», вслух: <i>go – went</i>. Помогут группы с похожими изменениями:</p>${TB(["Группа","Примеры"],[["не меняются","put → put, read → read"],["-ought / -aught","buy → bought, think → thought, catch → caught, teach → taught"],["-ew","know → knew, grow → grew, fly → flew"],["-ote / -ove / -ode","write → wrote, drive → drove, ride → rode"],["i → a","sit → sat, begin → began, swim → swam, run → ran"]])}`)
+],[
+S("Block 4 · Step 1","Глагол be — особенный",`<p>У глагола <b>be</b> в Past Simple две формы:</p>${TB(["Present","Past"],[["I <b>am</b>","I <b>was</b>"],["he / she / it <b>is</b>","he / she / it <b>was</b>"],["we / you / they <b>are</b>","we / you / they <b>were</b>"]])}<p class="eg">The weather was cold. · The museums were amazing. · You were right.</p>`),
+S("Block 4 · Step 2","Отрицание и вопрос — без did",`<p>Глагол be работает сам: <b>did не нужен</b>.</p>${TB(["","Пример"],[["+","The food <b>was</b> delicious."],["−","The food <b>wasn't</b> (was not) delicious."],["− (we / you / they)","We <b>weren't</b> (were not) tired."],["?","<b>Was</b> the food delicious? — Yes, it was. / No, it wasn't."],["?","<b>Were</b> you tired? — Yes, I was."]])}<div class="warn">✘ Did you were tired? ✘ It didn't was good. Это ошибка!</div>`)
+],[
+S("Block 5 · Step 1","Вспомним Present Simple",`<p>В настоящем «не» делает <b>don't / doesn't</b>:</p><p class="eg">I <b>don't go</b> to the beach. · She <b>doesn't like</b> sport.</p>`),
+S("Block 5 · Step 2","В прошлом — didn't",`<p>В прошлом «не» делает <b>didn't</b> (= did not). Одно слово для <b>всех</b> лиц:</p><p class="eg">I didn't go · She didn't go · They didn't go</p>${TB(["Present","Past"],[["I <b>don't</b> like it.","I <b>didn't</b> like it."],["She <b>doesn't</b> go.","She <b>didn't</b> go."]])}`),
+S("Block 5 · Step 3","Главная ловушка: после didn't — начальная форма",`<p>Прошедшее время уже «спрятано» в слове <b>didn't</b>. Поэтому сам глагол <b>возвращается в начальную форму</b>, без -ed:</p>${TB(["Positive","Negative"],[["I visit<b>ed</b> Rome.","I didn't <b>visit</b> Rome."],["She <b>went</b> home.","She didn't <b>go</b> home."],["We <b>bought</b> a map.","We didn't <b>buy</b> a map."]])}<div class="warn">✘ I didn't visited. ✘ She didn't went.<br>✔ I didn't visit. ✔ She didn't go.</div>`),
+S("Block 5 · Step 4","Формула",`<div class="tip"><b>Subject + didn't + verb (начальная форма) + …</b><br>с глаголом be: <b>Subject + wasn't / weren't</b></div>`)
+],[
+S("Block 6 · Step 1","Вспомним Present Simple",`<p class="eg"><b>Do</b> you go to French lessons? · <b>Does</b> she like sport?</p><p>В настоящем для вопроса нужен помощник <b>do / does</b>.</p>`),
+S("Block 6 · Step 2","В прошлом — Did",`<p>В прошлом помощник один для всех — <b>did</b>. Он идёт <b>в начало</b>, а глагол остаётся в <b>начальной форме</b>:</p>${TB(["Утверждение","Вопрос"],[["You went to Spain.","<b>Did</b> you <b>go</b> to Spain?"],["She bought souvenirs.","<b>Did</b> she <b>buy</b> souvenirs?"],["They visited Rome.","<b>Did</b> they <b>visit</b> Rome?"]])}<div class="warn">✘ Did you went? ✘ Did she bought?</div>`),
+S("Block 6 · Step 3","Короткие ответы",`<p class="eg">Did you enjoy it? — Yes, I <b>did</b>. / No, I <b>didn't</b>.<br>Was it good? — Yes, it <b>was</b>. / No, it <b>wasn't</b>.</p><p>В коротком ответе основной глагол <b>не повторяем</b>.</p>`),
+S("Block 6 · Step 4","Вопросы со словами Where / What / When…",`<p>Вопросительное слово ставим <b>перед did</b>:</p>${TB(["Слово","+ did + подлежащее + глагол"],[["Where","<b>did</b> you <b>go</b>?"],["What","<b>did</b> you <b>do</b>?"],["When","<b>did</b> she <b>arrive</b>?"],["Why","<b>did</b> they <b>decide</b> to go?"],["How","<b>did</b> you <b>travel</b>?"]])}<p>С be: <b>Was</b> Seville nice? <b>Were</b> you tired? Where <b>were</b> you?</p>`)
+],[
+S("Block 7 · Step 1","Собираем всё вместе",`${TB(["","Present Simple","Past Simple"],[["Когда","привычки, факты, состояние сейчас","законченное действие в прошлом"],["Подсказки","usually, often, every day, now","yesterday, last year, ago, in 1975"],["+","I go · She <b>goes</b>","I <b>went</b> · She <b>went</b>"],["−","I <b>don't</b> go · She <b>doesn't</b> go","I <b>didn't</b> go · She <b>didn't</b> go"],["?","<b>Do</b> you go? · <b>Does</b> she go?","<b>Did</b> you go? · <b>Did</b> she go?"],["be","am / is / are","was / were"]])}<div class="tip">В Present есть особый случай he / she / it (-s, does). В Past все лица одинаковы — проще!</div>`),
+S("Block 7 · Step 2","Одна история — два времени",`<p class="eg"><b>Usually</b> I <b>go</b> to hot places. <b>Last year</b> I <b>went</b> to Norway.<br>Anna <b>studies</b> French <b>now</b>. She <b>went</b> to Spain <b>last summer</b>.<br>He <b>doesn't like</b> beaches. He <b>didn't go</b> to the beach <b>yesterday</b>.</p>`),
+S("Block 7 · Step 3","Три вопроса себе",`<ol><li>Какое слово про время в предложении?</li><li>Это уже закончилось? → Past. Это привычка или факт? → Present.</li><li>Нужен помощник для «не» или вопроса? <b>do / does</b> → Present, <b>did</b> → Past. После помощника глагол всегда в начальной форме.</li></ol><div class="tip"><b>IELTS Writing:</b> если график про 1911 или 2001 год, пишем Past: <i>The number <b>was</b> 76 in 1911 and then <b>rose</b> to 141.</i> Нельзя: <i>is 76 in 1911</i>.</div>`)
+]];
+
+/* ---------- grammar exercises ---------- */
+const PP=["{*Present|Past}","{Present|*Past}"];
+const mkPP=a=>a.map(x=>x[0]+" "+PP[x[1]]);
+const G1=mkPP([["I usually go to French lessons twice a week.",0],["Last summer Anna went to Spain.",1],["We visited Berlin two years ago.",1],["My sister studies Korean every day.",0],["At the moment, it is quite cold here.",0],["On the second day, I bought some souvenirs.",1],["He doesn't like beach holidays.",0],["I didn't go to the USA last year.",1],["They live in a village near Madrid.",0],["When I was ten, my parents gave me a bike.",1]]);
+const G1B=mkPP([["yesterday",1],["usually",0],["last year",1],["every day",0],["two days ago",1],["at the moment",0],["in 1975",1],["often",0],["when I was young",1],["twice a week",0]]).map(s=>"<b>"+s.replace(" {","</b> → {"));
+const H1=mkPP([["She plays tennis on Saturdays.",0],["He travelled to Peru in 1975.",1],["Yesterday we saw a good film.",1],["Normally, I stay at home on Sundays.",0],["I like hot places.",0],["The weather was nice last week.",1],["They never try new food.",0],["My friends went on a trip three days ago.",1],["In 1911 the number was 76.",1],["Every year we go to the sea.",0]]);
+const G2=[["look","looked"],["play","played"],["start","started"],["enjoy","enjoyed"],["like","liked"],["explain","explained"],["miss","missed"],["watch","watched"],["study","studied"],["stop","stopped"],["decide","decided"],["try","tried"]].map(v=>`<b>${v[0]}</b> → {=${v[1]}}`);
+const G2B=["Yesterday I {=watched} (watch) a film about explorers.","We {=visited} (visit) the museum last week.","She {=studied} (study) Korean at university.","They {=stopped} (stop) at a small village.","He {=lived} (live) in Tbilisi in 2019.","I {=enjoyed} (enjoy) the trip very much."];
+const H2=[["visit","visited"],["walk","walked"],["want","wanted"],["love","loved"],["use","used"],["close","closed"],["copy","copied"],["cry","cried"],["hurry","hurried"],["drop","dropped"],["shop","shopped"],["plan","planned"],["stay","stayed"],["discover","discovered"]].map(v=>`<b>${v[0]}</b> → {=${v[1]}}`);
+const H2B=["Last year we {=travelled|traveled} (travel) to Spain.","She {=carried} (carry) a heavy bag.","They {=needed} (need) a map of the city.","I {=wanted} (want) to see the Palace.","He {=asked} (ask) a guide for help.","We {=stayed} (stay) with a host family.","The explorers {=discovered} (discover) a new tribe.","My friend {=helped} (help) me with homework."];
+const G3=["Last year we {=went} (go) to Turkey.","I {=saw} (see) a beautiful palace.","She {=bought} (buy) a souvenir for her friend.","They {=ate} (eat) traditional food.","He {=took} (take) lots of photos.","We {=had} (have) a great time.","My teacher {=gave} (give) me a book.","I {=met} (meet) a nice man on the train.","She {=wrote} (write) a long email.","He {=spent} (spend) two weeks in Italy."];
+const H3=["I {=left} (leave) my bag on the train.","She {=won} (win) a prize for her book.","He {=found} (find) an old map.","We {=thought} (think) the trip was great.","My father {=drove} (drive) us to the airport.","I {=forgot} (forget) to buy a ticket.","She {=learned|learnt} (learn) Persian at university.","He {=became} (become) a famous explorer.","They {=lost} (lose) their dictionary.","I {=caught} (catch) the last train.","She {=spoke} (speak) Italian very well.","The baby {=slept} (sleep) all night."];
+const G4=["I {*was|were} in Madrid last week.","The weather {*was|were} cold.","We {was|*were} tired after the trip.","They {was|*were} very friendly.","She {*was|were} 33 when she travelled to Lebanon.","You {was|*were} right.","It {*was|were} a short holiday.","The museums {was|*were} amazing."];
+const H4=["The hotel {*was|were} expensive.","My parents {was|*were} at home.","Stark {*was|were} born in Paris in 1893.","The explorers {was|*were} heroes.","It {*wasn't|weren't} very warm yesterday.","We {wasn't|*weren't} hungry.","{Was|*Were} you in Berlin last year?","{*Was|Were} the food good?","I {*wasn't|weren't} at school on Monday.","They {wasn't|*weren't} happy with the room."];
+const G5=["She went to school. → She {=didn't go} to school.","We enjoyed the food. → We {=didn't enjoy} the food.","He bought a ticket. → He {=didn't buy} a ticket.","I saw the Prado. → I {=didn't see} the Prado.","They had time. → They {=didn't have} time.","Anna studied Spanish. → Anna {=didn't study} Spanish.","The weather was nice. → The weather {=wasn't} nice.","We were hungry. → We {=weren't} hungry."];
+const G5B=["I {didn't went|*didn't go|not went} there.","She {*didn't like|didn't liked|not like} the food.","We {didn't saw|*didn't see|didn't seen} the Palace.","They {*didn't visit|didn't visited|didn't visits} the museum.","He {*didn't buy|didn't bought|didn't buys} a souvenir."];
+const H5=["They learned Russian. → They {=didn't learn} Russian.","I forgot my keys. → I {=didn't forget} my keys.","She wrote an email. → She {=didn't write} an email.","We stayed in a hotel. → We {=didn't stay} in a hotel.","He found the map. → He {=didn't find} the map.","I liked the food. → I {=didn't like} the food.","It was cold. → It {=wasn't} cold.","They were at home. → They {=weren't} at home.","She became a doctor. → She {=didn't become} a doctor.","We took a taxi. → We {=didn't take} a taxi."];
+const H5B=["He {*didn't want|didn't wanted|not want} to go.","We {didn't spent|*didn't spend|didn't spends} much money.","I {*didn't understand|didn't understood|not understand} the question.","She {didn't came|*didn't come|didn't comes} to the party.","They {*didn't have|didn't had|not have} a map.","The food {*wasn't|didn't be|didn't was} good."];
+const G6=["You enjoyed the trip. → {=Did you enjoy} the trip?","She bought souvenirs. → {=Did she buy} souvenirs?","They visited Rome. → {=Did they visit} Rome?","He saw the Palace. → {=Did he see} the Palace?","It was cold. → {=Was it} cold?","You were tired. → {=Were you} tired?","You went somewhere. → Where {=did you go}?","You did something. → What {=did you do}?"];
+const G6B=["Did you like it? — Yes, I {=did}.","Did she go? — No, she {=didn't}.","Was it good? — Yes, it {=was}.","Were they happy? — No, they {=weren't}."];
+const H6=["We stayed in a small hotel. (Where) → Where {=did you stay}?","I bought a map. (What) → What {=did you buy}?","She arrived on Monday. (When) → When {=did she arrive}?","They decided to go to Spain because it was cheap. (Why) → Why {=did they decide} to go to Spain?","He met a tourist guide. (Who) → Who {=did he meet}?","We went by train. (How) → How {=did you go|did we go}?","She was ill. → {=Was she} ill?","You had a good time. → {=Did you have} a good time?","They were at home. → {=Were they} at home?","He took lots of photos. → {=Did he take} lots of photos?"];
+const H6B=["{Do|*Did} you visit the museum yesterday?","{*Was|Did} the weather nice?","{Were|*Did} they enjoy the food?","{Did|*Were} you at home last night?","{*Do|Did} you usually travel by train?","{Did|*Was} he a good teacher?"];
+const G7=["Every day I {*walk|walked} to school.","Yesterday I {walk|*walked} to school.","She {*studies|studied} French at school at the moment.","She {studies|*studied} in Madrid last year.","He {*goes|went} to French lessons twice a week.","Last month he {goes|*went} to Paris.","We {*don't like|didn't like} cold weather.","We {don't like|*didn't like} the hotel last night.","{*Do|Did} you often travel?","{Do|*Did} you travel last summer?"];
+const H7=["I usually {=go} (go) to hot places, but last year I {=went} (go) to Norway.","Anna {=studies} (study) French now. Last summer she {=went} (go) to Spain.","He {=doesn't like} (not like) beaches, so he {=didn't go} (not go) to the beach yesterday.","{=Do} you often travel? — Yes, I {=do}. — {=Did} you travel last year? — Yes, I {=did}.","She {=works} (work) in a shop now. Before that she {=worked} (work) in a bank.","My parents {=enjoy} (enjoy) theatre. Last night they {=saw} (see) a play.","It {=is} cold today. Yesterday it {=was} warm.","He always {=buys} (buy) souvenirs. On his last trip he {=bought} (buy) a hat.","We {=don't have} (not have) time today. Yesterday we {=didn't have} time to go shopping.","Where {=did} you go last summer? Where {=do} you usually go?"];
+const H8=["Last year we visit Berlin. → Last year we {=visited} Berlin.","She don't like the food yesterday. → She {=didn't like} the food yesterday.","Did you went to Spain? → Did you {=go} to Spain?","He studyed Korean last year. → He {=studied} Korean last year.","I usually went to the beach. → I usually {=go} to the beach.","They was very happy. → They {=were} very happy.","She play tennis every Saturday. → She {=plays} tennis every Saturday.","Where you went yesterday? → Where {=did you go} yesterday?"];
+
+/* ---------- Unit 04 book ---------- */
+const ANNA=`<div class="story" style="font-size:16px">Well, students <sup>1</sup><b>can travel</b> to France or Spain on a language exchange, or to the USA on a sports or music exchange. I <sup>2</sup><b>didn't go</b> to the USA because <sup>3</sup><b>I'm not</b> very good at sports. However, I <sup>4</sup><b>study</b> French and Spanish at school, so I <sup>5</sup><b>had</b> two options. I've been to France before, so I <sup>6</sup><b>decided to</b> go to Spain instead.</div>`;
+const B13=["<i>1 can travel</i> → {*habit / general|present state|past action}","<i>2 didn't go</i> → {habit / general|present state|*past action}","<i>3 I'm not (very good at sports)</i> → {habit / general|*present state|past action}","<i>4 study (French and Spanish at school)</i> → {*habit / general|present state|past action}","<i>5 had (two options)</i> → {habit / general|present state|*past action}","<i>6 decided to (go to Spain)</i> → {habit / general|present state|*past action}"];
+const B14=["<i>1 can travel</i> → {*Present simple|Past simple}","<i>2 didn't go</i> → {Present simple|*Past simple}","<i>3 I'm not</i> → {*Present simple|Past simple}","<i>4 study</i> → {*Present simple|Past simple}","<i>5 had</i> → {Present simple|*Past simple}","<i>6 decided to</i> → {Present simple|*Past simple}"];
+const B15=["Anna (<u>study</u>) {=studies} French and Spanish at school at the moment.","Last summer, she (<u>goes</u>) {=went} to Spain on a language exchange","where she (<u>stayed</u>) {=stayed} with a family in a village.","Anna now (<u>thought</u>) {=thinks} that the language exchange programme","(<u>was</u>) {=was} a good experience for her","although she (<u>wasn't</u>) {=isn't|is not} much better at Spanish now than before."];
+const BK1=[["spend","spent"],["look","looked"],["play","played"],["start","started"],["make","made"],["enjoy","enjoyed"],["go","went"],["watch","watched"],["do","did"],["like","liked"],["explain","explained"],["learn","learned|learnt"],["miss","missed"]].map(v=>`<b>${v[0]}</b> → {=${v[1]}}`);
+const BK3=["Shuwe {=lost} (lose) her dictionary because she {=left} (leave) it on the train.","My teacher {=got} (get) angry with me when I {=forgot} (forget) to do my homework.","When I was seven, my parents {=gave} (give) me a bicycle, which I {=rode} (ride) everywhere.","I {=drove} (drive) the car my father {=bought} (buy).","Ivan just {=caught} (catch) the train in time.","Ali {=wrote} (write) the number on a piece of paper and {=put} (put) it in his pocket."];
+const BK4=["The number of females aged 100 or more <s>is</s> {=was} 76 in 1911 and then nearly doubled in 1941 to 141.","In the past, when we <u>want</u> to go somewhere, we had to walk or ride a horse. → {=wanted}","This chart informs us about how many people <u>were reached</u> the age of 100 or more in the UK between 1911 and 2011. → {=reached}","The amount of leisure time that people spent watching television <u>has dropped</u> to 3% in 2010. → {=dropped}","The cinema attendance of 25–34-year-olds <u>was risen</u> from 60 percent to 80 percent in 2001. → {=rose}"];
+const R17=["I <sup>1</sup>{=went} (go) to Madrid for my last holiday – it <sup>2</sup>{=was} (be) great!","On the first day, I <sup>3</sup>{=visited} (visit) some of the famous sights here including the Prado museum and the Royal Palace. It is different to my usual holidays. Normally, I <sup>4</sup>{=go} (go) to hot places and relax on the beach. At the moment, it's the opposite and it is quite cold here.","On my second day, I <sup>5</sup>{=went} (go) shopping and <sup>6</sup>{=bought} (buy) some souvenirs. That night <sup>7</sup>{=was} (be) really interesting because I <sup>8</sup>{=ate} (eat) in a Spanish restaurant. I usually <sup>9</sup>{=don't try} (not try) new food when I go on holiday, but I am very happy that I <sup>10</sup>{=did} (do) this time.","I <sup>11</sup>{=tried} (try) a traditional meal of soup, vegetables and meat. It <sup>12</sup>{=was} (be) delicious. It <sup>13</sup>{=was} (be) only a short holiday, but I really enjoyed it.","I <sup>14</sup>{=took} (take) lots of photos. What <sup>15</sup>{=did} (do) you do on your holiday? Where <sup>16</sup>{=did} (do) you go?"];
+const B18=["He uses a greeting to start the email.","He says where he went on holiday.","He says how he travelled there.","He says how long he stayed.","He says what he did on holiday.","He says what he usually does on holiday.","He asks about his friend's last holiday.","He asks about his friend's next holiday.","He finishes with his name at the end."].map((s,i)=>s+" {"+([1,1,0,0,1,1,1,0,1][i]?"*✓|✗":"✓|*✗")+"}");
+const B20=["Uses a good structure – greeting to start the email and ends with his/her name.","Says where he/she went on holiday.","Says what he/she did on holiday.","Asks his/her friend about his/her last holiday.","He/She only talks about the information in the instructions.","He/She uses the correct number of words."].map(s=>s+" {✓ done well|? needs improvement}");
+const B06=["I <sup>1</sup>{=went} (go) to Germany with my family last year last February. My family and I <sup>2</sup>{=didn't like} (not like) beach holidays, we <sup>3</sup>{=decided} (decide) to go to Berlin for a weekend.","Usually on holiday, I <sup>4</sup>{=enjoy} (enjoy) visiting lots of famous museums and monuments but we <sup>5</sup>{=didn't have} (not have) time to see everything, so we just <sup>6</sup>{=saw} (see) the main ones, like the Berlin Wall and the Brandenburg Gate. In my opinion, they <sup>7</sup>{=were} (be) both very interesting monuments. I <sup>8</sup>{=learned|learnt} (learn) about them at school last year.","We <sup>9</sup>{=felt} (feel) cold a lot of the time because it <sup>10</sup>{=was} (be) the middle of winter.","Where <sup>11</sup>{=do you like} (you / like) going on holiday? <sup>12</sup>{=Do you prefer} (you / prefer) city breaks in winter or beach holidays in the summer?"];
+const B07B=["twice a week.","when we visited in December.","but I enjoy hiking and horse-riding.","stay with a host family?","at sailing?"];
+const B07=["I go to French lessons {twice a week.}","The weather in Stockholm wasn't very nice {when we visited in December.}","I'm not good at sport {but I enjoy hiking and horse-riding.}","Did you decide to {stay with a host family?}","Are you good {at sailing?}"];
+const B08=["I didn't go on the language exchange {*because|so} my language level wasn't high enough.","{*As|So} we enjoy kayaking, we decided to go on an adventure holiday this year.","The host family spoke English really well {*so|because} I wasn't worried that we wouldn't be able to communicate.","We prefer city breaks {so|*because} we enjoy exploring new places.","{So|*As} my parents enjoy trying traditional food, they went on a food tour."];
+
+/* ---------- Unit 2: People’s lives ---------- */
+const PEOPLE=[["🧑‍🏫","Kenneth Hale","was a linguist who learned and studied many languages"],["🥾","Junko Tabei","was the first woman to climb Mount Everest"],["✊","Nelson Mandela","spent 27 years in prison and then became president of South Africa"],["✍️","Naguib Mahfouz","was an Egyptian writer who won the Nobel Prize in Literature"],["🧪","Kiran Mazumdar-Shaw","started a biotechnology company in India with very little money"],["🚀","Yang Liwei","was the first Chinese astronaut to travel into space"]];
+const FR=["Freya Stark was an explorer and writer who lived at a time when explorers were seen as heroes. She travelled to distant parts of the Middle East, often alone, where very few Europeans – and almost no women – had been before. She also travelled a lot in Turkey, Greece, Italy, Nepal and Afghanistan.","Stark was born in Paris in 1893. As a child she had no formal education. She moved from place to place with her parents, who were artists, and learned [[French]], [[German]] and [[Italian]] on the way. In 1912 she went to London University, but when the First World War began she joined the nurse corps and worked as a nurse in Italy. After the war she came back to London and studied at the School of Oriental Studies. Her studies there led to long journeys in the Middle East, and in the end she became fluent in [[Persian]], [[Russian]] and [[Turkish]].","In 1927, at the age of 33, she went to the Lebanon, using money she had saved. She studied [[Arabic]] there. In 1928 she made a trip to the Jebel Druze, a mountain area in Syria, on a donkey. On another trip she went to a distant part of the Elburz mountains in Iran and drew a map. She was looking for information about an ancient Muslim sect called the Assassins. Her book about them, Valley of the Assassins (1934), became a classic and won her a Gold Medal from the Royal Geographic Society. For the next 12 years she continued to travel and write, in a style that mixed the story of her journeys with her own comments on the people, places, customs, history and politics of the Middle East."];
+const FRs=FR.map(p=>`<p>${p.replace(/\[\[|\]\]/g,"")}</p>`).join("");
+const BANK6=["a place (institution)","a job","a language","an animal / transport","a prize","a period of time"];
+const U6=["First formal education at <sup>1</sup> … {a place (institution)}","Worked as a <sup>2</sup> … in Italy {a job}","Travelled to the Lebanon, where she learned <sup>3</sup> … {a language}","Made a journey to the Syrian mountains on a <sup>4</sup> … {an animal / transport}","In 1934, won a <sup>5</sup> … for a book {a prize}","Spent a further <sup>6</sup> … in the Middle East {a period of time}"];
+const U7=["Born in Paris in 1893","First formal education at <sup>1</sup>{=London University|University of London|London}","Worked as a <sup>2</sup>{=nurse} in Italy","Studied at School of Oriental Studies","Travelled to the Lebanon, where she learned <sup>3</sup>{=Arabic}","Made a journey to the Syrian mountains on a <sup>4</sup>{=donkey}","In 1934, won a <sup>5</sup>{=Gold Medal|medal} for a book","Spent a further <sup>6</sup>{=12 years|twelve years} in the Middle East"];
+const U8=["What <u>word</u> did people use to <u>describe explorers</u> when Stark was alive? {=heroes|hero}","What <u>historical event interrupted</u> Stark’s university education? {=First World War|World War I|World War 1|the First World War|World War One}","What did Stark <u>produce</u> while travelling in <u>Iran</u>, in addition to a book? {=a map|map}","What <u>group of people</u> did Stark research in Iran? {=Assassins|the Assassins|Muslim sect|an ancient Muslim sect}"];
+const MALONE1=["Patrick Malone is a traveller, writer and TV presenter. He was born in 1968 in Basel, Switzerland, where his British parents worked for a medicine company. When he was twelve the family left Switzerland and went back to their home in Britain. He spent the next six years at a local secondary school and then went to Leeds University to study Human Geography. He wanted to become a town planner, but the only job he could find was as a teacher at a local school.","In his holidays and free time he went walking, often covering great distances quickly. Once he walked the whole length of Britain – more than 1,400 kilometres – in less than a month. He liked the experience and the challenge so much that he began walking in other parts of the world, usually in fairly remote places far from big cities. The people he met and the things he saw gave him excellent material for his lessons.","On one trip he met his old university tutor, Don Perkins, who was organising a team of geographers and biologists for a research trip to the Amazon. He asked Malone to join them. The expedition was to last a whole year, so Malone had to leave his job at the school, but he did not hesitate. He sold his car to get some money, bought a plane ticket to Brazil and set off."];
+const MALONE2=["The Amazon expedition lasted six months and covered almost 2,500 kilometres. It was a great success: the team found new kinds of plants and insects, and also a forest tribe that nobody outside had ever heard of. Malone enjoyed the trip so much that he decided to become a full-time explorer. He earned money by writing travel articles for magazines and newspapers and illustrated them with his own photographs.","In 1996 he married Margaret Logan, an American doctor he had met while travelling around Africa. In 1998 their first child, Adam, was born, and the twins Amelia and Jennifer arrived a year later. At that stage many families would settle down, but Margaret and Patrick decided to keep travelling. They spent two years walking around India and another twelve months exploring the islands of Indonesia.","When they came home they wrote a magazine article about travelling with small children. It became so popular that they were asked to write several more. Then a television company offered them a chance to present a TV series about travelling with children. The series ran for 12 years and won several television awards. Today they still make the most of every chance to travel, and they have just come back from the South Pacific."];
+const BANKM1=["a country","a subject","a job","a distance","a description of places","a type of trip / group"];
+const M1=["Moved to <sup>1</sup> … when he was twelve. {a country}","Studied <sup>2</sup> … at university. {a subject}","Got a job as a <sup>3</sup> … {a job}","Once travelled more than <sup>4</sup> … on foot in a single trip. {a distance}","Often went walking in places that were quite <sup>5</sup> … {a description of places}","Joined an <sup>6</sup> … to the Amazon. {a type of trip / group}"];
+const BANKM2=["Britain","expedition","Human Geography","1,400 kilometres","remote","teacher"];
+const M2=["Born in Switzerland in 1968","Moved to <sup>1</sup>{Britain} when he was twelve.","Studied <sup>2</sup>{Human Geography} at university.","Got a job as a <sup>3</sup>{teacher}","Once travelled more than <sup>4</sup>{1,400 kilometres} on foot in a single trip.","Often went walking in places that were quite <sup>5</sup>{remote}","Joined an <sup>6</sup>{expedition} to the Amazon."];
+const M3=["Travelled 2,500 kilometres through the Amazon.","<sup>7</sup>{=discovered|found} a tribe that nobody knew existed.","<sup>8</sup>{=married} someone he met on a trip.","They had <sup>9</sup>{=three children|3 children}: Adam, Amelia and Jennifer.","Explored the Indonesian islands for <sup>10</sup>{=twelve months|12 months|a year}.","Made a successful <sup>11</sup>{=TV series|television series|TV show}.","Still likes to <sup>12</sup>{=travel} whenever possible."];
+const EARLE=["Sylvia Earle is an underwater explorer and marine biologist, born in the USA in 1935. As a child she loved to stand on the beach for hours and look at the sea, wondering what it was like below the surface.","She made her first dive when she was 16, and that dive made her decide to become an underwater explorer. Since then she has spent more than 6,500 hours under water and has led more than seventy expeditions all over the world. She has also made the deepest dive ever, to a record-breaking depth of 381 metres.","In 1970 she became famous when she was captain of the first all-female team to live under water. The women spent two weeks in an underwater ‘house’. Their research showed the damage that pollution was doing to sea life, especially to coral reefs. The team also studied the problem of over-fishing: people were catching too many fish, and many species were in danger of becoming extinct.","Since then she has written several books and magazine articles that suggest ways of reducing the damage. One way, she believes, is to get our seafood from fish farms, so that less fishing is done at sea. She no longer eats seafood herself, but she understands how important it is in people’s diets. She says it would be wrong to tell people to stop eating fish from the sea, but they must reduce the effect they are having on the ocean’s supplies."];
+const E2=["{a a woman who has an interesting hobby|*b a scientist who wants to know more about the sea|c a student who wants to become an underwater explorer}"];
+const E3=["What <u>career</u> did Sylvia decide to follow after her <u>first dive</u>? {=underwater explorer|an underwater explorer|explorer}","<u>How far</u> under water did she go in order to break a <u>world record</u>? {=381 metres|381 m|381}","What was <u>causing harm</u> to everything living in the sea? {=pollution}","<u>Where</u> does Sylvia think we should get our fish from? {=fish farms|fish farm}"];
+const E4=["Sylvia Earle lives in the USA. {TRUE|FALSE|*NOT GIVEN}","Until 1970, nobody had lived underwater before. {TRUE|FALSE|*NOT GIVEN}","Sylvia Earle was worried about the amount of fish that were being caught. {*TRUE|FALSE|NOT GIVEN}","Her books offer some solutions to marine problems. {*TRUE|FALSE|NOT GIVEN}","She thinks people should avoid eating seafood. {TRUE|*FALSE|NOT GIVEN}"];
+const story=a=>`<div class="story" style="font-size:16px">${a.map(p=>`<p>${p}</p>`).join("")}</div>`;
+
+/* ---------- tab table ---------- */
+const TD=[
+["words","1 · Words",[["v1","Words Ex 1: choose the word"],["v2","Words Ex 2: translate into English"]]],
+["verbs","2 · Irregular verbs",[["iv1","Irregular verbs Ex 1: past form"]]],
+["gram","3 · Grammar",[["g1","Block 1 Ex A: Present or Past?"],["g1b","Block 1 Ex B: time words"],["g2","Block 2 Ex A: +ed (spelling)"],["g2b","Block 2 Ex B: regular verbs in sentences"],["g3","Block 3: irregular verbs in sentences"],["g4","Block 4: was / were"],["g5","Block 5 Ex A: negatives"],["g5b","Block 5 Ex B: choose the correct form"],["g6","Block 6 Ex A: questions"],["g6b","Block 6 Ex B: short answers"],["g7","Block 7: Present or Past Simple?"]]],
+["book","4 · Unit 04 (book)",[["b13","Ex 13: Anna – which form?"],["b14","Ex 14: Present simple or Past simple?"],["b15","Ex 15: verb mistakes in the summary"],["bk1","Key grammar 1: infinitive → past"],["bk3","Key grammar 3: past tense in sentences"],["b16","Writing Ex 16: read Simon’s email"],["b17","Writing Ex 17: complete the email"],["b18","Writing Ex 18: features of the email"]]],
+["read","5 · Reading: People’s lives",[["u1","Starting off Ex 1: who did what?"],["u2","Starting off Ex 2: who do you admire?"],["u3","Reading 1 Ex 1: travelling (discuss)"],["u4","Reading 1 Ex 2: life or opinions?"],["u5","Reading 1 Ex 3: languages of Freya"],["u6","Freya Ex 4: what information?"],["u7","Freya Ex 5: flow chart"],["u8","Freya Ex 6–7: short answers"]]],
+["speak","6 · Speaking",[["b21","Speaking Ex 21: Anna’s story"],["b22","Speaking Ex 22: prepare notes"],["b23","Speaking Ex 23: tell about your trip"],["u9","Reading 1 Ex 8: group discussion"]]],
+["hgram","🏠 HW 1 · Grammar",[["h1","HW Block 1: Present or Past?"],["h2","HW Block 2 Ex A: +ed"],["h2b","HW Block 2 Ex B: sentences"],["h3","HW Block 3: irregular verbs"],["h4","HW Block 4: was / were"],["h5","HW Block 5 Ex A: negatives"],["h5b","HW Block 5 Ex B: correct form"],["h6","HW Block 6 Ex A: questions"],["h6b","HW Block 6 Ex B: Do / Did / Was / Were"],["h7","HW Block 7 Ex A: Present or Past Simple"],["h8","HW Block 7 Ex B: correct the mistake"]]],
+["hverbs","🏠 HW 2 · Words & verbs",[["v3","HW Words: ocean & nature"],["v4","HW Words: trip / journey / travel"],["iv2","HW Verbs: past → infinitive"],["iv3","HW Verbs: choose the past form"],["iv4","HW Verbs: mixed list"]]],
+["hbook","🏠 HW 3 · Book",[["bk4","Key grammar 4: IELTS mistakes"],["b06","Ex 06: Sarah’s email"],["b07","Ex 07: match the halves"],["b08","Ex 08: because / so / as"]]],
+["hread","🏠 HW 4 · Reading 2",[["m1","Malone Ex 1: what information?"],["m2","Malone Ex 2: flow chart (Part 1)"],["m3","Malone Ex 3: gaps 7–12 (Part 2)"],["e1","Earle Ex 4: discuss the picture"],["e2","Earle Ex 5: predict the passage"],["e3","Earle Ex 6: short answers"],["e4","Earle Ex 7: TRUE / FALSE / NOT GIVEN"]]],
+["hwrite","🏠 HW 5 · Writing",[["b19","Writing Ex 19: your email"],["b20","Writing Ex 20: check your email"]]],
+["send","🚀 Send",[]]];
+const NAMES={};TD.forEach(t=>t[2].forEach(e=>NAMES[e[0]]=e[1]));
+const R={words:rWords,verbs:rVerbs,gram:rGram,book:rBook,read:rRead,speak:rSpeak,hgram:rHGram,hverbs:rHVerbs,hbook:rHBook,hread:rHRead,hwrite:rHWrite,send:rSend};
+let TABS=TD.map(t=>({id:t[0],t:t[1],ex:t[2].map(e=>e[0]),r:R[t[0]]}));
+window.MIRAE_PARTS=TABS.filter(t=>t.ex.length).map(t=>({g:t.t.replace(/^\S+ · /,""),t:t.ex.map(e=>({k:"e:"+e,n:NAMES[e]}))}));
+const PICK=window.MIRAE_PICK||null;
+if(PICK){PICK.used=true;TABS.forEach(t=>t.ex=t.ex.filter(e=>PICK.has("e:"+e)));TABS=TABS.filter(t=>t.id==="send"||t.ex.length)}
+const show=e=>!PICK||PICK.has("e:"+e);
+const ALL_EX=()=>TABS.reduce((a,t)=>a.concat(t.ex),[]);
+
+/* ===== ENGINE ===== */
+let cur=TABS[0].id;
+function start(){const n=$("nameInput").value.trim();if(!n){$("nameInput").focus();return}
+  if(STATE.name&&STATE.name!==n)STATE={name:n,res:{}};STATE.name=n;save();
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("whoLine").textContent="Student: "+n;$("whoLine").classList.remove("hidden");go(cur)}
+function tabDone(t){return t.ex.length&&t.ex.every(e=>STATE.res[e])}
+function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button id="nb-${t.id}" class="${t.id===cur?"active":""} ${tabDone(t)?"done":""}" onclick="go('${t.id}')">${t.t}</button>`).join("");
+  const all=ALL_EX();$("pbar").style.width=(all.length?Math.round(100*all.filter(e=>STATE.res[e]).length/all.length):0)+"%";
+  const a=$("nb-"+cur);if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
+function go(id){cur=id;renderNav();scrollTo({top:0,behavior:"smooth"});$("pane").innerHTML="";
+  TABS.find(t=>t.id===id).r();
+  const i=TABS.findIndex(t=>t.id===id),T=TABS[i];
+  if(T.ex.length)$("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" onclick="redo('${id}')">🔁 Сделать раздел заново</button></div>`);
+  if(i<TABS.length-1)$("pane").insertAdjacentHTML("beforeend",`<div class="actions" style="text-align:right"><button class="primary" style="background:var(--gold);color:var(--indigo)" onclick="go('${TABS[i+1].id}')">Next: ${TABS[i+1].t.replace(/^\S+ · /,"")} →</button></div>`)}
+function redo(id){if(!confirm("Начать этот раздел заново? Прежние ответы сотрутся."))return;TABS.find(t=>t.id===id).ex.forEach(e=>delete STATE.res[e]);save();go(id)}
+function card(h){$("pane").insertAdjacentHTML("beforeend",`<div class="card">${h}</div>`);return $("pane").lastElementChild}
+function setRes(id,r){STATE.res[id]=r;save();renderNav()}
+const EX={};
+const BTNS=id=>`<div class="actions"><button class="primary" onclick="chk('${id}')">Check</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`;
+/* sels: {answer} — выбор из списка bank; {a~b} — допустимы оба; {A|*B|C} — кнопки, * = верный (без * — проверяет учитель); {=word|alt} — вписать */
+function sels(id,items,host,bank,n0){const g=[];let h="";
+  items.forEach((t,i)=>{h+='<div class="q">'+(n0?`<span class="n">${n0+i}</span>`:"")+t.replace(/\{([^}]+)\}/g,(m,a)=>{const gid=id+"-g"+g.length;
+    if(a[0]=="="){g.push({a:a.slice(1).split("|")});return `<input type="text" class="gap" id="${gid}" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+    if(a.includes("|")){const o=a.split("|"),c=o.find(x=>x[0]=="*"),O=o.map(x=>x.replace(/^\*/,""));g.push({a:c?[c.slice(1)]:null});
+      return `<span class="ch" id="${gid}">${O.map(x=>`<button onclick="pick('${gid}',this)">${x}</button>`).join("")}</span>`}
+    g.push({a:a.split("~")});return `<select id="${gid}"><option value="">…</option>${bank.map(b=>`<option>${b}</option>`).join("")}</select>`})+"</div>"});
+  host.insertAdjacentHTML("beforeend",h+BTNS(id));EX[id]={g}}
+function pick(g,b){const s=$(g);s.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");s.dataset.v=b.textContent}
+const gv=e=>e.tagName=="SPAN"?(e.dataset.v||""):e.value;
+function chk(id){if(EX[id]&&EX[id].mk)return mchk(id);const D=EX[id];let ok=0,n=0;const wrong=[],lines=[];
+  D.g.forEach((x,i)=>{const e=$(id+"-g"+i),val=gv(e),f=e.nextElementSibling;if(f&&f.classList.contains("fix"))f.remove();
+    if(x.a){n++;const good=x.a.some(a=>norm(a)===norm(val));e.classList.remove("ok","bad");e.classList.add(good?"ok":"bad");
+      if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>b.classList.remove("right"));
+      if(good)ok++;else{wrong.push(`${i+1}) "${val||"—"}" (✓ ${x.a[0]})`);
+        if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>{if(norm(b.textContent)===norm(x.a[0]))b.classList.add("right")});
+        else e.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x.a[0])}</span>`)}}
+    else lines.push(`${i+1}) ${val||"—"}`)});
+  $(id+"-score").textContent=n?`Score: ${ok} / ${n}`+(ok===n?" 🔥":" · исправьте красные и нажмите Check ещё раз"):"Saved ✓ — your teacher will check your answers";
+  if(n){const H=(STATE.hist=STATE.hist||{}),a=(H[id]=H[id]||[]),p=a[a.length-1];
+    if(!p||p.s!==ok||p.w.join("|")!==wrong.join("|")){a.push({s:ok,t:n,w:wrong.slice()});if(a.length>12)a.splice(1,1)}}
+  D.done=1;setRes(id,{score:ok,total:n,wrong,lines})}
+/* opn: письменные ответы (обсуждение) — уходят учителю */
+function opn(id,prompts,host){host.insertAdjacentHTML("beforeend",prompts.map((p,i)=>`<div class="q"><span class="n">${i+1}</span>${p}<textarea id="${id}-t${i}" rows="2" placeholder="Write 2–3 sentences…"></textarea></div>`).join("")+
+  `<div class="actions"><button class="primary" onclick="saveOpen('${id}')">Save</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`);EX[id]={n:prompts.length}}
+function saveOpen(id){const lines=[];for(let i=0;i<EX[id].n;i++){const t=$(`${id}-t${i}`).value.trim();lines.push(`${i+1}) ${t||"—"}`)}
+  setRes(id,{score:0,total:0,wrong:[],lines});$(id+"-score").textContent="Saved ✓ — your teacher will read it"}
+const aud=(id,src)=>`<div class="player"><audio id="${id}" controls preload="metadata" src="${src}"></audio><div><button class="sm" onclick="$('${id}').currentTime=Math.max(0,$('${id}').currentTime-5)">⏪ 5 sec</button><button class="sm" onclick="$('${id}').playbackRate=.8">🐢 0.8×</button><button class="sm" onclick="$('${id}').playbackRate=1">1×</button></div><div class="warn hidden" id="${id}E">Аудио пока не загружено (${src}). Попросите преподавателя добавить файл.</div></div>`;
+
+/* ===== TABS ===== */
+const X=(id,step,title,p,items,bank,n0)=>{if(show(id))sels(id,items,card(`<div class="step">${step}</div><h2>${title}</h2>${p}`),bank||[],n0===undefined?1:n0)};
+const O=(id,step,title,p,prompts)=>{if(show(id))opn(id,prompts,card(`<div class="step">${step}</div><h2>${title}</h2>${p}`))};
+function wr(id,prompt,host,min,max){host.insertAdjacentHTML("beforeend",`<div class="q">${prompt}<textarea id="${id}-t0" rows="14" placeholder="Hi Hannah,&#10;&#10;…" oninput="wc('${id}',${min},${max})"></textarea><div class="muted" id="${id}-wc">Words: 0 (need ${min}–${max})</div></div><div class="actions"><button class="primary" onclick="saveOpen('${id}')">Save</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`);EX[id]={n:1}}
+function wc(id,a,b){const t=$(id+"-t0").value.trim(),n=t?t.split(/\s+/).length:0,e=$(id+"-wc");e.textContent=`Words: ${n} (need ${a}–${b})`;e.style.color=n>=a&&n<=b?"var(--ok)":""}
+function mk(id,text,host){let h="";text.split(/(\s+)/).forEach(tok=>{if(/^\s+$/.test(tok)){h+=tok.includes("\n")?"<br><br>":" ";return}const m=tok.match(/^(.*?)\[\[(.+?)\]\](.*)$/);h+=m?`${m[1]}<span class="mw" data-c="1" onclick="this.classList.toggle('on')">${m[2]}</span>${m[3]}`:`<span class="mw" data-c="0" onclick="this.classList.toggle('on')">${tok}</span>`});
+  host.insertAdjacentHTML("beforeend",`<div class="story" id="${id}-box" style="font-size:16px;line-height:2.1">${h}</div><div class="actions"><button class="primary" onclick="chk('${id}')">Check</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`);EX[id]={mk:1}}
+function mchk(id){const sp=[...document.querySelectorAll(`#${id}-box .mw`)];let ok=0,n=0,extra=0;const bad=[];
+  sp.forEach(s=>{const c=s.dataset.c==="1",on=s.classList.contains("on");s.classList.remove("good","miss","wrong");
+    if(c){n++;if(on){ok++;s.classList.add("good")}else{s.classList.add("miss");bad.push("missed: "+s.textContent)}}else if(on){extra++;s.classList.add("wrong");bad.push("not a language: "+s.textContent)}});
+  const sc=Math.max(0,ok-extra);$(id+"-score").textContent=`Score: ${sc} / ${n}`+(sc===n&&!bad.length?" 🔥":" · зелёное — верно, пунктир — пропущено, красное — лишнее");
+  const H=(STATE.hist=STATE.hist||{}),a=(H[id]=H[id]||[]);a.push({s:sc,t:n,w:bad.slice()});if(a.length>12)a.splice(1,1);setRes(id,{score:sc,total:n,wrong:bad,lines:[]})}
+const HW=(n,t,note)=>card(`<h2>🏠 Block ${n} · ${t}</h2><p class="muted">${note||"Повторите объяснение блока во вкладке 3 · Grammar, потом делайте упражнения."}</p>`);
+
+function rWords(){
+  card(`<h2>1 · Words</h2><p class="muted">Нажмите 🔊, чтобы послушать. Повторите вслух.</p><div class="tip"><b>trip / journey / travel.</b> <b>trip</b> = поездка, отпуск, поездка по работе или учёбе (<i>a trip to Spain</i>). <b>journey</b> = дорога из одного места в другое (<i>a long journey by train</i>). <b>travel</b> = глагол «путешествовать» (<i>I travel a lot</i>). Нельзя говорить «a travel».</div><div class="sub">Travel &amp; explorers</div><div class="words">${wl(VT)}</div><div class="sub">The ocean</div><div class="words">${wl(VO)}</div>`);
+  X("v1","Words · Ex 1","Choose the word",`<p>Complete the sentences with words from the box.</p>${pills(srt(V1B))}`,V1,srt(V1B));
+  X("v2","Words · Ex 2","Translate into English","<p>Напишите слово по-английски.</p>",V2);
+}
+function rVerbs(){
+  card(`<h2>2 · Irregular verbs</h2><p class="muted">Эти глаголы не берут -ed. Учите вслух по 5 штук. 🔊 — послушать. Форма одна для всех лиц.</p>`);
+  [["A · Very common",GA],["B · -ought, -aught, -ost and others",GB],["C · More irregular verbs",GC]].forEach(g=>card(`<div class="sub">Group ${g[0]}</div><table class="res"><tr><th style="text-align:left">Infinitive</th><th style="text-align:left">Past</th><th style="text-align:left">Перевод</th><th></th></tr>${g[1].map(v=>`<tr><td>${v[0]}</td><td><b>${v[1].replace("|"," / ")}</b></td><td class="muted">${v[2]}</td><td><button class="sm" onclick="say('${v[0]}, ${v[1].split("|")[0]}')">🔊</button></td></tr>`).join("")}</table>`));
+  X("iv1","Verbs · Ex 1","Write the past form","<p>Write the Past Simple form (Groups A and B).</p>",IV1);
+}
+function rGram(){
+  card(`<h2>3 · Past Simple step by step</h2><p class="muted">7 коротких блоков. В каждом: объяснение → упражнение. Читайте по порядку, не спешите. Домашние упражнения к каждому блоку — во вкладке 🏠 HW 1.</p>`);
+  TH[0].forEach(h=>card(h));
+  X("g1","Block 1 · Ex A","Present or Past?","<p>Read the sentence. Is it Present or Past?</p>",G1);
+  X("g1b","Block 1 · Ex B","Time words","<p>Which time does the word show?</p>",G1B);
+  TH[1].forEach(h=>card(h));
+  X("g2","Block 2 · Ex A","Make the Past Simple","<p>Write the past form (watch the spelling rules).</p>",G2);
+  X("g2b","Block 2 · Ex B","Regular verbs in sentences","<p>Put the verb in brackets into the Past Simple.</p>",G2B);
+  TH[2].forEach(h=>card(h));
+  X("g3","Block 3","Irregular verbs in sentences","<p>Put the verb in brackets into the Past Simple. Use the table in tab 2 if you need it.</p>",G3);
+  TH[3].forEach(h=>card(h));
+  X("g4","Block 4","was or were?","<p>Choose the correct form.</p>",G4);
+  TH[4].forEach(h=>card(h));
+  X("g5","Block 5 · Ex A","Make the sentence negative","<p>Write the negative form (didn’t / wasn’t / weren’t + verb).</p>",G5);
+  X("g5b","Block 5 · Ex B","Choose the correct form","<p>Only one form is correct.</p>",G5B);
+  TH[5].forEach(h=>card(h));
+  X("g6","Block 6 · Ex A","Make the question","<p>Write the question.</p>",G6);
+  X("g6b","Block 6 · Ex B","Short answers","<p>Complete the short answer.</p>",G6B);
+  TH[6].forEach(h=>card(h));
+  X("g7","Block 7","Present or Past Simple?","<p>Look at the time word. Choose the correct form.</p>",G7);
+}
+function rBook(){
+  card(`<h2>4 · Unit 04 · Grammar &amp; Writing</h2><p class="muted">Grammar: Past simple and Present simple (Ex 13–15, Key grammar), then Writing: Emails (Ex 16–18).</p>`);
+  card(`<div class="step">Ex 13</div><h2>Read Part 1 of the interview with Anna again</h2><p>Look at the six numbered phrases. Which one describes a <b>present state</b>? A <b>habit or regular activity</b>? An <b>action completed in the past</b>?</p>${ANNA}`);
+  X("b13","Grammar · Ex 13","Which meaning?","<p>Choose for each numbered phrase.</p>",B13,[],0);
+  X("b14","Grammar · Ex 14","Present simple or Past simple?","<p>Match the phrases 1–6 with the tenses.</p><div class=\"tip\"><b>Grammar box:</b> Present simple — states and habits (<i>I'm not good at sports. I go to French lessons twice a week.</i>). Past simple — finished actions (<i>I decided to go…</i>). Negative: <i>don't / didn't</i>. Questions: <i>Do you…? Did you…?</i></div>",B14,[],0);
+  X("b15","Grammar · Ex 15","Verb form mistakes","<p>Look at the verb form mistakes 1–6 in the summary. Rewrite the verbs correctly. (Some verbs are already correct — write them again.)</p>",B15,[],0);
+  card(`<h2>Key grammar · Past simple</h2><p class="muted">The past simple is used to talk about things which happened at a time before now or things which are finished.</p>`);
+  X("bk1","Key grammar · 1","Complete the tables","<p>Infinitive → past. (be → <b>was / were</b> is the example.) 🔊 Click the verbs in tab 2 to check the sound.</p>",BK1);
+  X("bk3","Key grammar · 3","Past tense in sentences","<p>Complete these sentences with the past tense of the verbs in brackets.</p>",BK3);
+  card(`<h2>Writing: Emails</h2>`);
+  O("b16","Writing · Ex 16","Read the email quickly","<p>You are going to read an email from your friend Simon about his holiday. Take <b>two minutes</b> to read the email quickly and answer the questions.</p><div class=\"story\" style=\"font-size:16px\"><b>To:</b> Tony · <b>From:</b> Simon<br>Hi Tony,"+R17.map(s=>"<p>"+s.replace(/<sup>\d+<\/sup>\{=[^}]+\}/g,"_____")+"</p>").join("")+"Simon</div>",["Where did he go?","Why was this holiday different to his trips before?"]);
+  X("b17","Writing · Ex 17","Complete the email","<p>Read the email again. Then, complete the email using the correct form of the verbs in brackets.</p>",R17,[],0);
+  X("b18","Writing · Ex 18","Features of the email","<p>Look again at Simon’s email. In the table below, tick ✓ the features that he uses.</p>",B18);
+}
+function rRead(){
+  card(`<h2>5 · Unit 2 · People’s lives</h2><p class="muted">Starting off · Reading 1 (Flow-chart completion, Short-answer questions)</p>`);
+  X("u1","Starting off · Ex 1","Each of these people did something really difficult or unusual","<p>What do you think it was? Match each person (photos 1–6) with what they did.</p><div class=\"tip\" style=\"font-size:14px\">Ex 2 (Student A / Student B, page 175) — работа в парах по книге; здесь — краткие факты.</div>"+`<p>${PEOPLE.map((x,i)=>`<span class="pill">${i+1} ${x[0]} ${x[1]}</span>`).join("")}</p>`,PEOPLE.map(x=>`<span class="emo">${x[0]}</span> <b>${x[1]}</b> {${x[2]}}`),srt(PEOPLE.map(x=>x[2])),0);
+  O("u2","Starting off · Ex 2","Which person do you most admire?","<p>Take turns to tell each other about the people in the photos, then decide which of these people you <b>most admire</b>, and why.</p>",["I most admire … because …"]);
+  O("u3","Reading 1 · Ex 1","Work in pairs","<p>You are going to read a passage about <b>Freya Stark</b>, a woman who travelled a lot. Before you read, answer these questions.</p>",["Do you like travelling? Why? / Why not?","Do you think it’s better to travel alone or with friends? Why?"]);
+  card(`<div class="step">Ex 2 · Read the passage quickly</div><h2>Freya Stark, explorer and writer</h2><p class="muted"><i>Freya Stark travelled to many areas of the Middle East, often alone.</i> Text rewritten from the textbook passage (p. 18); facts are the same.</p><div class="story" style="font-size:16px">${FRs}</div>`);
+  X("u4","Reading 1 · Ex 2","Read the passage quickly","<p>Is it about Freya Stark’s life or her opinions?</p>",["The passage is about {*her life|her opinions}."],[],0);
+  if(show("u5"))mk("u5",FR.join("\n"),card(`<div class="step">Ex 3</div><h2>Underline the languages</h2><p>Read the passage quickly again and <b>underline all the languages Freya could speak</b>: tap a word to mark it.</p>`));
+  X("u6","Freya · Ex 4","What type of information do you need for each gap?","<p>Look at the flow chart. Choose the type of information.</p>",U6,BANK6,0);
+  X("u7","Freya · Ex 5","Complete the flow chart","<div class=\"tip\"><b>Exam advice · Flow-chart completion:</b> decide what information you need in each gap. Spell your answers correctly.</div><p>Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the passage for each answer.</p>",U7,[],0);
+  X("u8","Freya · Ex 6–7","Short-answer questions","<p>The key ideas are underlined (Ex 6). Now answer the questions (Ex 7). Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the passage for each answer.</p><div class=\"tip\"><b>Exam advice · Short-answer questions:</b> underline the key ideas in each question; read the passage quickly to find where each key idea is dealt with, then read carefully; copy the words and/or numbers you need from the passage exactly.</div>",U8);
+}
+function rSpeak(){
+  card(`<h2>6 · Speaking</h2><p class="muted">Speak English! Говорите вслух, потом коротко запишите.</p>`);
+  O("b21","Speaking · Ex 21","In pairs, discuss the questions","",["What did you find most interesting about Anna’s story in Exercises 7 and 9?","Have you had a similar experience to Anna? What happened? Describe your experience.","If you haven’t had a similar experience to Anna, would you like to? Why / Why not?"]);
+  O("b22","Speaking · Ex 22","Read the task. What would you say?","<p>Spend <b>one minute</b> preparing what you could say and make some notes.</p><div class=\"tip\"><b>Describe a trip you really liked.</b> You should say: where you went · what you did on the trip · why you went · why you liked it so much.</div><div class=\"tip\" style=\"font-size:14px\"><b>Tip:</b> trip = a journey, a holiday or to travel for business or study. There is a difference between a <i>trip</i>, a <i>journey</i> and the verb <i>to travel</i>.</div>",["Where you went","What you did on the trip","Why you went","Why you liked it so much"]);
+  O("b23","Speaking · Ex 23","Now, do the task","<ul><li>Work in pairs. Student A — speak for 1–2 minutes about your own travel experiences. Student B — listen. Swap roles.</li></ul><div class=\"tip\"><b>Exam speaking task — talk about your own experiences.</b> You get one minute to prepare and a task card; write notes on paper, not on the card. Do <b>not</b> give very short answers: speak for 1–2 minutes, give examples and reasons, and be ready for more questions on the same topic.</div><p>Use Past Simple! <i>Last year I went to… We stayed… I didn’t expect… Did I like it? Yes, it was…</i></p>",["Write 3–4 sentences you said (Past Simple)."]);
+  O("u9","Reading 1 · Ex 8","Work in small groups","",["Which places would you like to travel to? Why?","Do you think it’s important to speak the language of places you travel to? Why?"]);
+}
+function rHGram(){
+  card(`<h2>🏠 HW 1 · Grammar</h2><p class="muted">Домашние упражнения идут блоками — так же, как объяснение в классе. Пока не закончите блок, к следующему не переходите.</p>`);
+  HW(1,"Present or Past?");X("h1","HW · Block 1","Present or Past?","<p>Choose Present or Past.</p>",H1);
+  HW(2,"Regular verbs +ed");X("h2","HW · Block 2 · Ex A","Make the Past Simple","<p>Write the past form.</p>",H2);X("h2b","HW · Block 2 · Ex B","Sentences","<p>Put the verb in brackets into the Past Simple.</p>",H2B);
+  HW(3,"Irregular verbs");X("h3","HW · Block 3","Irregular verbs","<p>Put the verb in brackets into the Past Simple.</p>",H3);
+  HW(4,"was / were");X("h4","HW · Block 4","was / were","<p>Choose the correct form.</p>",H4);
+  HW(5,"Negatives");X("h5","HW · Block 5 · Ex A","Make it negative","<p>Write the negative form.</p>",H5);X("h5b","HW · Block 5 · Ex B","Correct form","<p>Choose the correct form.</p>",H5B);
+  HW(6,"Questions");X("h6","HW · Block 6 · Ex A","Make the question","<p>Write the question.</p>",H6);X("h6b","HW · Block 6 · Ex B","Do / Did / Was / Were","<p>Choose the correct word.</p>",H6B);
+  HW(7,"Present Simple vs Past Simple");X("h7","HW · Block 7 · Ex A","Present or Past Simple?","<p>Put the verbs into the correct form. Look at the time words!</p>",H7);X("h8","HW · Block 7 · Ex B","Correct the mistake","<p>Each sentence has a mistake. Write the correct form.</p>",H8);
+}
+function rHVerbs(){
+  card(`<h2>🏠 HW 2 · Words &amp; verbs</h2><p class="muted">Повторите слова во вкладке 1 и глаголы во вкладке 2.</p>`);
+  X("v3","HW · Words","Ocean & nature",`<p>Complete the sentences with words from the box.</p>${pills(srt(V3B))}`,V3,srt(V3B));
+  X("v4","HW · Words","trip / journey / travel","<p>Choose the correct word.</p>",V4);
+  X("iv2","HW · Verbs","Past → infinitive","<p>Write the infinitive.</p>",IV2);
+  X("iv3","HW · Verbs","Choose the past form","<p>Only one form exists.</p>",IV3);
+  X("iv4","HW · Verbs","Mixed list","<p>Regular and irregular verbs: write the past form.</p>",IV4);
+}
+function rHBook(){
+  card(`<h2>🏠 HW 3 · Book exercises</h2>`);
+  X("bk4","Key grammar · 4","IELTS candidates often make mistakes when writing about the past","<p>Correct the mistake in each sentence: write the correct verb form.</p>",BK4);
+  card(`<div class="step">Ex 06</div><h2>Complete Sarah’s email</h2><p class="muted">To: Tony · From: Sarah. Hi Tony,</p>`);
+  X("b06","Ex 06","Complete the email","<p>Use the correct form of the verbs in brackets.</p>",B06,[],0);
+  X("b07","Ex 07","Match the two halves of the sentence","<p>Choose the ending for each beginning.</p>",B07,srt(B07B),0);
+  X("b08","Ex 08","Choose the best answer","<p>because / so / as.</p>",B08);
+}
+function rHRead(){
+  card(`<h2>🏠 HW 4 · Reading 2</h2><p class="muted">Patrick Malone and Sylvia Earle. Texts are rewritten from the textbook passages; the facts are the same.</p>`);
+  X("m1","Malone · Ex 1","What type of information do you need for each gap?","<p>You are going to read about a traveller and explorer called <b>Patrick Malone</b>. Look at the flow chart. Choose the type of information.</p>",M1,BANKM1,0);
+  card(`<div class="step">Patrick Malone (Part 1)</div><h2>Read the passage</h2>${story(MALONE1)}`);
+  X("m2","Malone · Ex 2","Complete the flow chart","<p>Use the words in the box to complete the flow chart, then check your answers by reading the passage.</p>"+pills(srt(BANKM2)),M2,srt(BANKM2),0);
+  card(`<div class="step">Patrick Malone (Part 2)</div><h2>Read the next part of the passage</h2>${story(MALONE2)}`);
+  X("m3","Malone · Ex 3","Complete gaps 7–12","<p>Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> for each one.</p>",M3,[],0);
+  card(`<h2>Reading 2 · Short-answer questions; True / False / Not Given</h2><div class="story" style="text-align:center;font-size:60px">🤿</div><p class="muted">Picture: a diver in a deep-sea suit next to a small submarine.</p>`);
+  O("e1","Earle · Ex 4","Look at the picture","",["What do you think this person does?","What are the dangers involved in a job like this?"]);
+  X("e2","Earle · Ex 5","Predict","<p>You are going to read a passage about a woman called <b>Sylvia Earle</b>. Before you read, look at the title (<i>Sylvia Earle, underwater hero</i>) and the subheading (<i>She has spent her working life studying the world’s oceans</i>). What do you think the passage will talk about?</p>",E2,[],0);
+  card(`<div class="step">Sylvia Earle, underwater hero</div><h2>Read the passage</h2>${story(EARLE)}`);
+  X("e3","Earle · Ex 6","Short-answer questions","<p>Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the passage for each answer.</p>",E3);
+  X("e4","Earle · Ex 7","TRUE / FALSE / NOT GIVEN","<p>Decide if these statements are TRUE, FALSE or NOT GIVEN according to the information in the passage.</p><div class=\"tip\" style=\"font-size:14px\"><b>NOT GIVEN</b> — в тексте об этом нет информации.</div>",E4);
+}
+function rHWrite(){
+  card(`<h2>🏠 HW 5 · Writing</h2><p class="muted">Используйте план: Hi Hannah, → где вы были → что вы делали (Past Simple!) → вопросы Hannah → ваше имя.</p>`);
+  if(show("b19"))wr("b19",`<div class="step">Writing · Ex 19</div><h2>Now, read the task and write your email</h2><p>Your friend, Hannah, wants to know about your last holiday. She wants to know where you went and what you did. Write an email to your friend. In your email you should:</p><ul><li>say where you went.</li><li>say what you did there.</li><li>ask your friend about his/her last holiday.</li><li>Write <b>150–175 words</b>.</li></ul>`,card(""),150,175);
+  X("b20","Writing · Ex 20","Check your email","<p>In pairs, compare your emails from Exercise 19. Complete the table to see what your partner did well and what you think needs to be improved. (Or check your own email.)</p>",B20);
+}
+function rSend(){
+  const rows=ALL_EX().map(k=>{const r=STATE.res[k];return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?(r.total?`<b>${r.score} / ${r.total}</b>`:"✍️ saved"):'<span class="muted">not done</span>'}</td></tr>`}).join("");
+  card(`<h2>🚀 Send to your teacher</h2><table class="res">${rows}</table>
+  <div class="actions"><button class="primary" onclick="sendResults(null,this)">Send all results 📩</button><button class="sm" onclick="if(confirm('Start again from zero?')){STATE={name:STATE.name,res:{},hist:STATE.hist};save();go(TABS[0].id)}">Reset</button></div><div class="feedback" id="sendFb"></div>`);
+}
+function rep(ids){let t=`🏖 <b>${TITLE}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`,tot=0,max=0,fin=0;
+  ids.forEach(k=>{const r=STATE.res[k];if(!r){t+=`\n▫️ ${NAMES[k]}: —`;return}
+    if(r.total){const H=(STATE.hist||{})[k]||[],a=H[0]||{s:r.score,t:r.total,w:r.wrong},z=H[H.length-1]||a;
+      tot+=a.s;fin+=z.s;max+=a.t;
+      t+=`\n${z.s===z.t?"✅":"🔸"} <b>${NAMES[k]}: ${z.s}/${z.t}</b>`+(H.length>1?` · с 1-й попытки ${a.s}/${a.t} · попыток: ${H.length}`:"");
+      const bad=H.filter(h=>h.w.length);
+      (bad.length?bad:[a]).filter(h=>h.w.length).slice(0,5).forEach(h=>{if(H.length>1)t+=`\n   ✗ попытка ${H.indexOf(h)+1} (${h.s}/${h.t}):`;h.w.forEach(w=>t+=`\n   • ${esc(w)}`)});
+      if(bad.length>5)t+=`\n   … ещё ошибочных попыток: ${bad.length-5}`}
+    else t+=`\n✍️ <b>${NAMES[k]}</b> (проверить вручную)`;
+    (r.lines||[]).forEach(w=>t+=`\n   ${esc(w)}`)});
+  if(max)t+=`\n\n<b>Total с 1-й попытки: ${tot}/${max}</b>`+(fin!==tot?` · после исправлений: ${fin}/${max}`:"");return t}
+function sendResults(ids,btn){const fb=$(ids?ids[0]+"-fb":"sendFb");saveLive();
+  if(window.MIRAE){fb.textContent="✅ Saved! Your teacher can see your answers."}
+  else{fb.innerHTML="Откройте урок из личного кабинета на сайте — тогда результаты сохраняются автоматически. Пока скопируйте текст и отправьте преподавателю:<textarea readonly style='min-height:150px'>"+esc(plain(rep(ids||ALL_EX())))+"</textarea>"}}
+load();if(STATE.name)$("nameInput").value=STATE.name;
+$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+if(window.MIRAE&&MIRAE.user){$("nameInput").value=MIRAE.user;start()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearTimeout(liveTm);saveLive()}});
+addEventListener("pagehide",()=>saveLive());
+</script>
+</body>
+</html>
