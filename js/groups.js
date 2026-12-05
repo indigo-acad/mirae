@@ -14,7 +14,7 @@ var $=function(s){return document.querySelector(s)};
 var esc=KR.esc||function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var MAP={};(window.MATERIALS||[]).forEach(function(m){MAP[m.id]=m});
 var LANG={ko:'корейский',en:'английский'};
-var S={hw:[],hwb:'',review:false,list:null,students:[],cur:null,edit:null,sessions:[],sets:null,sess:null,gw:{id:null,words:null},busy:false,addm:''};
+var S={hw:[],hwb:'',review:false,list:null,students:[],cur:null,edit:null,sessions:[],sets:null,sess:null,gw:{id:null,words:null},busy:false,addm:'',vb:[],vtext:''};
 
 function plural(n,f1,f2,f5){return n%10===1&&n%100!==11?f1:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?f2:f5}
 function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
@@ -93,6 +93,7 @@ function catchUpHw(id,day,g){
 
 // ---------- отрисовка ----------
 function draw(){
+  gvRead();
   var h='';
   if(S.list===null){$('#m').innerHTML='<div class="card"><h3>Группы</h3><p class="muted">Чтобы работать с группами, выполните в Supabase файл supabase/groups.sql (SQL Editor → New query → вставить → Run) и обновите эту страницу.</p></div>';return}
   h+='<div class="card"><h3>Группы</h3>'+(S.list.length?'':'<p class="muted">Групп пока нет. Создайте первую: название, язык и ученики.</p>')+
@@ -119,7 +120,7 @@ function groupView(g){
   var h='<div class="card"><div class="done-row" style="margin-top:0"><div><h3 style="margin:0">'+esc(g.name)+'</h3><div class="muted">'+(LANG[g.lang]||'')+' · '+mem.length+' '+plural(mem.length,'ученик','ученика','учеников')+' · занятий: '+(g.sessions||0)+(g.last?' · последнее '+fmtDay(g.last):'')+'</div></div>'+
     '<button data-gedit="1">'+KR.icon('pencil',15)+' Состав и название</button></div>'+
     (mem.length?attendance(g):'<p class="muted">В группе пока нет учеников: «Состав и название».</p>')+'</div>';
-  h+=sessionCard(g)+hwCard(g)+programCard(g,p)+setsCard(g,p)+journal(g);
+  h+=sessionCard(g)+hwCard(g)+programCard(g,p)+wordsCard(g)+setsCard(g,p)+journal(g);
   return h;
 }
 // посещаемость: ученики по строкам, последние занятия по столбцам
@@ -165,6 +166,68 @@ function programCard(g,p){
       (k?'<button data-pup="'+k+'" aria-label="Выше">↑</button>':'')+'<button data-prm="'+k+'" aria-label="Убрать из программы">'+KR.icon('trash',14)+'</button></span></div>'}).join(''):'<p class="muted">В программе пока ничего нет.</p>';
   h+='<div class="frow" style="margin-top:10px"><select id="padd" aria-label="Добавить в программу"><option value="">Добавить урок или материал…</option>'+avail.map(function(m){return '<option value="'+esc(m.id)+'"'+(m.id===S.addm?' selected':'')+'>'+esc(m.title)+'</option>'}).join('')+'</select><button id="paddgo">Добавить</button></div>';
   return h+'</div>';
+}
+// ---------- слова группе: вставить список и отдать всем ученикам ----------
+// Тот же разбор и перевод, что у «Добавить слова» в карточке ученика (KR.W2.parseMine / KR.W2.translate),
+// слова уходят каждому ученику через teacher_vocab_add. Словарь заводить не нужно; новые ученики эти слова не получат.
+function wordsCard(g){
+  if(!members(g).length)return '';
+  return '<div class="card"><h3>Слова группе</h3><p class="muted" style="margin-top:0">Вставьте список слов: они попадут в словарь каждого ученика группы как новые. Заводить словарь не нужно. Ученики, которые вступят в группу позже, эти слова не получат: для них есть «Словари группы».</p>'+
+    '<textarea id="gvtext" aria-label="Список слов для группы" placeholder="Корейские и английские вперемешку&#10;runny nose, sore throat&#10;accommodation — жильё&#10;식욕 — аппетит" style="min-height:120px" maxlength="8000">'+esc(S.vtext)+'</textarea>'+
+    '<div class="done-row"><span class="muted">Язык слова определится сам. Пары «слово — перевод» (также «=», «:», Tab из Quizlet) сохранятся как есть; остальные переводы возьмём из базы слов школы, потом из DeepL.</span><button class="pri" id="gvparse">Разобрать и перевести</button></div>'+
+    '<p id="gvmsg" class="msg" role="status" aria-live="polite"></p><div id="gvprev">'+gvPrev()+'</div></div>';
+}
+function gvmsg(t,ok){var e=$('#gvmsg');if(!e)return msg(t,ok);e.textContent=t;e.className='msg '+(ok?'ok':'bad');if(e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function gvPrev(){
+  if(!S.vb.length)return '';
+  var ok=S.vb.filter(function(x){return !x.err}),g=grp(),n=g?members(g).length:0;
+  return '<div class="wl">'+S.vb.map(function(x,i){
+    var tag=x.err?'<span class="badge warn">'+esc(x.err)+'</span>':'<span class="badge">'+(x.l==='ko'?'кор':'англ')+'</span>'+(x.src==='base'?' <span class="badge ok">база</span>':x.src==='deepl'?' <span class="badge">DeepL</span>':'');
+    return '<div class="line" style="gap:8px;margin:6px 0;align-items:center'+(x.err?';opacity:.6':'')+'"><input class="name'+(x.l==='ko'?' ko':'')+'" data-gvw="'+i+'" lang="'+esc(x.l||'')+'" value="'+esc(x.w)+'" aria-label="Слово '+(i+1)+'" style="flex:1;min-width:120px;margin:0"'+(x.err==='повтор'?' disabled':'')+'><input class="name" data-gvt="'+i+'" value="'+esc(x.t)+'" placeholder="Перевод (можно оставить пустым)" aria-label="Перевод '+(i+1)+'" style="flex:1;min-width:120px;margin:0"'+(x.err==='повтор'?' disabled':'')+'><span>'+tag+'</span></div>'}).join('')+'</div>'+
+    '<div class="done-row"><span class="muted">Проверьте слова и переводы (DeepL — автоперевод). Строки с пометкой не сохранятся. Слова получат все ученики группы ('+n+'); у кого слово уже есть, оно вернётся на повторение раньше.</span><button class="pri" id="gvsave"'+(ok.length?'':' disabled')+'>Добавить всем · '+ok.length+'</button></div>';
+}
+// забрать правки из полей предпросмотра
+function gvRead(){
+  document.querySelectorAll('#gvprev [data-gvw]').forEach(function(inp){
+    var i=+inp.dataset.gvw,x=S.vb[i],t=document.querySelector('#gvprev [data-gvt="'+i+'"]');if(!x)return;
+    var w=inp.value.trim();
+    if(w!==x.w){x.w=w;x.l=KR.W2.langOf(w);x.err=!w?'нет слова':x.l&&!/[А-Яа-яЁё]/.test(w)?'':'не похоже на корейское или английское слово'}
+    if(t&&t.value.trim()!==x.t){x.t=t.value.trim();x.src=''}
+  });
+}
+async function gvTranslate(btn){
+  var ta=$('#gvtext');if(ta)S.vtext=ta.value;
+  S.vb=KR.W2.parseMine(S.vtext);
+  var ok=S.vb.filter(function(x){return !x.err});
+  if(!ok.length){$('#gvprev').innerHTML=gvPrev();gvmsg(S.vb.length?'Не нашлось ни одного корейского или английского слова.':'Вставьте список слов: по одному в строке, через запятую или «слово — перевод».');return}
+  if(ok.length>80)ok.slice(80).forEach(function(x){x.err='больше 80 слов за раз'});
+  btn.disabled=true;S.busy=true;gvmsg('Ищем переводы…',true);
+  var r;try{r=await KR.W2.translate(S.vb)}catch(e){r={err:(e&&e.message)||'нет связи'}}finally{S.busy=false}
+  $('#gvprev').innerHTML=gvPrev();btn.disabled=false;
+  ok=S.vb.filter(function(x){return !x.err});
+  var done=ok.filter(function(x){return x.t}).length,bad=S.vb.length-ok.length;
+  if(r&&r.err)gvmsg('Автоперевод не получился: '+r.err+'. Переводы можно вписать вручную или сохранить слова без них.');
+  else gvmsg('Готово: '+ok.length+' '+plural(ok.length,'слово','слова','слов')+', перевод есть у '+done+(bad?' · не возьмём: '+bad:'')+'. Проверьте и при необходимости исправьте.',true);
+}
+async function gvSave(btn){
+  gvRead();
+  var g=grp(),mem=g?members(g):[],now=Date.now();
+  var ws=S.vb.filter(function(x){return x.w&&x.l&&!x.err}).map(function(x,i){return SRS.make(x.l,x.w,x.t,{src:'teacher',ex:x.ex,et:x.ex?x.et:''},now+i)});
+  if(!ws.length){gvmsg('Нет слов для сохранения.');return}
+  if(!mem.length){gvmsg('В группе нет учеников.');return}
+  btn.disabled=true;S.busy=true;gvmsg('Добавляю слова ученикам группы…',true);
+  var n=0,bump=0,bad=[];
+  try{
+    for(var i=0;i<mem.length;i++){
+      try{var r=await KR.api('teacher_vocab_add',{p_student:mem[i],p_words:ws});n+=(r&&r.added)||0;bump+=(r&&r.bumped)||0}
+      catch(e){console.error('teacher_vocab_add error:',mem[i],e);bad.push(mem[i])}
+    }
+  }finally{S.busy=false}
+  if(bad.length===mem.length){btn.disabled=false;gvmsg('Не получилось добавить слова. Попробуйте ещё раз.');return}
+  S.vb=[];S.vtext='';draw();
+  var got=mem.length-bad.length;
+  msg('Слова добавлены группе: '+ws.length+' '+plural(ws.length,'слово','слова','слов')+' у '+got+' '+plural(got,'ученика','учеников','учеников')+
+    ' (новых записей: '+n+')'+(bump?' · уже были и вернутся раньше: '+bump:'')+(bad.length?' · не получилось у: '+bad.join(', '):''),!bad.length);
 }
 function setsCard(g,p){
   if(S.sets===null)return '';
@@ -361,6 +424,8 @@ document.addEventListener('click',async function(e){
   if(b.dataset.prm){var r=+b.dataset.prm,rm=p.items[r];if(!rm)return;
     if(!confirm('Убрать «'+title(rm.m)+'» из программы группы? У учеников, кому он уже открыт, урок останется.'))return;
     p.items.splice(r,1);try{await savePlan(g,p);draw();msg('Убрано из программы',true)}catch(x){msg('Не получилось сохранить')}return}
+  if(b.id==='gvparse'){await gvTranslate(b);return}
+  if(b.id==='gvsave'){await gvSave(b);return}
   if(b.dataset.srm){p.sets.splice(+b.dataset.srm,1);try{await savePlan(g,p);draw();msg('Словарь убран из группы. Слова у учеников остались.',true)}catch(x){msg('Не получилось сохранить')}return}
   if(b.id==='gwgo'){var s=gwSet();if(!s)return;if(!s.words){msg('В этом словаре пока нет слов');return}
     var part=S.gw.words&&S.gw.id===s.id&&$('#gwbox .wpick')?KR.W2.picked('gw').map(Number):null;
@@ -372,7 +437,7 @@ document.addEventListener('click',async function(e){
       msg('Словарь «'+s.title+'» назначен группе. Новых слов у учеников: '+w2.n+(w2.err?' · не получилось: '+w2.err:''),true)}
     catch(x){b.disabled=false;msg('Не получилось назначить словарь')}finally{S.busy=false}return}
 });
-document.addEventListener('input',function(e){if(e.target.id==='snote'&&S.sess)S.sess.note=e.target.value;if(e.target.id==='gname'&&S.edit)S.edit.name=e.target.value});
+document.addEventListener('input',function(e){if(e.target.id==='gvtext')S.vtext=e.target.value;if(e.target.id==='snote'&&S.sess)S.sess.note=e.target.value;if(e.target.id==='gname'&&S.edit)S.edit.name=e.target.value});
 document.addEventListener('change',function(e){if(e.target.id==='glang'&&S.edit)S.edit.lang=e.target.value;if(e.target.id==='sday'&&S.sess)S.sess.day=e.target.value;
   if(S.sess&&(e.target.id==='swords'||e.target.id==='scatch'||e.target.id==='snext'))readSess()});
 KR.groups={catchUpHw:catchUpHw,lid:lid};
