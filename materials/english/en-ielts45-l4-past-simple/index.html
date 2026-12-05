@@ -47,6 +47,7 @@ table.res{width:100%;border-collapse:collapse}table.res td{padding:8px 4px;borde
 .sendstat{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0B1535;color:#D4AF7C;border-radius:999px;padding:6px 14px;font:600 13px system-ui;opacity:0;transition:opacity .4s;pointer-events:none}.sendstat.on{opacity:.93}
 .mw{cursor:pointer;padding:1px 3px;border-radius:5px}.mw.on{background:#fff3a8;text-decoration:underline}.mw.good{background:var(--okbg);outline:2px solid var(--ok)}.mw.miss{outline:2px dashed var(--bad)}.mw.wrong{background:var(--badbg);outline:2px solid var(--bad)}
 .eg{font-style:italic;color:#44507a}th{font-size:13px;color:var(--muted)}sup{font-size:11px;font-weight:700;color:var(--muted)}
+ .spk{padding:12px 0}.hints{margin:8px 0}.hs{margin:4px 0;line-height:2}.hl2{font-weight:700;font-size:13.5px;color:var(--indigo)}.chip{display:inline-block;background:#fff;border:1.5px dashed #c9b88f;border-radius:10px;padding:2px 9px;margin:2px;font-size:14.5px}audio{max-width:100%}
 </style>
 </head>
 <body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
@@ -89,7 +90,6 @@ const VT=[["🧭","explorer","исследователь"],["🛤️","journey",
 const VO=[["🌊","ocean","океан"],["🤿","dive","погружение; нырять"],["🏭","pollution","загрязнение"],["🪸","coral reef","коралловый риф"],["🐟","fish farm","рыбная ферма"],["🦐","seafood","морепродукты"],["🦖","extinct","вымерший"],["⚓","captain","капитан"],["🔬","research","исследование"],["🐠","marine life","морская жизнь"],["🦋","species","вид (животных, растений)"],["👨‍🚀","astronaut","космонавт"]];
 const V1B=["trip","explorer","journey","souvenir","fluent","remote","award","expedition","sights","tribe"];
 const V1=["We went on a school {trip} to the museum last Friday.","He is an {explorer}: he walks through jungles for months.","The {journey} from Moscow to Tbilisi took two days.","I always buy a small {souvenir} for my mum.","She speaks Turkish and Persian very well: she is {fluent} in both.","The village is very {remote}: there is no road and no shop.","The writer won an {award} for her book.","The {expedition} to the Amazon lasted six months.","We saw all the famous {sights} of Rome in two days.","A {tribe} lived in the forest and had never met other people."];
-const V2=[["карта","map"],["осёл","donkey"],["племя","tribe"],["награда","award"],["экспедиция","expedition"],["исследователь","explorer"],["сувенир","souvenir"],["достопримечательности","sights"],["копить деньги","save money"],["загрязнение","pollution"],["океан","ocean"],["коралловый риф","coral reef"]].map(x=>`${x[0]} → {=${x[1]}}`);
 const V3B=["pollution","dive","captain","research","species","extinct","seafood","ocean","marine life","fish farms","coral reefs"];
 const V3=["She made her first {dive} when she was sixteen.","The {captain} of the team was a woman.","{pollution} is killing the fish in the river.","Many {species} are in danger of becoming {extinct}.","Scientists do {research} about life under the sea.","Many people eat {seafood}, for example fish and shrimps.","We can get fish from {fish farms}, not only from the sea.","The Pacific is the biggest {ocean} in the world.","{coral reefs} are beautiful places full of {marine life}."];
 const V4=["We had a long {*journey|trip|travel} by train: twelve hours.","How often do you {*travel|journey|trip} for work?","Last summer I went on a {*trip|travel|journey} to Spain with my family.","The {*journey|trip|travel} to the airport took one hour.","She loves to {*travel|trip|journey} alone.","The class went on a {*trip|journey|travel} to the science museum."];
@@ -202,7 +202,7 @@ const story=a=>`<div class="story" style="font-size:16px">${a.map(p=>`<p>${p}</p
 
 /* ---------- tab table ---------- */
 const TD=[
-["words","1 · Words",[["v1","Words Ex 1: choose the word"],["v2","Words Ex 2: translate into English"]]],
+["words","1 · Words",[["v1","Words Ex 1: choose the word"]]],
 ["verbs","2 · Irregular verbs",[["iv1","Irregular verbs Ex 1: past form"]]],
 ["gram","3 · Grammar",[["g1","Block 1 Ex A: Present or Past?"],["g1b","Block 1 Ex B: time words"],["g2","Block 2 Ex A: +ed (spelling)"],["g2b","Block 2 Ex B: regular verbs in sentences"],["g3","Block 3: irregular verbs in sentences"],["g4","Block 4: was / were"],["g5","Block 5 Ex A: negatives"],["g5b","Block 5 Ex B: choose the correct form"],["g6","Block 6 Ex A: questions"],["g6b","Block 6 Ex B: short answers"],["g7","Block 7: Present or Past Simple?"]]],
 ["book","4 · Unit 04 (book)",[["b13","Ex 13: Anna – which form?"],["b14","Ex 14: Present simple or Past simple?"],["b15","Ex 15: verb mistakes in the summary"],["bk1","Key grammar 1: infinitive → past"],["bk3","Key grammar 3: past tense in sentences"],["b16","Writing Ex 16: read Simon’s email"],["b17","Writing Ex 17: complete the email"],["b18","Writing Ex 18: features of the email"]]],
@@ -285,10 +285,51 @@ function mchk(id){const sp=[...document.querySelectorAll(`#${id}-box .mw`)];let 
   const H=(STATE.hist=STATE.hist||{}),a=(H[id]=H[id]||[]);a.push({s:sc,t:n,w:bad.slice()});if(a.length>12)a.splice(1,1);setRes(id,{score:sc,total:n,wrong:bad,lines:[]})}
 const HW=(n,t,note)=>card(`<h2>🏠 Block ${n} · ${t}</h2><p class="muted">${note||"Повторите объяснение блока во вкладке 3 · Grammar, потом делайте упражнения."}</p>`);
 
+
+/* ===== VOICE (speaking) ===== */
+const TG_TOKEN="9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU",TG_CHAT_ID="347625701";
+const fmtT=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const VREC={};let VR=null;
+const SP=(id,step,title,p,cfg)=>{if(show(id))spk(id,card(`<div class="step">${step}</div><h2>${title}</h2>${p}`),cfg)};
+function spk(id,host,cfg){let h="";
+  cfg.qs.forEach((Q,i)=>{const k=id+"-"+i;
+    h+=`<div class="q spk"><span class="n">${i+1}</span><b>${Q.q}</b><div class="hints">${Q.steps.map((s,j)=>`<div class="hs"><span class="hl2">${j+1}. ${s[0]}</span> ${s[1].map(c=>`<span class="chip">${c}</span>`).join("")}</div>`).join("")}</div>`
+    +(Q.notes?`<textarea id="${k}-nt" rows="3" placeholder="Notes (keywords only, not sentences)…"></textarea><div class="actions"><button class="sm" onclick="prep('${k}')">⏱ 1 minute to prepare</button> <span class="muted" id="${k}-pp"></span></div>`:"")
+    +`<div class="actions"><button class="primary" id="${k}-rb" onclick="vrec('${id}',${i},${Q.max||90})">🎙 Record</button> <span class="muted" id="${k}-tm">up to ${fmtT(Q.max||90)}</span></div><div id="${k}-pl"></div><div class="actions"><button class="sm" id="${k}-sb" disabled onclick="vsend('${id}',${i})">📩 Send voice to teacher</button></div><div class="feedback" id="${k}-fb"></div></div>`});
+  host.insertAdjacentHTML("beforeend",h+`<div class="score" id="${id}-score"></div>`);EX[id]={voice:1,qs:cfg.qs,sent:{}}}
+function prep(k){let s=60;const e=$(k+"-pp");const t=setInterval(()=>{e.textContent="⏱ "+s+" s";if(--s<0){clearInterval(t);e.textContent="Time! Start recording 🎙"}},1000)}
+async function vrec(id,i,max){const k=id+"-"+i;
+  if(VR&&VR.k===k){VR.stop();return}
+  if(VR){alert("Сначала остановите текущую запись.");return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){alert("Этот браузер не умеет записывать звук. Откройте сайт в Chrome или Safari (iPhone: iOS 14.3+).");return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert("Нет доступа к микрофону. Разрешите доступ в настройках браузера.");return}
+  const types=["audio/ogg;codecs=opus","audio/webm;codecs=opus","audio/mp4","audio/webm"],mime=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+  const mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),parts=[],t0=Date.now();
+  mr.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  const tick=setInterval(()=>{const s=(Date.now()-t0)/1000;$(k+"-tm").textContent="● "+fmtT(s)+" / "+fmtT(max);if(s>=max)stop()},250);
+  function stop(){if(mr.state!=="inactive")mr.stop()}
+  mr.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());VR=null;
+    const type=mr.mimeType||mime||"audio/webm",blob=new Blob(parts,{type}),dur=(Date.now()-t0)/1000;
+    if(VREC[k])try{URL.revokeObjectURL(VREC[k].url)}catch(e){}
+    VREC[k]={blob,mime:type,dur,url:URL.createObjectURL(blob)};delete EX[id].sent[i];
+    $(k+"-rb").textContent="🔁 Record again";$(k+"-tm").textContent="✓ "+fmtT(dur);
+    $(k+"-pl").innerHTML=`<audio controls src="${VREC[k].url}" style="width:100%;margin-top:6px"></audio>`;
+    $(k+"-sb").disabled=false;$(k+"-fb").textContent="Прослушайте запись и нажмите «Send voice to teacher»."};
+  mr.start(1000);VR={k,stop};$(k+"-rb").textContent="⏹ Stop";$(k+"-pl").innerHTML=""}
+async function vsend(id,i){const k=id+"-"+i,R=VREC[k],E=EX[id],Q=E.qs[i],fb=$(k+"-fb"),b=$(k+"-sb");if(!R)return;b.disabled=true;fb.textContent="Sending…";
+  const nt=$(k+"-nt"),notes=nt&&nt.value.trim()?"\nNotes: "+nt.value.trim():"";
+  try{const fd=new FormData();fd.append("chat_id",TG_CHAT_ID);fd.append("caption",(STATE.name+" · "+NAMES[id]+"\n"+Q.q.replace(/<[^>]+>/g,"")+notes).slice(0,1000));
+    if(/ogg/.test(R.mime)){fd.append("voice",R.blob,"answer.ogg");await tgVoice("sendVoice",fd)}
+    else{fd.append("document",R.blob,(STATE.name||"student")+"_"+k+"."+(/mp4|aac|m4a/.test(R.mime)?"m4a":"webm"));await tgVoice("sendDocument",fd)}
+    E.sent[i]=Math.round(R.dur);fb.textContent="✅ Sent to your teacher! Well done!";
+    setRes(id,{score:0,total:0,wrong:[],lines:E.qs.map((q,j)=>`${j+1}) ${E.sent[j]!==undefined?"🎙 voice "+fmtT(E.sent[j])+" · sent ✓":"— (not sent yet)"}`)});
+    $(id+"-score").textContent="Sent: "+Object.keys(E.sent).length+" / "+E.qs.length;
+  }catch(e){fb.innerHTML="Не получилось отправить ("+esc(e.message)+"). Скачайте запись и отправьте учителю вручную: <a download=\""+k+".webm\" href=\""+R.url+"\">⬇ скачать</a>";b.disabled=false}}
+async function tgVoice(method,body){const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/"+method,{method:"POST",body});const j=await r.json();if(!j.ok)throw new Error(j.description)}
+
 function rWords(){
   card(`<h2>1 · Words</h2><p class="muted">Нажмите 🔊, чтобы послушать. Повторите вслух.</p><div class="tip"><b>trip / journey / travel.</b> <b>trip</b> = поездка, отпуск, поездка по работе или учёбе (<i>a trip to Spain</i>). <b>journey</b> = дорога из одного места в другое (<i>a long journey by train</i>). <b>travel</b> = глагол «путешествовать» (<i>I travel a lot</i>). Нельзя говорить «a travel».</div><div class="sub">Travel &amp; explorers</div><div class="words">${wl(VT)}</div><div class="sub">The ocean</div><div class="words">${wl(VO)}</div>`);
   X("v1","Words · Ex 1","Choose the word",`<p>Complete the sentences with words from the box.</p>${pills(srt(V1B))}`,V1,srt(V1B));
-  X("v2","Words · Ex 2","Translate into English","<p>Напишите слово по-английски.</p>",V2);
 }
 function rVerbs(){
   card(`<h2>2 · Irregular verbs</h2><p class="muted">Эти глаголы не берут -ed. Учите вслух по 5 штук. 🔊 — послушать. Форма одна для всех лиц.</p>`);
@@ -333,8 +374,8 @@ function rBook(){
 function rRead(){
   card(`<h2>5 · Unit 2 · People’s lives</h2><p class="muted">Starting off · Reading 1 (Flow-chart completion, Short-answer questions)</p>`);
   X("u1","Starting off · Ex 1","Each of these people did something really difficult or unusual","<p>What do you think it was? Match each person (photos 1–6) with what they did.</p><div class=\"tip\" style=\"font-size:14px\">Ex 2 (Student A / Student B, page 175) — работа в парах по книге; здесь — краткие факты.</div>"+`<p>${PEOPLE.map((x,i)=>`<span class="pill">${i+1} ${x[0]} ${x[1]}</span>`).join("")}</p>`,PEOPLE.map(x=>`<span class="emo">${x[0]}</span> <b>${x[1]}</b> {${x[2]}}`),srt(PEOPLE.map(x=>x[2])),0);
-  O("u2","Starting off · Ex 2","Which person do you most admire?","<p>Take turns to tell each other about the people in the photos, then decide which of these people you <b>most admire</b>, and why.</p>",["I most admire … because …"]);
-  O("u3","Reading 1 · Ex 1","Work in pairs","<p>You are going to read a passage about <b>Freya Stark</b>, a woman who travelled a lot. Before you read, answer these questions.</p>",["Do you like travelling? Why? / Why not?","Do you think it’s better to travel alone or with friends? Why?"]);
+  SP("u2","Starting off · Ex 2","Which person do you most admire?","<p>Look at the six people (Hale, Tabei, Mandela, Mahfouz, Mazumdar-Shaw, Yang Liwei). Say which one you <b>most admire</b>, and why.</p>",{qs:[{q:"Which of these people do you most admire, and why?",max:90,steps:[["Choose",["I most admire … because …", "I think the person I admire most is …"]],["What he / she did (Past)",["He / She was the first … to …", "In … he / she …"]],["Why it impresses you",["What impresses me is …", "It was very difficult because …"]],["Finish",["Even though …, he / she …", "So I think … is a great example of …"]]]}]});
+  SP("u3","Reading 1 · Ex 1","Before you read","<p>You are going to read about Freya Stark, a woman who travelled a lot. Answer aloud.</p>",{qs:[{q:"Do you like travelling? Why? / Why not?",max:60,steps:[["Answer",["Yes, I love it. / Not really, …"]],["Reason",["because … / The main reason is …"]],["Example (Past)",["For example, last year I …", "When I was …, I …"]]]},{q:"Do you think it’s better to travel alone or with friends? Why?",max:60,steps:[["Opinion",["In my opinion, it’s better to …", "I’d say it’s better to …"]],["Reason",["One advantage is …", "It’s more … because …"]],["Other side",["On the other hand, …", "However, … can be …"]]]}]});
   card(`<div class="step">Ex 2 · Read the passage quickly</div><h2>Freya Stark, explorer and writer</h2><p class="muted"><i>Freya Stark travelled to many areas of the Middle East, often alone.</i> Text rewritten from the textbook passage (p. 18); facts are the same.</p><div class="story" style="font-size:16px">${FRs}</div>`);
   X("u4","Reading 1 · Ex 2","Read the passage quickly","<p>Is it about Freya Stark’s life or her opinions?</p>",["The passage is about {*her life|her opinions}."],[],0);
   if(show("u5"))mk("u5",FR.join("\n"),card(`<div class="step">Ex 3</div><h2>Underline the languages</h2><p>Read the passage quickly again and <b>underline all the languages Freya could speak</b>: tap a word to mark it.</p>`));
@@ -343,11 +384,22 @@ function rRead(){
   X("u8","Freya · Ex 6–7","Short-answer questions","<p>The key ideas are underlined (Ex 6). Now answer the questions (Ex 7). Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the passage for each answer.</p><div class=\"tip\"><b>Exam advice · Short-answer questions:</b> underline the key ideas in each question; read the passage quickly to find where each key idea is dealt with, then read carefully; copy the words and/or numbers you need from the passage exactly.</div>",U8);
 }
 function rSpeak(){
-  card(`<h2>6 · Speaking</h2><p class="muted">Speak English! Говорите вслух, потом коротко запишите.</p>`);
-  O("b21","Speaking · Ex 21","In pairs, discuss the questions","",["What did you find most interesting about Anna’s story in Exercises 7 and 9?","Have you had a similar experience to Anna? What happened? Describe your experience.","If you haven’t had a similar experience to Anna, would you like to? Why / Why not?"]);
+  card(`<h2>6 · Speaking</h2><p class="muted">Говорите вслух: записывайте голос и после <b>каждой</b> записи нажимайте «Send voice to teacher». Подсказки — только начала фраз (…) — заканчивайте их сами.</p>
+  <div class="tip"><b>Цель — Band 6:</b> говорите 1–2 минуты без длинных пауз · дайте причину (<i>because</i>) и пример (<i>for example</i>) · используйте 2–3 связки · прошлое — в <b>Past Simple</b> · используйте слова урока (trip, journey, sights, souvenir, remote…).</div>
+  <div class="sub">Phrase bank</div>
+  <div class="hints">
+  <div class="hs"><span class="hl2">Start / think</span> <span class="chip">Well, …</span><span class="chip">To be honest, …</span><span class="chip">That’s a good question…</span><span class="chip">How can I put it…</span></div>
+  <div class="hs"><span class="hl2">When / where</span> <span class="chip">Last … I …</span><span class="chip">It was in … with …</span><span class="chip">When I was …</span></div>
+  <div class="hs"><span class="hl2">Order of events</span> <span class="chip">First, … Then …</span><span class="chip">After that, …</span><span class="chip">In the end, …</span></div>
+  <div class="hs"><span class="hl2">Reason</span> <span class="chip">… because …</span><span class="chip">The main reason was …</span><span class="chip">That’s why …</span></div>
+  <div class="hs"><span class="hl2">Opinion</span> <span class="chip">I think …</span><span class="chip">In my opinion, …</span><span class="chip">What I liked most was …</span></div>
+  <div class="hs"><span class="hl2">Contrast / add</span> <span class="chip">… but …</span><span class="chip">Although …, …</span><span class="chip">However, …</span><span class="chip">Also, …</span><span class="chip">What’s more, …</span></div>
+  <div class="hs"><span class="hl2">Example</span> <span class="chip">For example, …</span><span class="chip">For instance, …</span></div>
+  <div class="hs"><span class="hl2">Finish</span> <span class="chip">All in all, …</span><span class="chip">So, overall, …</span></div></div>`);
+  SP("b21","Speaking · Ex 21","Answer aloud","<p>Answer each question by voice (about 1 minute). Use the hints: they are only the start of a phrase — finish it yourself. Then press <b>Send</b> after every recording.</p>",{qs:[{q:"What did you find most interesting about Anna’s story in Exercises 7 and 9?",max:75,steps:[["Say what",["What I found most interesting was …", "I was surprised that Anna …"]],["Say why",["… because …", "That’s interesting because …"]],["A detail (Past Simple!)",["She decided to … because …", "She stayed with … and she …"]]]},{q:"Have you had a similar experience to Anna? What happened? Describe your experience.",max:100,steps:[["Yes / No",["Yes, I have. / No, not really, but …"]],["When and where (Past)",["A few years ago I …", "It was in … with …"]],["What happened",["First, … Then … In the end …", "We spent … + -ing"]],["How you felt",["I felt … because …", "Thanks to that, I …"]]]},{q:"If you haven’t had a similar experience to Anna, would you like to? Why / Why not?",max:75,steps:[["Your answer",["I’d love to … because …", "I wouldn’t like to … because …"]],["Main reason",["First of all, …", "The main reason is …"]],["A contrast",["Although …, I think …", "On the other hand, …"]]]}]});
   O("b22","Speaking · Ex 22","Read the task. What would you say?","<p>Spend <b>one minute</b> preparing what you could say and make some notes.</p><div class=\"tip\"><b>Describe a trip you really liked.</b> You should say: where you went · what you did on the trip · why you went · why you liked it so much.</div><div class=\"tip\" style=\"font-size:14px\"><b>Tip:</b> trip = a journey, a holiday or to travel for business or study. There is a difference between a <i>trip</i>, a <i>journey</i> and the verb <i>to travel</i>.</div>",["Where you went","What you did on the trip","Why you went","Why you liked it so much"]);
-  O("b23","Speaking · Ex 23","Now, do the task","<ul><li>Work in pairs. Student A — speak for 1–2 minutes about your own travel experiences. Student B — listen. Swap roles.</li></ul><div class=\"tip\"><b>Exam speaking task — talk about your own experiences.</b> You get one minute to prepare and a task card; write notes on paper, not on the card. Do <b>not</b> give very short answers: speak for 1–2 minutes, give examples and reasons, and be ready for more questions on the same topic.</div><p>Use Past Simple! <i>Last year I went to… We stayed… I didn’t expect… Did I like it? Yes, it was…</i></p>",["Write 3–4 sentences you said (Past Simple)."]);
-  O("u9","Reading 1 · Ex 8","Work in small groups","",["Which places would you like to travel to? Why?","Do you think it’s important to speak the language of places you travel to? Why?"]);
+  SP("b23","Speaking · Ex 23","Now, do the task","<p><b>Describe a trip you really liked.</b> You should say: where you went · what you did on the trip · why you went · why you liked it so much.</p><div class=\"tip\"><b>Exam speaking task:</b> you get one minute to prepare. Write notes (keywords, not sentences). Do <b>not</b> give very short answers: speak for 1–2 minutes, give examples and reasons. Use <b>Past Simple</b>!</div>",{qs:[{q:"Describe a trip you really liked.",max:120,notes:1,steps:[["Where / when",["I’d like to talk about a trip to …", "It was in … (year / season) with …"]],["Why you went",["I went there because …", "The reason was … (holiday / study / visit …)"]],["What you did (Past Simple)",["First, we … Then … After that …", "One day we …, which was …", "We didn’t … but we …"]],["Why you liked it",["What I liked most was …", "I really enjoyed it because …", "All in all, it was … and I’d like to … again"]]]}]});
+  SP("u9","Reading 1 · Ex 8","Answer aloud","<p>Answer each question by voice (about 1 minute).</p>",{qs:[{q:"Which places would you like to travel to? Why?",max:75,steps:[["Where",["I’d really like to visit …", "One place I’d love to see is …"]],["Why",["because … / It’s famous for …"]],["What you would do",["I’d like to … and …", "If I went there, I’d …"]]]},{q:"Do you think it’s important to speak the language of places you travel to? Why?",max:75,steps:[["Opinion",["I think it’s (very) important to … because …", "In my opinion, it isn’t necessary to …"]],["Reasons",["First, … Also, …", "It helps you to …"]],["Example / contrast",["For example, when I …", "Although …, …"]]]}]});
 }
 function rHGram(){
   card(`<h2>🏠 HW 1 · Grammar</h2><p class="muted">Домашние упражнения идут блоками — так же, как объяснение в классе. Пока не закончите блок, к следующему не переходите.</p>`);
@@ -383,7 +435,7 @@ function rHRead(){
   card(`<div class="step">Patrick Malone (Part 2)</div><h2>Read the next part of the passage</h2>${story(MALONE2)}`);
   X("m3","Malone · Ex 3","Complete gaps 7–12","<p>Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> for each one.</p>",M3,[],0);
   card(`<h2>Reading 2 · Short-answer questions; True / False / Not Given</h2><div class="story" style="text-align:center;font-size:60px">🤿</div><p class="muted">Picture: a diver in a deep-sea suit next to a small submarine.</p>`);
-  O("e1","Earle · Ex 4","Look at the picture","",["What do you think this person does?","What are the dangers involved in a job like this?"]);
+  SP("e1","Earle · Ex 4","Look at the picture","<div class=\"story\" style=\"text-align:center;font-size:48px\">🤿</div><p class=\"muted\">A diver in a deep-sea suit next to a small submarine. Answer aloud.</p>",{qs:[{q:"What do you think this person does?",max:45,steps:[["Guess",["I think this person is …", "It looks like he / she …"]],["Evidence",["In the picture I can see …", "He / She is wearing …, so …"]]]},{q:"What are the dangers involved in a job like this?",max:60,steps:[["Main danger",["One danger is …", "The main risk is …"]],["Explain",["because … / which can …"]],["Another danger",["Another problem could be …", "Also, … might …"]]]}]});
   X("e2","Earle · Ex 5","Predict","<p>You are going to read a passage about a woman called <b>Sylvia Earle</b>. Before you read, look at the title (<i>Sylvia Earle, underwater hero</i>) and the subheading (<i>She has spent her working life studying the world’s oceans</i>). What do you think the passage will talk about?</p>",E2,[],0);
   card(`<div class="step">Sylvia Earle, underwater hero</div><h2>Read the passage</h2>${story(EARLE)}`);
   X("e3","Earle · Ex 6","Short-answer questions","<p>Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the passage for each answer.</p>",E3);
