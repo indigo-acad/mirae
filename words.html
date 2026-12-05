@@ -429,7 +429,7 @@ function gNew(c){
     (c.ex?'<div class="flash-ex"><span'+wcls(c)+' lang="'+c.l+'">'+esc(c.ex)+'</span> '+sayBtn(c.ex,c.l)+'</div>':'')+
     // перевод не виден сразу: сначала попробовать догадаться, потом открыть
     '<div id="nback"'+(S.nopen===c.id?'':' hidden')+'><div class="flash-t">'+esc(trOf(c)||'перевод не указан')+'</div>'+newMore(c)+(c.ex&&c.et?'<div class="muted">'+esc(c.et)+'</div>':'')+'</div>'+
-    (S.nopen===c.id?'':'<div class="done-row" id="nshowrow"><span class="muted">Догадайся, что значит слово, и открой</span><button type="button" class="btn pri" data-x="nshow">Показать перевод</button></div>')+
+    (S.nopen===c.id?'':'<div class="done-row" id="nshowrow"><span></span><button type="button" class="btn pri" data-x="nshow">Показать перевод</button></div>')+
     '<div class="muted new-src">'+esc(src)+'</div></div>'+
     // оценка как у остальных карточек: та же сортировка по интервалам
     (tr?'<div class="done-row"><span class="muted">Запомни и послушай. Сейчас будет задание с этим словом</span><button type="button" class="btn pri" data-x="meet-ok">Дальше'+KR.icon('arrow',16)+'</button></div>':
