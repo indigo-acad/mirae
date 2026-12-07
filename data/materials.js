@@ -168,14 +168,6 @@ window.MATERIALS=[
   "level": "band 9"
  },
  {
-  "id": "ko-ku3-travel-hw",
-  "section": "korean",
-  "kind": "trainer",
-  "title": "고려대 한국어 3 · 여행 (읽기 5 · 듣기 5 · 말하기 7 호텔 이용 · 쓰기 8 이메일)",
-  "path": "materials/korean/ko-ku3-travel-hw/",
-  "level": "3급"
- },
- {
   "id": "ko-topik3-vocab",
   "section": "korean",
   "kind": "trainer",
