@@ -664,6 +664,14 @@ window.MATERIALS=[
   "level": "1급"
  },
  {
+  "id": "practice-ku3-travel",
+  "section": "course",
+  "kind": "practice",
+  "title": "3급 · 여행 · чтение, аудирование, говорение, письмо (고려대 한국어 3)",
+  "path": "lesson.html?l=ku3-travel",
+  "level": "3급"
+ },
+ {
   "id": "ko-hangul-games",
   "section": "korean",
   "kind": "game",
