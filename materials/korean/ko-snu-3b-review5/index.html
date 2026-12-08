@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복습 5 · 서울대 한국어+ Workbook 3B</title>
+<style>
+:root{--bg:#f5f6f0;--card:#fff;--ink:#22301f;--muted:#6b7560;--g:#6f9a37;--gd:#557a26;--gl:#eef5df;--line:#e0e6d3;--ok:#2e7d4f;--okbg:#e3f3e8;--bad:#c0392b;--badbg:#fbe5e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 70px}
+.hero{background:var(--g);color:#fff;border-radius:22px;padding:20px;margin-top:32px}
+.hero h1{margin:0;font-size:25px}.hero p{margin:6px 0 0;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;margin-top:6px}
+.tabs button{flex:none;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+h2{font-size:19px;margin:0 0 6px}h2 span{background:var(--g);color:#fff;border-radius:999px;padding:1px 12px;margin-right:8px;font-size:15px}
+.bank{border:2px dashed var(--g);border-radius:10px;padding:8px 12px;margin:8px 0}
+.passage{background:#fafaf5;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;white-space:pre-line}
+details{margin:8px 0;color:var(--muted)}summary{cursor:pointer;color:var(--gd);font-weight:700}details div{padding:6px 0;font-size:15px}
+ol{padding-left:26px}li{margin:0 0 12px;padding:6px 8px;border-radius:8px;border-left:4px solid transparent}
+li.ok{border-color:var(--ok);background:var(--okbg)}li.no{border-color:var(--bad);background:var(--badbg)}
+label{display:block;padding:3px 0}
+input[type=text],textarea{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px;margin:0 4px;width:min(230px,60%)}
+textarea{width:100%;min-height:180px;margin:6px 0}
+button.b{font:inherit;cursor:pointer;border-radius:11px;border:0;background:var(--g);color:#fff;padding:9px 16px;font-weight:700}
+.sc{font-weight:700;margin-left:10px}.muted{color:var(--muted);font-size:14px}.hide{display:none}
+audio{width:100%;margin:6px 0}.sp button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;margin-right:6px;cursor:pointer}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a>
+<div class="wrap">
+<div class="hero"><h1>복습 5 · Повторение 5</h1><p>서울대 한국어+ Workbook 3B · письмо, чтение, аудирование. Не помнишь правило — открой «Теория-подсказка».</p></div>
+<div class="tabs" id="tabs"></div>
+<div id="app"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const N=s=>String(s).replace(/[\s.,!?~'"’]/g,''),CIR='①②③④';
+const G=[{id:'w',n:'쓰기 · Письмо'},{id:'r',n:'읽기 · Чтение'},{id:'l',n:'듣기 · Аудирование'}];
+const AU='<audio controls preload="none" src="review5-listening.mp3"></audio><div class="sp muted">Скорость: <button onclick="sp(0.8)">0.8×</button><button onclick="sp(1)">1×</button><button onclick="sp(1.2)">1.2×</button></div><div class="muted">Одна запись на все задания 1–10: слушай по порядку.</div>';
+const P=t=>'<div class="passage">'+t+'</div>';
+const D=[
+{id:'w1',g:'w',t:'쓰기 1',sn:'выражения из рамки',d:'Выберите подходящее выражение и впишите в нужной форме.',bank:'연애결혼 · 중매결혼 · 가슴이 두근거리다 · 편의 시설이 잘되어 있다 · 발전하다 · 낡다 · 쥐가 나다 · 숨이 차다 · 어려움을 느끼다',
+th:'Подбери слово из рамки по смыслу. Следи за формой: -았/었더니(результат моего действия), -아서/어서 (причина), -은/는 편이라서; объект с 하다требует частицы 을/를. Глаголы и прилагательные ставь в вежливую форму -아요/어요.',
+it:[{q:'준비 운동을 안 하고 수영을 했더니 다리에 _.',a:['쥐가 났어요']},{q:'우리 부모님께서는 _ 하셨어요. 아버지가 선보러 나온 어머니를 보고 첫눈에 반하셨다고 해요.',a:['중매결혼을']},{q:'우리 동네는 _ 백화점과 병원, 스포츠 센터를 언제든지 이용할 수 있어요.',a:['편의 시설이 잘되어 있어서']},{q:'저는 긴장을 많이 하는 편이라서 많은 사람들 앞에서 발표하는 것에 _.',a:['어려움을 느껴요']},{q:'요즘 계단을 조금만 올라가도 _. 체력이 나빠진 것 같아요.',a:['숨이 차요']},{q:'가방이 너무 _ 가방끈이 떨어졌어요. 새로 사야겠어요.',a:['낡아서']}]},
+{id:'w2',g:'w',t:'쓰기 2',sn:'антонимы и предложения',d:'Найдите антонимы (사라지다 ↔ 생기다, 무겁다 ↔ 가볍다, 따분하다 ↔ 시간 가는 줄 모르다, 공기가 좋다 ↔ 공해가 심하다) и закончите предложения полными формами.',
+th:'-고 (перечисление/последовательность), -는/(으)ㄴ데 (контраст «но»; в прошлом -았/었는데), -(으)ㄹ 거라고 생각하다 (думать, что будет), -아/어지다 (становиться), -고 보다. 시간 가는 줄 모르다 — устойчивое «не заметить, как летит время».',
+it:[{q:'내가 자주 가던 공원이 _ 그 자리에 백화점이 새로 _.',a:['사라지고','생겼어요']},{q:'몸이 계속 _ 매일 운동을 했더니 _.',a:['무거웠는데','가벼워졌어요']},{q:'새로 시작한 드라마가 _ 거라고 생각했는데 너무 재미있어서 _ 봤다.',a:['따분할','시간 가는 줄 모르고']},{q:'우리 고향은 예전에는 _ 요즘은 공장이 많아져서 _.',a:['공기가 좋았는데','공해가 심해요']}]},
+{id:'w3',g:'w',t:'쓰기 3',sn:'диалоги',d:'Выберите подходящее выражение из рамки и завершите диалог.',bank:'-잖아(요) · -(으)면 -(으)ㄹ수록 · 명만큼 · -지 않으면 안 되다 · 명이라도 · -느라고 · -었어야 하다',
+th:'-잖아요 — «ведь, как ты знаешь»; -(으)면 -(으)ㄹ수록 — «чем больше…, тем…»; 명만큼 — «на уровне…, как…»; -지 않으면 안 되다 — «необходимо»; 명이라도 — «хотя бы, пусть даже» (минимум); -느라고 — причина: был занят чем-то и не успел; -었어야 하다 — «следовало бы» (сожаление). Каждое выражение — один раз.',
+it:[{q:'가: 돈을 모으려면 어떻게 해야 해요?<br>나: _',k:'않으면안'},{q:'가: 은지 씨는 왜 인기가 많아요?<br>나: _',k:'잖아'},{q:'가: 배가 고픈데 밥 먹으러 갈 시간이 없네요.<br>나: _',k:'라도'},{q:'가: 어제 집 청소했어요?<br>나: _',k:'느라고'},{q:'가: 지하철역에서 가까우면 집값이 비싸지요?<br>나: _',k:'수록'},{q:'가: 왜 늦는다고 미리 이야기하지 않았어요?<br>나: _',k:'었어야'},{q:'가: 시골에는 편의 시설이 별로 없지요?<br>나: _',k:'만큼'}]},
+{id:'w4',g:'w',t:'쓰기 4',sn:'исправь ошибку',d:'Найдите ошибку и впишите правильную форму.',
+th:'-던 — воспоминание о привычном/незавершённом действии, -았/었던 — о завершённом разово. -더니 — я наблюдал чужое действие → результат; -았/었더니 — результат моего собственного действия. Есть выражения, закреплённые в прошедшем времени: 다 됐다, 아직 멀었다.',
+it:[{q:'지난번에 소개팅에서 만나던 사람이 어때요? (만나던 → _)',a:['만났던']},{q:'공부를 열심히 하더니 엄마가 좋아하세요. (하더니 → _)',a:['했더니']},{q:'입학한 지 얼마 안 됐어요. 졸업하려면 아직 멀어요. (멀어요 → _)',a:['멀었어요']}]},
+{id:'w5',g:'w',t:'쓰기 5',sn:'пост на форум',d:'온라인 게시판에 고민 상담을 요청하는 글을 200~300자로 쓰세요. ‘-습니다/ㅂ니다’나 ‘-아요/어요’를 사용해서 쓰세요.',
+pre:'<p class="muted">① 요즘 고민하고 있는 일이 있습니까? ② 그 고민을 해결하기 위해 어떤 노력을 하고 있습니까? ③ 상담사에게 무엇을 물어보고 싶습니까?</p><textarea id="t5" placeholder="여기에 쓰세요…"></textarea><div class="muted" id="cnt">0 / 200–300 знаков</div>',
+th:'Пиши в одном стиле до конца: либо -ㅂ/습니다 (официально), либо -아요/어요 (мягко). Структура: проблема → что уже пробуешь (-고 있다, -아/어 봤는데) → вопрос (-(으)면 좋을까요? / -어야 할까요?). Причина: -아서/어서, -느라고; просьба: -아/어 주세요.',it:[]},
+{id:'r1',g:'r',t:'읽기 1',sn:'о чём текст',d:'Прочитайте и выберите, о чём текст.',pre:P('두근거리는 마음으로 처음 고백했던 곳에서 평생을 약속하려고 합니다. 꼭 오셔서 축하해 주세요.\n• 일시: 4월 6일 오후 2시\n• 장소: 하나예식장 2층\n• 오시는 길: 지하철 3호선 하나대학교역 2번 출구\n• 주차는 하나대학교 주차장에 하실 수 있습니다.'),
+th:'Тип текста определяй по структуре: дата, место, «как добраться» и просьба прийти — это приглашение или объявление. Выбирай вариант, описывающий цель всего текста, а не одну деталь.',
+it:[{q:'무엇에 대한 글인지 고르세요.',o:['학교 위치 안내','결혼식 초대','고백 장소 소개','축하 파티 안내'],a:1}]},
+{id:'r2',g:'r',t:'읽기 2',sn:'объявление',d:'Прочитайте и выберите то, что совпадает с текстом.',pre:P('이번 여름에는 우리 할머니 댁으로 놀러 갈래?\n어린 시절 방학 때 갔던 할머니 댁을 기억하시나요? 물고기도 잡고 산에도 오르며 시간 가는 줄 몰랐던 그때가 그리우신가요? 도시 생활에 지친 여러분들을 할머니 댁만큼 따뜻한 우리 마을로 초대합니다. 공기 좋은 우리 마을에서 아름다운 풍경을 보며 푹 쉬면 마음에 여유가 생길 겁니다. 그리고 다양한 농촌 체험 활동도 준비되어 있습니다. 딸기 농장 체험, 목장 체험, 승마 체험, 치즈 만들기 체험을 하며 즐거운 시간을 보내실 수 있습니다.\n✓ 숙박과 체험 활동 신청은 홈페이지(www.grmahouse.co.kr)에서 하실 수 있습니다.\n✓ 체험 활동 시간과 준비물, 비용은 홈페이지를 확인해 주시기 바랍니다.\n✓ 눈이나 비가 오면 체험 일정이 바뀔 수 있습니다.'),
+th:'В заданиях «совпадает с текстом» проверяй варианты по очереди и ищи в тексте отрицания и ограничения (따로 없다, 바뀔 수 있다). Строки с ✓ внизу объявления — условия участия.',
+it:[{q:'글의 내용과 같은 것을 고르세요.',o:['숙박 시설은 따로 없다.','할머니와 함께 체험에 참여할 수 있다.','눈이나 비가 와도 준비된 활동을 할 수 있다.','홈페이지에서 체험 활동 정보를 확인하고 신청할 수 있다.'],a:3}]},
+{id:'r3',g:'r',t:'읽기 3',sn:'здоровье и гаджеты',d:'Прочитайте и выберите то, что совпадает с текстом.',pre:P('컴퓨터나 휴대폰을 사용하는 사람들이 많아질수록 건강에 이상을 느끼는 사람들도 늘고 있다. 특히, 눈이 나빠지거나 목과 허리에 통증을 느끼는 사람들이 많다. 건강을 위한 가장 좋은 방법은 컴퓨터나 휴대폰을 오랫동안 사용하지 않는 것이다. 오랫동안 전자 기기를 사용하면 집중이 안 되고 몸에도 무리가 갈 수 있다. 그렇기 때문에 1시간 정도 사용한 후에는 반드시 쉬지 않으면 안 된다. 그리고 시간이 날 때마다 가벼운 운동을 해 주는 것이 좋다. 이때 목과 허리를 숙이거나 젖히는 동작을 반복하면 효과가 있다. 눈이 피곤할 때는 눈 주위를 손으로 살짝 눌러서 마사지라도 해 주면 도움이 될 것이다.\n\n전자 기기 — электронное устройство · 무리가 가다 — перегружаться · 마사지 — массаж'),
+th:'Сверяй каждый вариант с текстом; обращай внимание на степень и отрицание (크게 ~지 않는다, 따로 ~지 않아도 괜찮다, ~기만 해도). Конструкция -지 않으면 안 되다 означает «необходимо».',
+it:[{q:'글의 내용과 같은 것을 고르세요.',o:['눈 주위를 마사지하는 것은 크게 도움이 되지 않는다.','컴퓨터나 휴대폰에 문제가 있어서 힘들어하는 사람들이 많다.','전자 기기를 사용한 후에는 따로 휴식을 취하지 않아도 괜찮다.','간단한 운동 동작을 반복하기만 해도 몸의 통증을 예방할 수 있다.'],a:3}]},
+{id:'r4',g:'r',t:'읽기 4',sn:'порядок предложений',d:'Выберите правильный порядок предложений.',
+pre:P('(가) 이런 수업은 바쁘게 지내느라고 삶의 여유를 잃어버린 사람들에게 큰 도움이 되어 주고 있다.\n(나) 우리가 사는 세상은 몰라보게 변하고 있다. 지금 이 시간에도 많은 것들이 빠르게 사라지고 새로 생긴다. 그래서 가까운 미래가 어떤 모습일지 상상이 안 될 때도 있다.\n(다) 그런데 빠르게 변하는 세상 속에서 과거의 여유로운 생활을 그리워하는 현대인들도 많다. 최근에는 이런 사람들을 위한 여러 가지 수업이 열리고 있다.\n(라) 예를 들어 좋아하는 글을 직접 공책에 따라 쓰는 수업이나 필름 카메라로 사진을 찍는 법을 배우는 수업이 특히 인기가 있다고 한다.'),
+th:'Начало текста — общая мысль без отсылок. Слова-связки показывают место: 그래서 (следствие), 그런데 (поворот), 이런 + сущ. (ссылка на уже названное), 예를 들어 (пример идёт после общего утверждения).',
+it:[{q:'다음을 순서대로 맞게 나열한 것을 고르세요.',o:['(다)-(라)-(나)-(가)','(나)-(다)-(라)-(가)','(다)-(가)-(라)-(나)','(나)-(다)-(가)-(라)'],a:1}]},
+{id:'r5',g:'r',t:'읽기 5',sn:'вставь предложение',d:'Выберите место, куда лучше всего подходит предложение из 보기.',
+pre:P('한국에서 결혼은 중요한 가족 행사 중 하나다. (㉠) 그래서 많은 손님들을 초대해서 크게 결혼식을 하는 경우가 많다. (㉡) 큰 예식장 대신에 작은 식당이나 카페를 빌려서 결혼식을 여는 사람들이 늘고 있다. (㉢) 그리고 손님들을 많이 부르지 않고 가족이나 아주 친한 친구만 초대하는 결혼식이 인기를 끌고 있다. 요즘 이런 결혼식을 했더니 더 오랫동안 기억에 남아 만족한다는 사람들이 많다. (㉣) 얼굴도 모르는 손님들의 축하를 받는 것보다는 정말 소중한 사람들의 축하를 받고 싶어 하는 사람들이 늘고 있기 때문인 것으로 보인다.\n\n보기: 하지만 최근에는 이런 문화가 조금씩 바뀌고 있다.'),
+th:'Вставляемое предложение должно логично связывать предыдущее и следующее. 하지만 — противопоставление: ищи место, где до него говорится об обычном положении дел, а после — об изменении.',
+it:[{q:'보기의 문장이 들어가기에 가장 알맞은 곳을 고르세요.',o:['㉠','㉡','㉢','㉣'],a:1}]},
+{id:'r6',g:'r',t:'읽기 6~8',sn:'зимние тренировки',st:6,d:'Прочитайте текст и ответьте на вопросы.',
+pre:P('겨울철이 되면 날씨가 추워져서 밖에 나가서 운동하는 것이 쉽지 않다. 하지만 이럴 때일수록 몸을 움직이지 않으면 안 된다. 계속 실내에만 있으면 몸도 무거워지고 기분도 우울해지기 때문이다. ( 6 ) 겨울철에 운동을 할 때는 주의해야 할 점이 많다.\n우선 운동을 하기 전에 몸을 따뜻하게 해 줘야 한다. 추운 날씨에 갑자기 운동을 하면 쓰러질 수도 있기 때문이다. 평소에 얇은 옷을 여러 겹 입어서 몸을 따뜻하게 해 주고 운동을 하기 전에 따뜻한 차를 마시면 도움이 된다.\n다음으로 준비 운동을 반드시 해야 한다. 날씨가 추울 때 준비 운동을 하지 않고 운동을 하면 다치기 쉽다. 스트레칭처럼 가벼운 준비 운동으로 긴장된 근육을 풀어 줘야 한다.\n마지막으로 힘든 근육 운동을 하는 것보다는 가벼운 운동을 꾸준히 하는 것이 더 좋다. 빠르게 걷거나 가볍게 뛰는 것처럼 몸에 무리를 주지 않으면서 운동 효과를 볼 수 있는 유산소 운동을 추천한다. 밖에서 걷거나 뛰면 우울했던 기분도 상쾌해질 것이다.\n겨울철을 건강하고 활기차게 보내는 데에는 운동만큼 좋은 것이 없다. 건강을 잃고 나서 운동을 했어야 했다고 후회하지 말고 지금 당장 산책이라도 해 보는 게 어떨까?\n\n유산소 운동 — кардио'),
+th:'Связки: 그리고 (добавление), 그래서 (следствие), 그런데 (переход, лёгкое противопоставление), 게다가 (к тому же). Смотри, как соотносятся предложения до и после скобки. В заданиях «совпадает с текстом» сверяй каждый вариант с абзацем (우선 / 다음으로 / 마지막으로). Главная мысль — то, что повторяется в начале и в конце, а не детали.',
+it:[{q:'( )에 들어갈 내용으로 알맞은 것을 고르세요.',o:['그리고','그래서','그런데','게다가'],a:2},{q:'이 글의 내용과 같은 것을 고르세요.',o:['겨울철에는 집에서 운동하는 것이 좋다.','겨울철에는 근육 운동을 꾸준히 해야 한다.','겨울철에 무리한 운동을 하면 기분이 우울해진다.','겨울철에는 운동하기 전에 따뜻한 음료를 마시는 것이 좋다.'],a:3},{q:'이 글의 중심 생각을 고르세요.',o:['겨울철에는 근육 운동을 열심히 하는 것이 좋다.','운동을 할 때에는 언제나 준비 운동부터 시작해야 한다.','날씨가 추워도 조심해서 운동을 하면 건강에 도움이 된다.','겨울에는 따뜻한 실내에서 시간을 보내는 것이 건강에 좋다.'],a:2}]},
+{id:'l12',g:'l',t:'듣기 1~2',sn:'картинки и диаграммы',pre:AU,d:'Послушайте и выберите подходящее. (Рисунки к заданию 1 описаны словами.)',
+th:'Перед прослушиванием прочитай варианты и отметь ключевые слова (места, действия, рейтинг причин). В диаграммах важны порядок мест (1위, 2위…) и о ком речь: 대학생 или 신입생.',
+it:[{q:'알맞은 그림을 고르세요.',o:['약국에서 약을 사는 모습 (рисунок ①)','수영장에서 다리에 쥐가 난 모습 (рисунок ②)','머리가 아픈 사람에게 말을 거는 모습 (рисунок ③)','병원에서 진료를 받는 모습 (рисунок ④)'],a:2},{q:'알맞은 그래프를 고르세요.',o:['대학생 스트레스 원인: 1위 성적·수업, 2위 취업·진학, 3위 진학 문제, 4위 경제적 어려움','대학생 스트레스 원인: 1위 성적·수업, 2위 경제적 어려움, 3위 진학 문제, 4위 친구와의 관계','신입생 스트레스 원인: 1위 성적·수업, 2위 경제적 어려움, 3위 친구 문제, 4위 가족과의 관계','신입생 스트레스 원인: 1위 경제적 어려움, 2위 진학 문제, 3위 성적·수업, 4위 친구와의 관계'],a:1}]},
+{id:'l36',g:'l',t:'듣기 3~6',sn:'диалоги',st:3,pre:AU,d:'Послушайте диалоги и ответьте на вопросы.',
+th:'«Что скажут дальше» — слушай последнюю реплику и подбери логичный ответ. «Что сделает дальше» — ищи намерение в конце диалога (-(으)ㄹ게요, -아/어 봐야겠다). «Совпадает с услышанным» — отсекай варианты с категоричными утверждениями. -잖아요 в вариантах — «ведь…».',
+it:[{q:'대화를 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르세요.',o:['주말에 결혼식에 가야 하잖아요.','처음 만났던 곳에서 결혼식을 하려고요.','결혼하려면 아직 멀었어요. 아직 졸업도 못 했잖아요.','요즘 일하느라고 바빠서 결혼식 준비를 하나도 못 했어요.'],a:2},{q:'대화가 끝난 후 여자가 이어서 할 행동으로 가장 알맞은 것을 고르세요.',o:['버스표를 예매한다.','주말에 여행 갈 만한 곳을 찾아본다.','기차표를 예매할 수 있는지 알아본다.','자신이 여행 갔던 곳의 정보를 알려 준다.'],a:2},{q:'들은 내용과 같은 것을 고르세요.',o:['사랑을 지키기 위해서는 책을 많이 읽어야 한다.','오래 사귈수록 성격이 안 맞아서 자주 싸우게 된다.','매력이 있어야 사랑하는 사람과 오랫동안 함께할 수 있다.','더 이상 가슴이 두근거리지 않는다고 해서 사랑이 식은 것은 아니다.'],a:3},{q:'남자의 중심 생각으로 가장 알맞은 것을 고르세요.',o:['시골에서 살려면 농사를 꼭 지어야 한다.','시골에서 살려면 미리 잘 알고 준비해야 한다.','시골에서 할 일은 천천히 고민해 보는 것이 좋다.','시골에 가기 전에 지원 센터에 가서 집을 알아봐야 한다.'],a:1}]},
+{id:'l78',g:'l',t:'듣기 7~8',sn:'разговор о самочувствии',st:7,pre:AU,d:'Послушайте и ответьте на вопросы.',
+th:'Описание человека сверяй с тем, что он сам говорит о себе. Совет собеседницы обычно звучит ближе к концу: -아/어 보세요, -지 그래요?, -(으)ㄹ 필요가 있어요.',
+it:[{q:'남자에 대한 설명으로 맞는 것을 고르세요.',o:['최근에 이별해서 힘들어하고 있다.','평소에도 운동을 자주 하는 편이다.','최근에 아파서 집에서만 시간을 보냈다.','여러 사람과 시간을 보내는 것을 별로 안 좋아한다.'],a:0},{q:'여자의 조언으로 맞는 것을 고르세요.',o:['집에서 푹 쉬어야 한다.','새로운 사람을 사귀어야 한다.','맛있는 음식을 만들어 먹어야 한다.','밖에 나가서 활기차게 움직여야 한다.'],a:3}]},
+{id:'l910',g:'l',t:'듣기 9~10',sn:'родной город',st:9,pre:AU,d:'Послушайте и ответьте на вопросы. (Рисунки к заданию 10 описаны словами.)',
+th:'Слушай, что герой говорит о прошлом и настоящем (예전에는 … 요즘은 …). В задании с картинками выбирай изображение по тому, как он описывает нынешний вид родных мест.',
+it:[{q:'남자에 대한 설명으로 맞는 것을 고르세요.',o:['시골에서 태어나서 계속 살았다.','활기찬 도시 생활이 마음에 든다.','은퇴 후에 어렸을 때 살던 곳으로 돌아갈 생각이다.','어렸을 때 수영 대회에 나간 적이 있다.'],a:2},{q:'남자의 현재 고향 모습으로 알맞은 것을 고르세요.',o:['아이들이 냇가에서 물고기를 잡는 모습 (рисунок ①)','큰 건물과 상점이 늘어선 도시 모습 (рисунок ②)','아이들이 물놀이를 하는 모습 (рисунок ③)','큰 병원 건물 (рисунок ④)'],a:1}]}
+];
+window.MIRAE_PARTS=G.map(g=>({g:g.n,t:D.filter(x=>x.g===g.id).map(x=>({k:x.id,n:x.t+' · '+x.sn}))}));
+let list=D;if(window.MIRAE_PICK){list=D.filter(x=>MIRAE_PICK.has(x.id));MIRAE_PICK.used=true}
+const ST={};
+function sp(v){document.querySelectorAll('audio').forEach(a=>a.playbackRate=v)}
+function upd(){let a=0,t=0,o=0;list.forEach(x=>x.it.forEach((it,i)=>{t++;const r=ST[x.id+'.'+i];if(r){a++;if(r.g)o++}}));const e=$('tot');if(e)e.textContent='Проверено: '+a+' из '+t+' · верно: '+o}
+list.forEach(x=>{
+const s=document.createElement('section');s.className='card';s.dataset.g=x.g;
+s.innerHTML='<h2><span>'+x.t+'</span>'+x.d+'</h2>'+(x.bank?'<div class="bank">'+x.bank+'</div>':'')+(x.pre||'')+'<details><summary>Теория-подсказка</summary><div>'+x.th+'</div></details>'+(x.it.length?'<ol start="'+(x.st||1)+'"></ol><button class="b">Проверить</button><span class="sc"></span>':'');
+if(x.it.length){const ol=s.querySelector('ol');
+x.it.forEach((it,i)=>{const li=document.createElement('li');
+li.innerHTML=it.o?'<div>'+it.q+'</div>'+it.o.map((o,j)=>'<label><input type="radio" name="'+x.id+i+'" value="'+j+'"> '+CIR[j]+' '+o+'</label>').join(''):it.q.split('_').map((p,j,r)=>p+(j<r.length-1?'<input type="text" autocomplete="off">':'')).join('');ol.append(li)});
+s.querySelector('.b').onclick=()=>{let ok=0;[...ol.children].forEach((li,i)=>{const it=x.it[i];let v,g;
+if(it.o){const c=li.querySelector(':checked');v=c?CIR[c.value]:'';g=!!c&&+c.value===it.a}
+else{const vs=[...li.querySelectorAll('input')].map(n=>n.value.trim());v=vs.filter(Boolean).join(' / ');const nv=vs.map(N);g=it.k?nv[0].includes(it.k):nv.every((t,j)=>[].concat(it.a[j]).map(N).includes(t))}
+if(v){const k=x.id+'.'+i,r=ST[k]||(ST[k]={f:v,g0:g,n:0});r.v=v;r.g=g;r.n++}
+li.className=v?(g?'ok':'no'):'';ok+=v&&g?1:0});
+s.querySelector('.sc').textContent=ok+' / '+x.it.length;upd()}}
+$('app').append(s)});
+const used=G.filter(g=>list.some(x=>x.g===g.id));
+const fin=document.createElement('section');fin.className='card';fin.dataset.g='f';
+fin.innerHTML='<h2>✅ Итог</h2><div id="tot" class="muted"></div><button class="b" id="sendBtn" onclick="sendR()" style="width:100%;margin-top:12px">📨 Отправить учителю</button><div class="muted" id="sendFb" style="margin-top:8px"></div><textarea id="copyBox" class="hide" readonly rows="8" style="font-size:13px"></textarea>';
+$('app').append(fin);
+used.concat([{id:'f',n:'✅ Итог'}]).forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.n;b.onclick=()=>show(g.id);b.dataset.t=g.id;$('tabs').append(b)});
+function show(id){document.querySelectorAll('#app>section').forEach(s=>s.classList.toggle('hide',s.dataset.g!==id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));scrollTo(0,0)}
+show(used.length?used[0].id:'f');upd();
+document.addEventListener('input',e=>{if(e.target.id==='t5')$('cnt').textContent=e.target.value.replace(/\s/g,'').length+' / 200–300 знаков'});
+function report(){const nm=localStorage.getItem('kr_user')||'(без имени)';
+let t='📚 <b>복습 5 · 서울대 한국어+ 3B</b>\n👤 '+esc(nm)+'\n📅 '+new Date().toLocaleString('ru-RU')+'\n';
+list.forEach(x=>{if(!x.it.length)return;const rows=x.it.map((it,i)=>{const r=ST[x.id+'.'+i];if(!r)return (i+1)+') —';return (i+1)+') '+esc(r.v)+' '+(r.g?'✅':'❓')+(r.f!==r.v?' (1-я попытка: '+esc(r.f)+' '+(r.g0?'✅':'❌')+')':'')+(r.n>1?' ×'+r.n:'')});
+t+='\n<b>'+x.t+'</b>: '+rows.join(' | ')});
+const w=$('t5')?$('t5').value.trim():'';if(w)t+='\n\n✍️ 쓰기 5 ('+w.replace(/\s/g,'').length+' зн.):\n'+esc(w);
+return t}
+async function sendR(){const fb=$('sendFb'),b=$('sendBtn');b.disabled=true;fb.textContent='Отправляю…';const R=report();
+try{const r=await fetch('https://api.telegram.org/bot/sendMessage',{method:'POST',body:new URLSearchParams({chat_id:'0',text:R.slice(0,4000),parse_mode:'HTML'})});const j=await r.json();if(!j.ok)throw new Error('x');fb.textContent='✅ Отправлено учителю! 수고했어요!'}
+catch(e){fb.textContent='Не получилось отправить — скопируй и пришли учителю:';const c=$('copyBox');c.value=R.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');c.classList.remove('hide');b.disabled=false}}
+</script>
+</body>
+</html>
