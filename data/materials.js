@@ -40,6 +40,15 @@ window.MATERIALS=[
   "level": "band 4–5"
  },
  {
+  "id": "en-ielts45-l5-fashion",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 5 · Fashion and design (Reading Section 3)",
+  "path": "materials/english/en-ielts45-l5-fashion/",
+  "level": "band 4–5"
+ },
+ {
   "id": "en-ielts-unit1-places",
   "section": "english",
   "kind": "trainer",
