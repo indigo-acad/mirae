@@ -297,7 +297,7 @@ window.LESSONS["ku3-travel"] = {
      "type": "text",
      "id": "l0-1",
      "title": "생각해 봐요 (аудио) · Где это и что делает женщина",
-     "html": "<div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">🖼 Иллюстрация из учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/listen1-office.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/listen1-office.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 051 — по QR-коду или диску учебника.</div><div class='muted'>Посмотри на фото в учебнике (стр. 24): мужчина в костюме за ноутбуком, на столе глобус и буклеты, на стене карта мира; напротив сидит женщина.</div>"
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 051</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-ku3-travel-hw/audio/track051.mp3\"></audio></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">🖼 Иллюстрация из учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/listen1-office.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/listen1-office.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 051 — по QR-коду или диску учебника.</div><div class='muted'>Посмотри на фото в учебнике (стр. 24): мужчина в костюме за ноутбуком, на столе глобус и буклеты, на стене карта мира; напротив сидит женщина.</div>"
     },
     {
      "type": "write",
@@ -313,7 +313,7 @@ window.LESSONS["ku3-travel"] = {
      "type": "text",
      "id": "l1-1",
      "title": "들어요 1 · О чём говорят двое",
-     "html": "<div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 052 — по QR-коду или диску учебника.</div><div class=\"muted\">Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 052</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-ku3-travel-hw/audio/track052.mp3\"></audio></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 052 — по QR-коду или диску учебника.</div><div class=\"muted\">Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
     },
     {
      "type": "write",
@@ -348,7 +348,7 @@ window.LESSONS["ku3-travel"] = {
      "type": "text",
      "id": "l2-1",
      "title": "들어요 2 · Картинка и отличия",
-     "html": "<div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">🖼 Иллюстрация из учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/listen2-pics.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/listen2-pics.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 053 — по QR-коду или диску учебника.</div><div class=\"muted\">Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 053</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-ku3-travel-hw/audio/track053.mp3\"></audio></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">🖼 Иллюстрация из учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/listen2-pics.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/listen2-pics.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 053 — по QR-коду или диску учебника.</div><div class=\"muted\">Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
     },
     {
      "type": "write",
@@ -365,7 +365,7 @@ window.LESSONS["ku3-travel"] = {
      "type": "text",
      "id": "l3-1",
      "title": "들어요 3 · Что мужчина сделает дальше",
-     "html": "<div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093632.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093632.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 054 — по QR-коду или диску учебника.</div><div class=\"muted\">Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 054</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-ku3-travel-hw/audio/track054.mp3\"></audio></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093632.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093632.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 054 — по QR-коду или диску учебника.</div><div class=\"muted\">Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
     },
     {
      "type": "write",
@@ -382,7 +382,7 @@ window.LESSONS["ku3-travel"] = {
      "type": "text",
      "id": "l4-1",
      "title": "더 들어요 · Диалог к картинке (самолёт)",
-     "html": "<div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093632.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093632.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">🖼 Иллюстрация из учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/listen3-plane.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/listen3-plane.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 055 — по QR-коду или диску учебника.</div><div class=\"muted\">Картинка в учебнике (стр. 26): салон самолёта, бортпроводница подаёт пассажиру что-то. Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 055</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-ku3-travel-hw/audio/track055.mp3\"></audio></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093632.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093632.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">🖼 Иллюстрация из учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/listen3-plane.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/listen3-plane.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 055 — по QR-коду или диску учебника.</div><div class=\"muted\">Картинка в учебнике (стр. 26): салон самолёта, бортпроводница подаёт пассажиру что-то. Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
     },
     {
      "type": "write",
@@ -415,7 +415,8 @@ window.LESSONS["ku3-travel"] = {
      "prompts": [
       "다음 사진을 보세요. 여기는 어디예요? 이 사람들은 무슨 이야기를 하고 있을까요?"
      ],
-     "rows": 4
+     "rows": 4,
+     "voice": true
     },
     {
      "type": "text",
@@ -795,7 +796,8 @@ window.LESSONS["ku3-travel"] = {
       "Ситуация   체크인  식사·와이파이 문의  객실 문제 (냉방, 난방 …)  체크아웃과 짐 맡기기",
       "Диалог"
      ],
-     "rows": 10
+     "rows": 10,
+     "voice": true
     }
    ]
   },
