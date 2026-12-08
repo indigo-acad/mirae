@@ -49,6 +49,15 @@ window.MATERIALS=[
   "level": "band 4–5"
  },
  {
+  "id": "en-ielts45-l6-time-conjunctions",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 6 · When / before / after / until (Fashion and design)",
+  "path": "materials/english/en-ielts45-l6-time-conjunctions/",
+  "level": "band 4–5"
+ },
+ {
   "id": "en-ielts-unit1-places",
   "section": "english",
   "kind": "trainer",
