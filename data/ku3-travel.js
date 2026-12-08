@@ -8,6 +8,7 @@ window.LESSONS["ku3-travel"] = {
  "sections": [
   {
    "id": "read",
+   "part": "practice",
    "title": "읽기 5 · Чтение",
    "icon": "📖",
    "blocks": [
@@ -290,6 +291,7 @@ window.LESSONS["ku3-travel"] = {
   },
   {
    "id": "listen",
+   "part": "practice",
    "title": "듣기 5 · Аудирование",
    "icon": "🎧",
    "blocks": [
@@ -405,6 +407,7 @@ window.LESSONS["ku3-travel"] = {
   },
   {
    "id": "speak",
+   "part": "practice",
    "title": "말하기 7 · Говорение",
    "icon": "💬",
    "blocks": [
@@ -810,6 +813,7 @@ window.LESSONS["ku3-travel"] = {
   },
   {
    "id": "write",
+   "part": "practice",
    "title": "쓰기 8 · Письмо",
    "icon": "✍️",
    "blocks": [
