@@ -316,20 +316,10 @@ window.LESSONS["ku3-travel"] = {
      "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 052</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-ku3-travel-hw/audio/track052.mp3\"></audio></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093630.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div class=\"pgbox\"><div class=\"muted\">📖 Страница учебника</div><a href=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"materials/korean/ko-ku3-travel-hw/img/1000093631.jpg\" alt=\"\" style=\"max-width:100%;border-radius:12px;margin-top:6px\" onerror=\"this.parentNode.parentNode.remove()\"></a></div><div style=\"height:10px\"></div><div class=\"muted\">🎧 Дорожка 052 — по QR-коду или диску учебника.</div><div class=\"muted\">Это задание на слух: ответы уйдут учителю, он проверит их вручную.</div>"
     },
     {
-     "type": "write",
-     "id": "l1-3",
-     "title": "Ответ",
-     "instr": "Выбери вариант (напиши номер или слово) и ответь на вопросы. Ответы уйдут учителю на проверку.",
-     "prompts": [
-      "1. 다음을 듣고 두 사람이 무엇에 대해서 이야기하는지 고르십시오.   ① 숙소  ② 교통편  ③ 환전  ④ 여행자 보험  ⑤ 입장권  ⑥ 여행지"
-     ],
-     "rows": 2
-    },
-    {
      "type": "text",
      "id": "l1-4",
      "title": "Задание",
-     "html": "<div class='muted'>Следующая часть на стр. 25: четыре строки 1)–4). Условие в учебнике (над строками) не попало на фото — выполни так, как написано в твоей книге, и впиши по одному ответу в каждую строку.</div>"
+     "html": "<div class='muted'>Послушай 4 диалога (Track 052) и для каждого выбери тему: ① 숙소 · ② 교통편 · ③ 환전 · ④ 여행자 보험 · ⑤ 입장권 · ⑥ 여행지. Впиши номер и слово в строки 1)–4).</div>"
     },
     {
      "type": "write",
