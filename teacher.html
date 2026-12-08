@@ -379,7 +379,7 @@ async function lessonWordsTo(lid,who){
 }
 function hwLessons(){return LESS.filter(function(x){var L=window.LESSONS[x[0]];return L&&(L.lang||'ko')===hwf.lang})}
 // английские уроки — отдельные страницы (kind «lesson»), их можно задать как материал; корейские уроки идут через урок с заданиями
-function hwMats(){return MATERIALS.filter(function(m){return m.kind!=='practice'&&(m.kind!=='lesson'||m.section==='english')&&KR.langOf(m.id)===hwf.lang})}
+function hwMats(){return MATERIALS.filter(function(m){return (m.kind!=='practice'||m.id==='practice-ku3-travel')&&(m.kind!=='lesson'||m.section==='english')&&KR.langOf(m.id)===hwf.lang})}
 /* Отдельные задания внутри упражнения: у «вписать», «выбрать», «собрать» — вопросы (items), у «поговорить» — реплики (prompts).
    Отмеченное упражнение целиком: hwf.sel[k]. Если отмечена только часть заданий — их номера в hwf.it[k];
    в домашку они уходят полем i: {"<раздел>-<номер>": [номера заданий]} рядом со списком упражнений b. */
