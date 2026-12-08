@@ -60,6 +60,7 @@
 
 <script src="js/config.js"></script><script src="js/common.js?v=8"></script><script src="js/sky.js"></script>
 <script>
+const NEXT=(function(){try{var n=new URLSearchParams(location.search).get("next")||"";return /^[\w-]+\.html(\?[\w=&%.,:+-]*)?$/.test(n)?n:"cabinet.html"}catch(e){return "cabinet.html"}})();
 const $=s=>document.querySelector(s);KR.topbar("cabinet");
 if(window.Sky)Sky.mount($("#sky"),{horizon:.13});
 let busy=false;
@@ -73,7 +74,7 @@ $("#p-in").onsubmit=async e=>{e.preventDefault();if(busy)return;const n=$("#nm")
  if(!n||!/^\d{4,8}$/.test(p)){say(m,"Введи логин и PIN из 4–8 цифр.","bad");return}
  busy=true;say(m,"Подождите…");
  const r=await KR.login(n,p);busy=false;
- if(r.ok){location.href="cabinet.html";return}
+ if(r.ok){location.href=NEXT;return}
  say(m,{none:mode==="closed"?"Такого ученика нет. Логин выдаёт преподаватель.":"Такого ученика нет. Проверь логин или зарегистрируйся.",pin:"Неверный PIN."}[r.err]||"Не получилось. Попробуй ещё раз.","bad")};
 
 // ---------- регистрация ----------
@@ -119,7 +120,7 @@ $("#p-up").onsubmit=async e=>{e.preventDefault();if(busy)return;const m=$("#msg2
  if(!teach&&mode==="code"&&!c){say(m,"Введи код школы: его сообщает преподаватель.","bad");$("#rc").focus();return}
  busy=true;say(m,teach?"Отправляем заявку…":"Создаём кабинет…");
  const r=await KR.register(n,em,p,c,teach);busy=false;
- if(r.ok){location.href="cabinet.html";return}
+ if(r.ok){location.href=NEXT;return}
  say(m,{exists:"Такой логин уже занят, выбери другой.",bad_code:teach?"Неверный код преподавателя.":"Неверный код школы.",signup_closed:teach?"Заявки преподавателей сейчас закрыты.":"Регистрация сейчас закрыта. Логин и PIN выдаёт преподаватель.",
    too_many:"Сегодня слишком много регистраций. Попробуй завтра или напиши преподавателю.",bad_input:"Проверь логин, email и PIN."}[r.err]||"Не получилось. Проверь интернет и попробуй ещё раз.","bad")};
 </script>
