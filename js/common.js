@@ -529,7 +529,7 @@ window.KR={
   users:()=>J("kr_users",{}),
   cloud,
   status:()=>{try{return sessionStorage.getItem("kr_cloud")||""}catch(e){return ""}},
-  require(){if(!U()){location.href="auth.html";return false}return true},
+  require(){if(!U()){var f=location.pathname.split("/").pop();location.href="auth.html"+(/^[\w-]+\.html$/.test(f)?"?next="+encodeURIComponent(f+location.search):"");return false}return true},
   progress(id){const u=U(),L=(window.LESSONS||{})[id];if(!L)return{n:0,tot:0,pct:0,P:{}};
     const P=J("kr_progress:"+u+":"+id,{});let tot=0,n=0;
     L.sections.forEach(s=>{if(part(s)==="hw")return;s.blocks.forEach((b,i)=>{tot++;const p=P[s.id+"-"+i];if(p&&p.done)n++})});
