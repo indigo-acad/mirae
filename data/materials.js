@@ -346,6 +346,14 @@ window.MATERIALS=[
   "level": "2A"
  },
  {
+  "id": "ko-snu-3b-review5",
+  "section": "korean",
+  "kind": "homework",
+  "title": "복습 5 · 서울대 한국어+ 3B · письмо, чтение, аудирование (с подсказками)",
+  "path": "materials/korean/ko-snu-3b-review5/",
+  "level": "3B"
+ },
+ {
   "id": "ko-grammar-randomizer",
   "section": "korean",
   "kind": "game",
