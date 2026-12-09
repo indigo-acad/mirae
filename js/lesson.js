@@ -48,8 +48,8 @@ let blocks=[];          // все блоки страницы по порядк�
    часть раздела определяет KR.part (js/common.js). Раздел «Домашнее задание» в уроке не показывается: домашку задаёт
    преподаватель. Доп. упражнения (L.back) и домашка (L.hw) показываются одним списком. */
 let PREVIEW=false;   // lesson.html?l=…&preview=hw: преподаватель видит скрытый раздел «Домашнее задание», ученик — нет
-const partOf=s=>{const p=window.KR&&KR.part?KR.part(s):"theory";return p==="hw"&&PREVIEW?"practice":p};
-let SECS=[],SPLIT=false,PART="theory";
+const partOf=s=>{const p=window.KR&&KR.part?KR.part(s):"theory";if(p!=="hw")return p;if(PREVIEW)return "practice";return !L.hw&&window.KR&&KR.ctx&&KR.ctx.teacher?"hwp":p};   // "hwp": преподаватель видит домашку отдельной вкладкой
+let SECS=[],SPLIT=false,PART="theory",PARTS=["theory","practice"];
 const EXT=["fill","choice","build","match","order","sort"];   // упражнения с проверкой (кнопка «Проверить»)
 const OWN=EXT.concat(["write","speak"]);   // блоки со своей строкой внизу (без «Отметить пройденным»)
 function setup(lid,lesson){
@@ -62,13 +62,14 @@ function setup(lid,lesson){
   SECS=L.hw?L.sections:L.sections.filter(s=>partOf(s)!=="hw");
   blocks=[];SECS.forEach(s=>{const pt=partOf(s);s.blocks.forEach((b,i)=>{b._key=s.id+"-"+i;b._part=pt;blocks.push(b)})});
   SPLIT=!L.stages&&!L.back&&!L.hw&&blocks.some(b=>b._part==="theory")&&blocks.some(b=>b._part==="practice");
+  PARTS=["theory","practice"].concat(blocks.some(b=>b._part==="hwp")?["hwp"]:[]);
 }
 // блок закрыт: пройден, а в домашке упражнение с проверкой и тест по словам засчитываются, когда их проверили (баллы видит преподаватель)
 const closed=b=>{const p=P[b._key];return !!(p&&(p.done||(L.hw&&(EXT.includes(b.type)||b.type==="wtest")&&p.total!=null)))};
 // с какой части открыть урок: ?part=…, раздел из адреса (#grammar) или там, где остались незакрытые блоки
 function firstPart(){
-  const q=Q.get("part");if(q==="theory"||q==="practice")return q;
-  const s=SECS.find(x=>x.id===location.hash.slice(1));if(s)return partOf(s)==="practice"?"practice":"theory";
+  const q=Q.get("part");if(q==="theory"||q==="practice"||(q==="hwp"&&PARTS.indexOf("hwp")>=0))return q;
+  const s=SECS.find(x=>x.id===location.hash.slice(1));if(s){const sp=partOf(s);return sp==="practice"||sp==="hwp"?sp:"theory"}
   const open=pt=>blocks.some(b=>b._part===pt&&!closed(b));
   return open("theory")||!open("practice")?"theory":"practice";
 }
@@ -79,7 +80,7 @@ function render(){
   let h=`<div id="topbar"></div><header class="band slim"><div class="in"><a href="${back}">${ic("back",14)}${backT}</a><small>${esc(L.course)} · ${esc(user)}</small><h1${L.hw?"":' class="ko"'}>${esc(L.title)}</h1><p>${esc(L.subtitle||"")}</p></div></header><main>
   <div class="card glass"><b>${L.hw?"Сделано":"Прогресс урока"}</b> <span id="pct" class="muted"></span><div class="bar"><div id="barfill"></div></div></div>`;
   if(L.hw)h+=hwTop()+`<div id="hwwords"></div>`;   // слова уроков из домашки: кнопка «Добавить в словарь»
-  if(SPLIT)h+=`<div class="seg lparts" role="tablist" aria-label="Части урока">${["theory","practice"].map(pt=>`<button type="button" role="tab" id="tab-${pt}" data-part="${pt}" aria-selected="${pt===PART}" aria-controls="part-${pt}">${ic(pt==="theory"?"book":"repeat",16)}${pt==="theory"?"Теория":"Отработка"}<small id="pc-${pt}"></small></button>`).join("")}</div>`;
+  if(SPLIT)h+=`<div class="seg lparts" role="tablist" aria-label="Части урока">${PARTS.map(pt=>`<button type="button" role="tab" id="tab-${pt}" data-part="${pt}" aria-selected="${pt===PART}" aria-controls="part-${pt}">${ic(pt==="theory"?"book":pt==="practice"?"repeat":"home",16)}${pt==="theory"?"Теория":pt==="practice"?"Отработка":"Домашка"}<small id="pc-${pt}"></small></button>`).join("")}</div>`;
   if(!L.hw&&!L.back)h+=`<div id="hwhere"></div>`;   // домашка по этому уроку, если её задал преподаватель
   if(!L.hw)h+=`<div class="subnav"><nav class="nav" id="nav" aria-label="Разделы урока"></nav><div class="subnav-bar"><i id="navfill"></i></div></div>`;
   // Ступени внутри раздела (урок с L.stages): у блока поле at — "class" (на занятии) или "home" (на дом), без поля — теория.
@@ -91,9 +92,10 @@ function render(){
   // появляется, когда закрыты все блоки: завершение главы
   const fin=`<div class="card glass fin" id="fin" hidden><span class="spark">${ic("spark",34)}</span><h3>${L.back?"Отработка пройдена":"Глава пройдена"}</h3><p class="muted">Все блоки закрыты, прогресс сохранён.</p>${L.back?"":`<a class="btn pri" href="course.html">Вернуться на путь${ic("arrow",16)}</a>`}</div>`;
   if(SPLIT){
-    ["theory","practice"].forEach(pt=>{
-      h+=`<div class="lpart" id="part-${pt}" data-lpart="${pt}" role="tabpanel" aria-labelledby="tab-${pt}"${pt===PART?"":" hidden"}>`+(pt==="practice"?testCard():"")+SECS.filter(s=>partOf(s)===pt).map(sec).join("");
+    PARTS.forEach(pt=>{
+      h+=`<div class="lpart" id="part-${pt}" data-lpart="${pt}" role="tabpanel" aria-labelledby="tab-${pt}"${pt===PART?"":" hidden"}>`+(pt==="practice"?testCard():pt==="hwp"?`<div class="card glass"><p class="muted">${ic("home",16)} Эта вкладка видна только преподавателю: здесь вся домашка урока (новые задания — в конце). Ученикам блоки выдаются через «Задать домашку».</p></div>`:"")+SECS.filter(s=>partOf(s)===pt).map(sec).join("");
       h+=pt==="theory"?`<div class="card glass to-prac"><h3>${ic("repeat",20)} Теперь отработка</h3><p class="muted">Упражнения с проверкой и задания «поговорить» по этому уроку. Теория останется рядом: вкладка «Теория» наверху.</p><div class="done-row"><span></span><button type="button" class="btn pri big" data-part="practice">Отработать${ic("arrow",18)}</button></div></div>`
+        :pt==="hwp"?`<p class="to-th"><button type="button" class="linkish" data-part="theory">${ic("back",14)} Вернуться к теории</button></p>`
         :fin+extra()+`<p class="to-th"><button type="button" class="linkish" data-part="theory">${ic("back",14)} Вернуться к теории</button></p>`;
       h+="</div>";
     });
@@ -125,7 +127,7 @@ function drawNav(){
   nav.innerHTML=SECS.filter(s=>!SPLIT||partOf(s)===PART).map(s=>`<a href="#${s.id}" data-sec="${s.id}">${em(s.icon,15)}${esc(s.title)}</a>`).join("");
 }
 function setPart(pt,go){
-  if(!SPLIT||(pt!=="theory"&&pt!=="practice"))return;
+  if(!SPLIT||PARTS.indexOf(pt)<0)return;
   PART=pt;
   document.querySelectorAll("[data-lpart]").forEach(d=>{d.hidden=d.dataset.lpart!==pt});
   document.querySelectorAll(".lparts [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.part===pt));
@@ -515,7 +517,7 @@ function check(key){
 }
 function refresh(){
   if(L.hw)matSync();
-  let n=0;const pc={theory:[0,0],practice:[0,0]};
+  let n=0;const pc={theory:[0,0],practice:[0,0],hwp:[0,0]};
   blocks.forEach(b=>{
     const p=P[b._key],d=closed(b);if(d)n++;
     if(pc[b._part]){pc[b._part][1]++;if(d)pc[b._part][0]++}
