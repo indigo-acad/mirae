@@ -690,6 +690,14 @@ window.MATERIALS=[
   "level": "3급"
  },
  {
+  "id": "hw-ko-3-5-cooking",
+  "section": "course",
+  "kind": "homework",
+  "title": "3급 · 5과 · 요리와 맛 · домашка (глаголы, вкусы, чтение)",
+  "path": "lesson.html?l=ko-3-5-cooking",
+  "level": "3급"
+ },
+ {
   "id": "ko-hangul-games",
   "section": "korean",
   "kind": "game",
