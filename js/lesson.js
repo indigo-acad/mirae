@@ -369,11 +369,13 @@ async function voiceStart(opt){
   return {stop,done};
 }
 function voiceRes(k,i){
-  const S=(P[k]&&P[k].s||{})[i],R=VREC[k+":"+i];if(!S)return "";
-  return (S.s?`<div class="vheard"><span class="muted">Распознано:</span> <span class="ko">«${esc(S.s)}»</span></div>`:`<div class="vheard muted">${esc(S.e||"Распознать речь не получилось, но запись есть.")}</div>`)+
+  const S=(P[k]&&P[k].s||{})[i],R=VREC[k+":"+i],E=window.KR&&KR.ear;if(!S)return "";
+  const chk=!S.s&&R&&!S.sent&&E&&E.cloudOk&&E.cloudOk();
+  return (S.s?`<div class="vheard"><span class="muted">Распознано:</span> <span class="ko">«${esc(S.s)}»</span></div>`:`<div class="vheard muted">${esc(S.e||"Запись готова. Послушай и отправь преподавателю.")}</div>`)+
     (S.m!=null?`<div class="vmatch ${S.m>=85?"ok":S.m>=65?"":"bad"}">Совпадает с написанным на ${S.m}%${S.m>=85?" — отлично":S.m>=65?" — почти, проверь слова":" — сравни, что написано и что услышали"}</div>`:"")+
     (R?`<audio controls src="${R.url}" class="vaud"></audio>`:"")+
-    `<div class="muted vsent">${S.sent?ic("check",14)+" отправлено преподавателю":R?"Запись уйдёт преподавателю, когда нажмёшь «Сохранить и отправить».":"Запись не сохранилась (страницу обновили). Запиши ещё раз, чтобы преподаватель её услышал."}</div>`;
+    (R&&!S.sent?`<div class="done-row"><button type="button" class="pri" data-vwsend="${k}" data-i="${i}">${ic("send",15)} Отправить преподавателю</button>${chk?`<button type="button" data-vwchk="${k}" data-i="${i}">Проверить произношение</button>`:""}</div>`:"")+
+    `<div class="muted vsent">${S.sent?ic("check",14)+" отправлено преподавателю. Хочешь лучше — «Перезаписать» и отправь ещё раз.":R?"Послушай запись. Не нравится — «Перезаписать». Отправить можно сразу или вместе с ответом кнопкой «Сохранить и отправить».":"Запись не сохранилась (страницу обновили). Запиши ещё раз, чтобы преподаватель её услышал."}${chk?" Проверка произношения — по возможности: работает, пока у сервиса есть лимит.":""}</div>`;
 }
 function voiceMatch(k,i){
   const S=(P[k]&&P[k].s||{})[i],w=String((P[k]&&P[k].v||{})[i]||"").trim();if(!S)return;
@@ -385,7 +387,7 @@ async function voiceToggle(t){
   if(window.KR&&KR.hush)KR.hush();
   const tm=document.getElementById(`vt-${k}-${i}`),box=document.getElementById(`vr-${k}-${i}`);
   let c;
-  try{c=await voiceStart({lang:LANG,max:(blocks.find(x=>x._key===k)||{}).max||90,
+  try{c=await voiceStart({lang:LANG,noCloud:true,max:(blocks.find(x=>x._key===k)||{}).max||90,
     onTick:x=>{if(tm)tm.textContent="● "+fmtS(x)},onText:x=>{if(box)box.innerHTML=`<div class="vheard"><span class="muted">Слышу:</span> <span class="ko">${esc(x)}</span></div>`}})}
   catch(e){if(tm)tm.textContent=window.KR&&KR.ear?KR.ear.errText(e):"Нет доступа к микрофону.";return}
   VCUR={id,stop:c.stop};t.classList.add("on");t.innerHTML=ic("mic",16)+" Стоп";if(box)box.innerHTML=`<div class="vheard muted">Говори… Нажми «Стоп», когда закончишь.</div>`;
@@ -393,7 +395,7 @@ async function voiceToggle(t){
   const old=VREC[id];if(old)try{URL.revokeObjectURL(old.url)}catch(e){}
   if(r.blob)VREC[id]={blob:r.blob,mime:r.mime,dur:r.dur,url:URL.createObjectURL(r.blob)};else delete VREC[id];
   const p=P[k]=P[k]||{};p.s=p.s||{};
-  p.s[i]={s:r.text,d:Math.round(r.dur),t:Date.now(),sent:false,e:r.text?"":r.err&&r.err!=="no-speech"?"Распознать речь не получилось. Запись есть — преподаватель её послушает.":"Ничего не распознали. Говори чуть громче или ближе к микрофону."};
+  p.s[i]={s:r.text,d:Math.round(r.dur),t:Date.now(),sent:false,e:r.text?"":r.blob?"Запись готова. Послушай и отправь преподавателю.":"Ничего не расслышали. Говори чуть громче или ближе к микрофону."};
   if(!r.blob&&!r.text){delete p.s[i]}
   voiceMatch(k,i);p.t=Date.now();
   if(p.done){p.done=false;const sb=document.querySelector(`[data-wsave="${k}"]`);if(sb)sb.textContent="Сохранить и отправить"}
@@ -420,6 +422,32 @@ async function voiceSendWrite(b){
     const w=String(v[i]||"").trim();
     await tgVoice(k+":"+i,[capHead(b),"❓ "+b.prompts[i],w?"✍️ Хотел(а) сказать: "+w:"","👂 Распознано: "+(x.s||"—"),x.m!=null?"Совпадение: "+x.m+"%":""].filter(Boolean).join("\n"),user+"_"+k+"_"+(i+1));
     x.sent=true;save();const box=document.getElementById(`vr-${k}-${i}`);if(box)box.innerHTML=voiceRes(k,i)}
+}
+/* запись ответа в блоке write: отправка и расшифровка по отдельности */
+async function voiceSendOne(t){
+  const k=t.dataset.vwsend,i=+t.dataset.i,b=blocks.find(x=>x._key===k),p=P[k]||{},S=(p.s||{})[i],box=document.getElementById(`vr-${k}-${i}`);
+  if(!b||!S||!VREC[k+":"+i])return;
+  const w=String((p.v||{})[i]||"").trim();t.disabled=true;
+  try{
+    await tgVoice(k+":"+i,[capHead(b),"❓ "+b.prompts[i],w?"✍️ Хотел(а) сказать: "+w:"","👂 Распознано: "+(S.s||"не удалось, послушай запись"),S.m!=null?"Совпадение: "+S.m+"%":""].filter(Boolean).join("\n"),user+"_"+k+"_"+(i+1));
+  }catch(e){if(box){box.innerHTML=voiceRes(k,i);box.insertAdjacentHTML("beforeend",`<div class="muted vsent">Не получилось отправить (${esc(e.message)}). Проверь интернет и нажми ещё раз.</div>`)}return}
+  S.sent=true;p.t=Date.now();save();if(box)box.innerHTML=voiceRes(k,i);refresh();
+}
+async function voiceCheckWrite(t){
+  const k=t.dataset.vwchk,i=+t.dataset.i,R=VREC[k+":"+i],S=(P[k]&&P[k].s||{})[i],E=window.KR&&KR.ear,box=document.getElementById(`vr-${k}-${i}`);
+  if(!R||!S||!E||t.disabled)return;
+  const nid=`vc-${k}-${i}`,old=document.getElementById(nid);if(old)old.remove();
+  t.disabled=true;if(box)box.insertAdjacentHTML("beforeend",`<div class="muted vsent" id="${nid}">Проверяю произношение…</div>`);
+  const note=m=>{const n=document.getElementById(nid);if(n)n.textContent=m};
+  try{
+    const text=await E.transcribe(R.blob,LANG);
+    if(VREC[k+":"+i]!==R)return;
+    if(!text){note("Ничего не расслышали. Это не страшно: можно отправить запись как есть.");t.disabled=false;return}
+    S.s=text;voiceMatch(k,i);P[k].t=Date.now();save();if(box)box.innerHTML=voiceRes(k,i);
+  }catch(e){
+    if(VREC[k+":"+i]!==R)return;
+    note("Проверка произношения сейчас недоступна (сервис перегружен или закончился лимит). Это не мешает: отправь запись, преподаватель её послушает.");t.disabled=false;
+  }
 }
 /* чтение вслух с записью: у каждой реплики своё прослушивание, «записать заново» и «отправить» */
 function speakRec(k,i){
@@ -593,7 +621,7 @@ async function speakLine(t){
       r={s:sc,c,h:h.best||alts[0],m:(sc>=85?"Отлично! ":sc>=65?"Почти. ":"Ещё раз. ")+"Совпадение "+sc+"% · услышали: «"+(h.best||alts[0])+"»"};
       if(sc<65)setTimeout(()=>say(line[1]),400);
     }
-  }catch(e){if(fb){fb.className="micfb bad";const er=e&&e.error,keep=b.rec&&VREC[k+":"+i]&&er!=="no-speech"&&er!=="aborted";fb.textContent=(keep?"Распознать не получилось, но запись сохранена: послушай её и отправь. ":"")+E.errText(e)}}
+  }catch(e){if(fb){const er=e&&e.error;fb.className="micfb"+(/^(network|auth|busy|server)$/.test(er)?"":" bad");const keep=b.rec&&VREC[k+":"+i]&&er!=="no-speech"&&er!=="aborted";fb.textContent=(keep?"Распознать не получилось, но запись сохранена: послушай её и отправь. ":"")+E.errText(e)}}
   t.classList.remove("on");
   if(b.rec){const sb=document.getElementById(`spv-${k}-${i}`);if(sb)sb.innerHTML=speakRec(k,i);speakDone(b);refresh()}
   if(!r)return;
@@ -645,6 +673,8 @@ function wire(){
     if(t.dataset.vrec!==undefined)return voiceToggle(t);
     if(t.dataset.vline!==undefined)return voiceSendLine(t);
     if(t.dataset.vchk!==undefined)return speakCheck(t);
+    if(t.dataset.vwsend!==undefined)return voiceSendOne(t);
+    if(t.dataset.vwchk!==undefined)return voiceCheckWrite(t);
     if(t.dataset.smv!==undefined){const li=t.closest(".srt-it"),ol=li.parentElement;if(+t.dataset.smv<0&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);else if(+t.dataset.smv>0&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);sortSave(ol);t.focus();return}
     if(t.dataset.spr!==undefined){const k=t.dataset.spr;P[k]=P[k]||{};P[k].role=t.dataset.r;save();const c=document.getElementById("b-"+k),b=blocks.find(x=>x._key===k);if(c){c.outerHTML=block(b);refresh()}return}
     if(t.dataset.spm!==undefined)return speakLine(t);
