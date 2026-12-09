@@ -93,7 +93,7 @@ details.tip div{background:var(--accent-soft);border-radius:10px;padding:8px 10p
 
 <header class="hero">
   <h1 class="ko">예절</h1>
-  <p>Контрольная по лексике · 15 минут · без перевода: только объяснения по-корейски</p>
+  <p>Контрольная по лексике · 20 минут · без перевода: только объяснения по-корейски</p>
   <svg width="150" height="150" viewBox="0 0 100 100" fill="#fff" aria-hidden="true">
     <circle cx="50" cy="30" r="18"/><rect x="22" y="52" width="56" height="40" rx="10"/>
   </svg>
@@ -122,23 +122,23 @@ details.tip div{background:var(--accent-soft);border-radius:10px;padding:8px 10p
   <!-- ПЕРЕД СТАРТОМ -->
   <section class="card" id="gate">
     <h2>Перед началом <span class="ko">시작하기 전에</span></h2>
-    <p class="hint">На всю работу — <b>15 минут</b>. Таймер запустится после кнопки «Начать» и идёт, пока страница открыта на экране. Если выйдешь, время сохранится. Словарь и переводчик не нужны: проверяем, что ты запомнил(а) и умеешь использовать сам(а). Там, где есть кнопка 💡, найдёшь напоминание правила — пользуйся ей. Слова — из урока про этикет: приветствие, еда, общественные места.</p>
+    <p class="hint">На всю работу — <b>20 минут</b>. Таймер запустится после кнопки «Начать» и идёт, пока страница открыта на экране. Если выйдешь, время сохранится. Словарь и переводчик не нужны: проверяем, что ты запомнил(а) и умеешь использовать сам(а). Там, где есть кнопка 💡, найдёшь напоминание правила — пользуйся ей. В работе все слова урока про этикет: приветствие, еда, чувства, запреты, поведение в общественных местах.</p>
     <ol class="plan" style="list-style:none;padding-left:0">
       <li>1. Вспомни слово по объяснению — ~2 мин</li>
       <li>2. Выбери правильный вариант — ~1 мин</li>
-      <li>3–5. Найди пары — ~4 мин</li>
-      <li>6. Закончи предложение — ~2 мин</li>
-      <li>7. Найди неправильное предложение — ~1 мин</li>
-      <li>8. Что сказать в ситуации — ~1 мин</li>
-      <li>9. Мини-текст — ~2 мин</li>
+      <li>3–8. Найди пары (6 блоков) — ~8 мин</li>
+      <li>9. Закончи предложение — ~2 мин</li>
+      <li>10. Найди неправильное предложение — ~1 мин</li>
+      <li>11. Что сказать в ситуации — ~1 мин</li>
+      <li>12. Мини-текст — ~2 мин</li>
     </ol>
-    <p class="hint">Всего около 13 минут + 2 минуты запаса. Если время закончится, работа не заблокируется: нажми «Завершить», незаполненное засчитается как ошибка.</p>
-    <button id="begin" style="padding:13px 30px;font-size:17px">Начать — 15:00</button>
+    <p class="hint">Всего около 17 минут + 3 минуты запаса. Если время закончится, работа не заблокируется: нажми «Завершить», незаполненное засчитается как ошибка.</p>
+    <button id="begin" style="padding:13px 30px;font-size:17px">Начать — 20:00</button>
   </section>
 
   <div id="run" class="hidden">
     <div class="timerbox" id="timerbox">
-      <div class="row"><span class="tm" id="tm">⏱ 15:00</span><span class="fb" id="tmhint" style="margin:0 0 0 auto">осталось</span></div>
+      <div class="row"><span class="tm" id="tm">⏱ 20:00</span><span class="fb" id="tmhint" style="margin:0 0 0 auto">осталось</span></div>
       <div class="bar"><i id="tmbar"></i></div>
       <div class="overmsg hidden" id="overmsg">Время вышло. Нажми «Завершить» внизу — незаполненное засчитается как ошибка.</div>
     </div>
@@ -171,7 +171,7 @@ details.tip div{background:var(--accent-soft);border-radius:10px;padding:8px 10p
 
 <script>
 /* Внутри просмотрщика claude.ai внешние запросы заблокированы — там работает кнопка «Скопировать отчёт». На GitHub Pages отчёт уходит в Telegram. */
-const SB = { url:"https://nusfkwtmnbhnbnckhrfk.supabase.co", key:"sb_publishable_UmWyFo7ciEc-m9x1ZIfkNw_yeQQAgf8", site:"quest-etiket-15f" };
+const SB = { url:"https://nusfkwtmnbhnbnckhrfk.supabase.co", key:"sb_publishable_UmWyFo7ciEc-m9x1ZIfkNw_yeQQAgf8", site:"quest-etiket-20" };
 const CONFIG = { TELEGRAM_BOT_TOKEN: "9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU", TELEGRAM_CHAT_ID: "347625701" };
 
 const $ = s => document.querySelector(s);
@@ -188,7 +188,7 @@ const POOL = [["반말을 하다", "존댓말이 아닌 편한 말로 말하다"
 const W = POOL.map(p=>[p[0],p[1]]);
 let SEED=0, TYPED=[], CHOICE=[], BLOCKS=[], choiceItems=[];
 const newSeed=()=>20261209;
-const FIX = {"typed": ["금연", "악수하다", "떠들다", "새치기를 하다"], "choice": ["좌식 생활을 하다", "트림을 하다", "사진 촬영 금지", "얼굴이 빨개지다", "낙서를 하다"], "blocks": [["한 손으로 받다", "손을 흔들면서 인사하다", "머리를 쓰다듬다", "볼을 맞대다", "고개를 돌리고 마시다", "수저를 사용하다", "식탁에서 코를 풀다", "물과 반찬이 무료이다"], ["음식을 입에 넣고 말하다", "식사 속도를 맞추다", "신발을 벗고 집에 들어가다", "낮잠을 자는 시간이 있다", "창피하다", "가슴이 두근거리다", "음식물 반입 금지", "문에 기대다"], ["줄을 서다", "뛰어다니다", "의자를 발로 차다", "쓰레기를 버리다", "큰소리로 통화하다", "담배를 피우다", "휴대폰을 진동으로 하다", "피해를 주다"]]};
+const FIX = {"typed": ["금연", "악수하다", "떠들다", "새치기를 하다"], "choice": ["좌식 생활을 하다", "트림을 하다", "사진 촬영 금지", "얼굴이 빨개지다", "낙서를 하다"], "blocks": [["웃어른이 말할 때 조용히 하다", "창피하다", "뛰다", "존댓말을 하다", "한 손으로 받다", "손을 흔들면서 인사하다", "이름을 부르다", "눈인사를 하다", "머리를 쓰다듬다", "볼을 맞대다"], ["수저를 사용하다", "당황하다", "뛰어다니다", "두 손을 모으다", "고개를 돌리고 마시다", "야단맞을 때 눈을 쳐다보다", "음식을 입에 넣고 말하다", "식사 속도를 맞추다", "음식을 소리 내서 먹다", "식탁에서 코를 풀다"], ["수저를 들다", "부끄럽다", "조용히 하다", "물과 반찬이 무료이다", "식사 예절", "입식 생활을 하다", "신발을 벗고 집에 들어가다", "낮잠을 자는 시간이 있다", "결혼 후에 성(이름)이 바뀌다", "욕실과 화장실이 분리되어 있다"], ["수저를 동시에 들지 않다", "황당하다", "질서를 지키다", "혼잣말을 많이 하다", "웃음이 나다", "손에 땀이 나다", "가슴이 두근거리다", "주차 금지", "출입 금지", "휴대폰 사용 금지"], ["국그릇을 들고 마시다", "민망하다", "차례를 기다리다", "음식물 반입 금지", "발을 올리다", "문에 기대다", "의자를 발로 차다", "쓰레기를 버리다", "큰소리로 통화하다", "담배를 피우다"], ["놀라다", "줄을 서다", "휴대폰을 끄다", "휴대폰을 진동으로 하다", "피해를 주다", "가방을 대신 들어주다", "늦게 들어오다", "술을 마시다", "개/고양이를 키우다", "친구를 데리고 오다"]]};
 function drawSet(seed){
   let x=seed>>>0||1; const rnd=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};
   const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -199,12 +199,12 @@ function drawSet(seed){
   BLOCKS=FIX.blocks.map(b=>b.map(w=>POOL.indexOf(P(w))+1));
 }
 /* 3 блока для «найди пару» (выборка слов из списка; номер слова = позиция в W, с 1) */
-const NB = 3;
+const NB = 6;
 const T_TYPED = 1, T_CHOICE = 2, T_MATCH0 = 3, T_FILL = T_MATCH0+NB, T_ERR = T_FILL+1, T_SIT = T_ERR+1, T_TEXT = T_SIT+1;
 const TASK_IDS = Array.from({length:T_TEXT},(_,i)=>i+1);
-const TOTAL_SEC = 15*60;
+const TOTAL_SEC = 20*60;
 /* веса заданий в итоге из 100 баллов */
-const WT = { typed:10, choice:10, match:15, fill:15, err:10, sit:20, text:20 };
+const WT = { typed:10, choice:10, match:35, fill:10, err:5, sit:10, text:20 };
 
 /* Задание 1: по объяснению напиши слово (a — допустимые ответы, пробелы не важны) */
 /* Задание 2: выбери правильный вариант [вопрос, варианты, номер правильного] */
@@ -269,7 +269,7 @@ function buildCards(){
     h += `
   <section class="card" data-task="${T_MATCH0+b}">
     <h2><span class="num">${T_MATCH0+b}</span><span class="ko">짝 찾기 ${b+1}/${NB}</span></h2>
-    <p class="hint">${b===0?"⏱ ~4 мин на три блока · ":""}Нажми слово слева, потом подходящее объяснение справа.</p>
+    <p class="hint">${b===0?"⏱ ~8 мин на шесть блоков · ":""}Нажми слово слева, потом подходящее объяснение справа.</p>
     <div class="match"><div class="col" id="mk${b}"></div><div class="col" id="mr${b}"></div></div>
     <div class="row" style="margin-top:12px"><span class="fb" id="mfb${b}" style="margin:0">Ошибок: 0</span><span class="score" id="msc${b}"></span></div>
   </section>`;
@@ -489,7 +489,7 @@ function forceAll(){
 }
 
 /* ---------- СОХРАНЕНИЕ / ВОССТАНОВЛЕНИЕ ---------- */
-const KEY="etiket-15f-progress-v1", CRED="etiket-login-v1";
+const KEY="etiket-20-progress-v1", CRED="etiket-login-v1";
 let restoring=false;
 function collect(){
   return {
@@ -637,7 +637,7 @@ function buildReport(time){
   const got=Math.round(auto+writ), max=100, pct=got;
   const sk=(g,m)=>Math.round(g/m*100)+"%";
   const L=[];
-  L.push("📋 예절 — контрольная по лексике (15 минут)", `👤 ${studentName}`, `🕒 ${time}`,
+  L.push("📋 예절 — контрольная по лексике (20 минут)", `👤 ${studentName}`, `🕒 ${time}`,
     `⏱ Время: ${fmt(timer.elapsed)} из ${fmt(TOTAL_SEC)}${timer.elapsed>TOTAL_SEC?" (превышено)":""}`, "",
     `Итог: ${got}/100`,
     `• автопроверка (задания 1–${T_ERR}): ${Math.round(auto)}/${autoMax}`,
