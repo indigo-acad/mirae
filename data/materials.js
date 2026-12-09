@@ -62,8 +62,17 @@ window.MATERIALS=[
   "section": "english",
   "kind": "lesson",
   "course": "ielts45",
-  "title": "IELTS 4–5 · Урок 7 · Skills: Listening, Speaking, Writing",
+  "title": "IELTS 4–5 · Урок 7 · Listening и Speaking",
   "path": "materials/english/en-ielts45-l7-skills/",
+  "level": "band 4–5"
+ },
+ {
+  "id": "en-ielts45-l8-writing",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 8 · Writing Task 2",
+  "path": "materials/english/en-ielts45-l8-writing/",
   "level": "band 4–5"
  },
  {
