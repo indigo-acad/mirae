@@ -300,8 +300,8 @@ function block(b){
       (b.roles?`<div class="seg sp-roles" role="group" aria-label="Роль">${b.roles.map(r=>`<button type="button" data-spr="${b._key}" data-r="${esc(r)}" aria-pressed="${role===r}" class="${role===r?"on":""}">Я — ${esc(r)}</button>`).join("")}<button type="button" data-spr="${b._key}" data-r="" aria-pressed="${!role}" class="${role?"":"on"}">Все реплики</button></div>`:"")+
       (can?"":`<p class="note">Проверка произношения работает в Chrome, Edge и Safari с микрофоном. Здесь можно послушать и прочитать вслух самостоятельно.</p>`)+
       b.lines.map((l,i)=>{const mine=!role||l[0]===role,r=v[i];
-        return `<div class="line sp${mine?"":" sp-other"}"><span class="sp ko">${esc(l[0])}</span><div><div class="kolg ko">${esc(l[1])} ${sayBtn(l[1])}${mine&&can?`<button type="button" class="say mic" data-spm="${b._key}" data-i="${i}" title="Прочитать вслух" aria-label="Прочитать вслух">${ic("mic",16)}</button>`:""}</div>${l[2]?`<div class="ru">${esc(l[2])}</div>`:""}<div class="micfb ${r?r.c:""}" id="sp-${b._key}-${i}" aria-live="polite">${r?esc(r.m):""}</div></div></div>`}).join("")+
-      `<div class="done-row"><span class="score" id="sc-${b._key}"></span>${b.rec&&can?`<button type="button" data-vsend="${b._key}">${ic("send",15)} Отправить записи</button>`:""}<button data-done="${b._key}">${doneLabel(!!p.done)}</button></div>`;
+        return `<div class="line sp${mine?"":" sp-other"}"><span class="sp ko">${esc(l[0])}</span><div><div class="kolg ko">${esc(l[1])} ${sayBtn(l[1])}${mine&&can?`<button type="button" class="say mic" data-spm="${b._key}" data-i="${i}" title="Прочитать вслух" aria-label="Прочитать вслух">${ic("mic",16)}</button>`:""}</div>${l[2]?`<div class="ru">${esc(l[2])}</div>`:""}<div class="micfb ${r?r.c:""}" id="sp-${b._key}-${i}" aria-live="polite">${r?esc(r.m):""}</div>${mine&&b.rec&&can?`<div class="vspk" id="spv-${b._key}-${i}">${speakRec(b._key,i)}</div>`:""}</div></div>`}).join("")+
+      `<div class="done-row"><span class="score" id="sc-${b._key}"></span><button data-done="${b._key}">${doneLabel(!!p.done)}</button></div>`;
   }else if(b.type==="sort"){   // порядок событий перетаскиванием: items [{q}] в правильном порядке, в P.v — текущий порядок (номера items)
     const ord=sortOrder(b);
     h+=`<p class="muted">${esc(b.instr||"Перетаскивай карточки, пока история не сложится: сверху — то, что было раньше.")}</p><ol class="srt" data-srt="${b._key}">`+
@@ -393,7 +393,7 @@ async function voiceToggle(t){
   const old=VREC[id];if(old)try{URL.revokeObjectURL(old.url)}catch(e){}
   if(r.blob)VREC[id]={blob:r.blob,mime:r.mime,dur:r.dur,url:URL.createObjectURL(r.blob)};else delete VREC[id];
   const p=P[k]=P[k]||{};p.s=p.s||{};
-  p.s[i]={s:r.text,d:Math.round(r.dur),t:Date.now(),sent:false,e:r.text?"":r.err&&r.err!=="no-speech"?"Распознать речь здесь не получилось (нужны интернет и Chrome, Edge или Safari). Запись есть — преподаватель её послушает.":"Ничего не распознали. Говори чуть громче или ближе к микрофону."};
+  p.s[i]={s:r.text,d:Math.round(r.dur),t:Date.now(),sent:false,e:r.text?"":r.err&&r.err!=="no-speech"?"Распознать речь не получилось. Запись есть — преподаватель её послушает.":"Ничего не распознали. Говори чуть громче или ближе к микрофону."};
   if(!r.blob&&!r.text){delete p.s[i]}
   voiceMatch(k,i);p.t=Date.now();
   if(p.done){p.done=false;const sb=document.querySelector(`[data-wsave="${k}"]`);if(sb)sb.textContent="Сохранить и отправить"}
@@ -421,16 +421,33 @@ async function voiceSendWrite(b){
     await tgVoice(k+":"+i,[capHead(b),"❓ "+b.prompts[i],w?"✍️ Хотел(а) сказать: "+w:"","👂 Распознано: "+(x.s||"—"),x.m!=null?"Совпадение: "+x.m+"%":""].filter(Boolean).join("\n"),user+"_"+k+"_"+(i+1));
     x.sent=true;save();const box=document.getElementById(`vr-${k}-${i}`);if(box)box.innerHTML=voiceRes(k,i)}
 }
-async function voiceSendSpeak(t){
-  const k=t.dataset.vsend,b=blocks.find(x=>x._key===k),v=(P[k]&&P[k].v)||{};
-  const ids=Object.keys(v).filter(i=>VREC[k+":"+i]&&!v[i].sent),sc=document.getElementById("sc-"+k);
-  if(!ids.length){if(sc)sc.textContent=Object.keys(v).some(i=>v[i].sent)?"Все записи уже отправлены.":"Сначала прочитай реплики в микрофон.";return}
-  t.disabled=true;
-  try{for(const i of ids){const l=b.lines[i];if(sc)sc.textContent=`Отправляю ${ids.indexOf(i)+1} из ${ids.length}…`;
-      await tgVoice(k+":"+i,[capHead(b),"📜 "+l[1],"👂 Распознано: "+(v[i].h||"—"),"Совпадение: "+v[i].s+"%"].join("\n"),user+"_"+k+"_"+(+i+1));v[i].sent=true;save()}
-    if(sc)sc.textContent="✓ Записи отправлены преподавателю";}
-  catch(e){if(sc)sc.textContent="Не получилось отправить ("+e.message+"). Нажми ещё раз."}
-  t.disabled=false;
+/* чтение вслух с записью: у каждой реплики своё прослушивание, «записать заново» и «отправить» */
+function speakRec(k,i){
+  const p=P[k]||{},R=VREC[k+":"+i],sent=!!(p.u&&p.u[i]);
+  if(!R)return sent?`<div class="muted vsent">${ic("check",14)} Отправлено преподавателю</div>`:"";
+  return `<audio controls preload="metadata" src="${R.url}" class="vaud"></audio>`+
+    (sent?`<div class="muted vsent">${ic("check",14)} Отправлено преподавателю. Хочешь лучше — нажми микрофон, запиши заново и отправь ещё раз.</div>`
+      :`<div class="done-row"><button type="button" class="pri" data-vline="${k}" data-i="${i}">${ic("send",15)} Отправить преподавателю</button></div><div class="muted vsent">Послушай запись. Не нравится — нажми микрофон и запиши заново.</div>`);
+}
+/* сколько реплик отправлено; когда отправлены все свои — блок выполнен */
+function speakDone(b){
+  const p=P[b._key]||{},mine=b.lines.map((l,j)=>j).filter(j=>!p.role||b.lines[j][0]===p.role),n=mine.filter(j=>p.u&&p.u[j]).length;
+  const sc=document.getElementById("sc-"+b._key);if(sc)sc.textContent=`Отправлено ${n} из ${mine.length}`;
+  if(mine.length&&n===mine.length&&!p.done){p.done=true;save()}
+}
+/* одна запись — одно сообщение преподавателю */
+async function voiceSendLine(t){
+  const k=t.dataset.vline,i=+t.dataset.i,b=blocks.find(x=>x._key===k),l=b&&b.lines[i],R=VREC[k+":"+i],fb=document.getElementById(`sp-${k}-${i}`);
+  if(!l||!R){if(fb){fb.className="micfb bad";fb.textContent="Запись не сохранилась (страницу обновили). Запиши ещё раз."}return}
+  const p=P[k]=P[k]||{},v=(p.v||{})[i];
+  t.disabled=true;if(fb){fb.className="micfb";fb.textContent="Отправляю…"}
+  try{
+    await tgVoice(k+":"+i,[capHead(b),"📜 "+l[1],"👂 Распознано: "+(v?(v.h||"—"):"не удалось, послушай запись"),v?"Совпадение: "+v.s+"%":""].filter(Boolean).join("\n"),user+"_"+k+"_"+(i+1));
+  }catch(e){if(fb){fb.className="micfb bad";fb.textContent="Не получилось отправить ("+e.message+"). Проверь интернет и нажми ещё раз."}t.disabled=false;return}
+  p.u=p.u||{};p.u[i]=Date.now();if(v)v.sent=true;p.t=Date.now();save();
+  if(fb){fb.className="micfb "+(v?v.c:"");fb.textContent=v?v.m:""}
+  const box=document.getElementById(`spv-${k}-${i}`);if(box)box.innerHTML=speakRec(k,i);
+  speakDone(b);refresh();
 }
 /* порядок событий: текущий порядок карточек */
 function sortOrder(b){
@@ -545,20 +562,22 @@ async function speakLine(t){
     if(b.rec){   // с записью для преподавателя: запись и распознавание вместе, останавливается само после фразы
       const c=await voiceStart({lang:"ko",auto:true,max:Math.min(20,4+line[1].length*.25)}),x=await c.done;
       const id=k+":"+i,old=VREC[id];if(old)try{URL.revokeObjectURL(old.url)}catch(e){}
-      if(x.blob)VREC[id]={blob:x.blob,mime:x.mime,dur:x.dur,url:URL.createObjectURL(x.blob)};
+      if(x.blob){VREC[id]={blob:x.blob,mime:x.mime,dur:x.dur,url:URL.createObjectURL(x.blob)};const pp=P[k]=P[k]||{};if(pp.u)delete pp.u[i];if(pp.v)delete pp.v[i];pp.done=false}
       alts=x.alts.length?x.alts:x.text?[x.text]:[];if(!alts.length)throw {error:x.err||"no-speech"};
     }else alts=await E.recognize("ko",{max:Math.min(20000,4000+line[1].length*250)});
     const h=E.heard(alts,line[1],"ko");
     const sc=Math.round(h.score*100),c=sc>=85?"ok":sc>=65?"":"bad";
     r={s:sc,c,h:h.best||alts[0],m:(sc>=85?"Отлично! ":sc>=65?"Почти. ":"Ещё раз. ")+"Совпадение "+sc+"% · услышали: «"+(h.best||alts[0])+"»"};
     if(sc<65)setTimeout(()=>say(line[1]),400);
-  }catch(e){if(fb){fb.className="micfb bad";fb.textContent=E.errText(e)}}
-  t.classList.remove("on");if(!r)return;
+  }catch(e){if(fb){fb.className="micfb bad";const er=e&&e.error,keep=b.rec&&VREC[k+":"+i]&&er!=="no-speech"&&er!=="aborted";fb.textContent=(keep?"Распознать не получилось, но запись сохранена: послушай её и отправь. ":"")+E.errText(e)}}
+  t.classList.remove("on");
+  if(b.rec){const sb=document.getElementById(`spv-${k}-${i}`);if(sb)sb.innerHTML=speakRec(k,i);speakDone(b);refresh()}
+  if(!r)return;
   if(fb){fb.className="micfb "+r.c;fb.textContent=r.m}
   const p=P[k]=P[k]||{};p.v=p.v||{};const was=p.v[i];if(!was||r.s>=was.s||b.rec)p.v[i]=r;p.t=Date.now();
   const mine=b.lines.map((l,j)=>j).filter(j=>!p.role||b.lines[j][0]===p.role),got=mine.filter(j=>p.v[j]);
-  const sc=document.getElementById("sc-"+k);if(sc)sc.textContent=`Прочитано ${got.length} из ${mine.length} · в среднем ${got.length?Math.round(got.reduce((a,j)=>a+p.v[j].s,0)/got.length):0}%`;
-  if(got.length===mine.length&&!p.done){p.done=true;refresh()}
+  const sc=document.getElementById("sc-"+k);if(sc&&!b.rec)sc.textContent=`Прочитано ${got.length} из ${mine.length} · в среднем ${got.length?Math.round(got.reduce((a,j)=>a+p.v[j].s,0)/got.length):0}%`;
+  if(!b.rec&&got.length===mine.length&&!p.done){p.done=true;refresh()}
   save();
 }
 function wire(){
@@ -600,7 +619,7 @@ function wire(){
       P[k].done=true;P[k].t=Date.now();t.textContent="Сохранено ✓";if(sc)sc.textContent="";
       document.querySelectorAll(`#b-${k} .wr-model`).forEach(d=>d.hidden=false);save();return refresh()}
     if(t.dataset.vrec!==undefined)return voiceToggle(t);
-    if(t.dataset.vsend!==undefined)return voiceSendSpeak(t);
+    if(t.dataset.vline!==undefined)return voiceSendLine(t);
     if(t.dataset.smv!==undefined){const li=t.closest(".srt-it"),ol=li.parentElement;if(+t.dataset.smv<0&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);else if(+t.dataset.smv>0&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);sortSave(ol);t.focus();return}
     if(t.dataset.spr!==undefined){const k=t.dataset.spr;P[k]=P[k]||{};P[k].role=t.dataset.r;save();const c=document.getElementById("b-"+k),b=blocks.find(x=>x._key===k);if(c){c.outerHTML=block(b);refresh()}return}
     if(t.dataset.spm!==undefined)return speakLine(t);
