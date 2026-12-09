@@ -53,7 +53,7 @@ window.MATERIALS=[
   "section": "english",
   "kind": "lesson",
   "course": "ielts45",
-  "title": "IELTS 4–5 · Урок 6 · When / before / after / until (Fashion and design)",
+  "title": "IELTS 4–5 · Урок 6 · Language: слова, грамматика, Review",
   "path": "materials/english/en-ielts45-l6-time-conjunctions/",
   "level": "band 4–5"
  },
@@ -62,7 +62,7 @@ window.MATERIALS=[
   "section": "english",
   "kind": "lesson",
   "course": "ielts45",
-  "title": "IELTS 4–5 · Урок 7 · Fashion and design: Listening, Speaking, Writing, Review",
+  "title": "IELTS 4–5 · Урок 7 · Skills: Listening, Speaking, Writing",
   "path": "materials/english/en-ielts45-l7-skills/",
   "level": "band 4–5"
  },

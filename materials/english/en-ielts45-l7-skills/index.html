@@ -52,7 +52,7 @@ table.res{width:100%;border-collapse:collapse}table.res td{padding:8px 4px;borde
 <div class="hero">
   <span class="tag">IELTS · Band 4–5 · Lesson 7</span>
   <h1>Listening · Speaking · Writing</h1>
-  <p>Fashion and design · all sections</p>
+  <p>Fashion and design · Listening, Speaking, Writing</p>
   <div class="who hidden" id="whoLine"></div>
 </div>
 <div id="login" class="card">
@@ -105,7 +105,7 @@ const V8D=["If Marc had more money, he could afford new {=clothes}.","It’s for
 const DL=["Q1 · presents benefits? {*✓|✗}", "Q1 · explains benefits? {✓|*✗}", "Q1 · keeps strictly to the question? {✓|*✗}", "Q1 · structures the answer clearly? {✓|*✗}", "Q2 · presents a view? {*✓|✗}", "Q2 · gives reasons? {✓|*✗}", "Q2 · uses general, not personal, arguments? {✓|*✗}", "Q2 · structures the answer clearly? {✓|*✗}", "Q3 · makes comparisons? {✓|*✗}", "Q3 · supports points? {*✓|✗}", "Q3 · covers past and present? {✓|*✗}", "Q3 · structures the answer clearly? {*✓|✗}"],PA=["Plan A is not suitable because {*it is about following fashions and national identity, not clothes as a sign of character|it has no conclusion|it is too short}.", "Plan B: the general issue is in {*the introduction|paragraph 4}.", "Plan B: paragraph 2 supports {*the first view|the second view}.", "Plan B: paragraph 3 supports {the first view|*the second view and other ideas}.", "Plan B: the last paragraph gives {*a firm conclusion|a new argument}.", "Plan C: paragraph 2 gives {*support for the first view (work clothes)|the writer’s opinion}.", "Plan C: paragraph 3 gives {*support for the second view (youth fashion)|a summary}.", "Plan C: the last paragraph gives {*a personal opinion on both views|a quote}."];
 const DL2=["Q1 · presents benefits? {*✓|✗}", "Q1 · explains benefits? {*✓|✗}", "Q1 · keeps strictly to the question? {*✓|✗}", "Q1 · structures the answer clearly? {*✓|✗}", "Q2 · presents a view? {*✓|✗}", "Q2 · gives reasons? {*✓|✗}", "Q2 · uses general, not personal, arguments? {*✓|✗}", "Q2 · structures the answer clearly? {*✓|✗}", "Q3 · makes comparisons? {*✓|✗}", "Q3 · supports points? {*✓|✗}", "Q3 · covers past and present? {*✓|✗}", "Q3 · structures the answer clearly? {*✓|✗}"];
 const NAMES=Object.assign({jf:"Jeans: main focus",l1:"Listening: sashiko 1–10",l2:"Listening: jeans 1–10",ph:"Phrases for opinions",cw:"Key vocabulary (crossword)",u7a:"Unit 7 vocab",u7g:"Unit 7 grammar",u8g:"Unit 8 grammar",sp2:"Speaking Part 2",sp3:"Speaking Part 3",w1:"Writing Task 2: clothes",w2:"Writing Task 2: dress code"},{cw2:"Crossword (key vocabulary)",dl:"David: ✓ / ✗",dl2:"Lin: ✓ / ✗",pa:"Plans A, B, C",tf:"Speaking: true / false",sm:"Part 3: which question invites…",wc:"Writing Task 2: true facts",cp:"Concluding paragraph",pln:"Essay plans",must:"What must you mention?",rel:"Relevant notes?",sy:"Listening: synonyms",v7r:"Unit 7: referencing mistakes",v8m:"Unit 8: match synonyms",v8s:"Unit 8: fashion words",v8d:"Unit 8: dress / cloth",sp5:"Speaking: best answer",sa:"Sashiko: describe & discuss",mw:"Writing: your essay (band 7)"});
-let TABS=[{id:"lis",t:"1 · 🎧 Listening",ex:["sa","l1","jf","l2","sy"]},{id:"spk",t:"2 · 🗣 Speaking",ex:["sp2","sp3","tf","sm","dl","dl2","sp5"]},{id:"wr",t:"3 · ✍️ Writing",ex:["ph","w1","w2","wc","pln","pa","must","rel","cp","mw"]},{id:"rev",t:"4 · Review",ex:["cw","cw2","u7a","u7g","u8g","v7r","v8m","v8s","v8d"]},{id:"send",t:"🚀 Send",ex:[]}];
+let TABS=[{id:"lis",t:"1 · 🎧 Listening",ex:["sa","l1","jf","l2","sy"]},{id:"spk",t:"2 · 🗣 Speaking",ex:["sp2","sp3","tf","sm","dl","dl2","sp5"]},{id:"wr",t:"3 · ✍️ Writing",ex:["ph","w1","w2","wc","pln","pa","must","rel","cp","mw"]},{id:"send",t:"🚀 Send",ex:[]}];
 /* MIRAÉ: каждое упражнение — отдельное задание для домашки */
 window.MIRAE_PARTS=TABS.filter(t=>t.ex.length).map(t=>({g:t.t.replace(/^\S+ · /,""),t:t.ex.map(e=>({k:"e:"+e,n:NAMES[e]}))}));
 const PICK=window.MIRAE_PICK||null;
@@ -123,7 +123,7 @@ function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button id="nb-${t.id}" cla
   const all=ALL_EX();$("pbar").style.width=(all.length?Math.round(100*all.filter(e=>STATE.res[e]).length/all.length):0)+"%";
   const a=$("nb-"+cur);if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
 function go(id){cur=id;renderNav();scrollTo({top:0,behavior:"smooth"});$("pane").innerHTML="";
-  ({lis:rLis,spk:rSpk,wr:rWr,rev:rRev,send:rSend})[id]();
+  ({lis:rLis,spk:rSpk,wr:rWr,send:rSend})[id]();
   const i=TABS.findIndex(t=>t.id===id),T=TABS[i];
   if(T.ex.length)$("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" onclick="redo('${id}')">🔁 Сделать раздел заново</button></div>`);
   if(i<TABS.length-1)$("pane").insertAdjacentHTML("beforeend",`<div class="actions" style="text-align:right"><button class="primary" style="background:var(--gold);color:var(--indigo)" onclick="go('${TABS[i+1].id}')">Next: ${TABS[i+1].t.replace(/^\S+ · /,"")} →</button></div>`)}
