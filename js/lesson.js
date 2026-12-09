@@ -360,7 +360,7 @@ async function voiceStart(opt){
     if(stopped)return;stopped=true;on=false;clearInterval(tick);try{r&&r.stop()}catch(e){}
     const end=async()=>{if(stream)stream.getTracks().forEach(t=>t.stop());const type=(mr&&mr.mimeType)||mime||"audio/webm",blob=parts.length?new Blob(parts,{type}):null;
       let text=fin.trim(),e2=err;
-      if(!text&&blob&&E&&E.cloudOk&&E.cloudOk()){if(opt.onText)opt.onText("Распознаю…");
+      if(!text&&blob&&!opt.noCloud&&E&&E.cloudOk&&E.cloudOk()){if(opt.onText)opt.onText("Распознаю…");
         try{text=await E.transcribe(blob,opt.lang||"ko");e2=text?null:"no-speech";if(text&&opt.auto)alts.push(text)}catch(x){e2=x&&x.error||"network"}
         if(opt.onText)opt.onText(text)}
       resolve({blob,mime:type,dur:(Date.now()-t0)/1000,text,alts,err:e2})};
@@ -423,11 +423,12 @@ async function voiceSendWrite(b){
 }
 /* чтение вслух с записью: у каждой реплики своё прослушивание, «записать заново» и «отправить» */
 function speakRec(k,i){
-  const p=P[k]||{},R=VREC[k+":"+i],sent=!!(p.u&&p.u[i]);
+  const p=P[k]||{},R=VREC[k+":"+i],sent=!!(p.u&&p.u[i]),v=(p.v||{})[i],E=window.KR&&KR.ear;
   if(!R)return sent?`<div class="muted vsent">${ic("check",14)} Отправлено преподавателю</div>`:"";
+  const chk=!v&&E&&E.cloudOk&&E.cloudOk();
   return `<audio controls preload="metadata" src="${R.url}" class="vaud"></audio>`+
     (sent?`<div class="muted vsent">${ic("check",14)} Отправлено преподавателю. Хочешь лучше — нажми микрофон, запиши заново и отправь ещё раз.</div>`
-      :`<div class="done-row"><button type="button" class="pri" data-vline="${k}" data-i="${i}">${ic("send",15)} Отправить преподавателю</button></div><div class="muted vsent">Послушай запись. Не нравится — нажми микрофон и запиши заново.</div>`);
+      :`<div class="done-row"><button type="button" class="pri" data-vline="${k}" data-i="${i}">${ic("send",15)} Отправить преподавателю</button>${chk?`<button type="button" data-vchk="${k}" data-i="${i}">Проверить произношение</button>`:""}</div><div class="muted vsent">Послушай запись. Не нравится — нажми микрофон и запиши заново.${chk?" Проверка произношения — по возможности: работает, пока у сервиса есть лимит. Без неё запись тоже можно отправить.":""}</div>`);
 }
 /* сколько реплик отправлено; когда отправлены все свои — блок выполнен */
 function speakDone(b){
@@ -448,6 +449,26 @@ async function voiceSendLine(t){
   if(fb){fb.className="micfb "+(v?v.c:"");fb.textContent=v?v.m:""}
   const box=document.getElementById(`spv-${k}-${i}`);if(box)box.innerHTML=speakRec(k,i);
   speakDone(b);refresh();
+}
+/* расшифровка на сервере — отдельно от записи и отправки, по кнопке; не вышло — не страшно */
+async function speakCheck(t){
+  const k=t.dataset.vchk,i=+t.dataset.i,b=blocks.find(x=>x._key===k),line=b&&b.lines[i],R=VREC[k+":"+i],E=window.KR&&KR.ear,fb=document.getElementById(`sp-${k}-${i}`);
+  if(!line||!R||!E||t.disabled)return;
+  const soft=m=>{if(fb){fb.className="micfb";fb.textContent=m}};
+  t.disabled=true;soft("Проверяю произношение…");
+  try{
+    const text=await E.transcribe(R.blob,"ko");
+    if(VREC[k+":"+i]!==R)return;   // за это время записали заново
+    if(!text){soft("Ничего не расслышали. Это не страшно: можно отправить запись как есть.");t.disabled=false;return}
+    const h=E.heard([text],line[1],"ko"),sc=Math.round(h.score*100),c=sc>=85?"ok":sc>=65?"":"bad";
+    const r={s:sc,c,h:h.best||text,m:(sc>=85?"Отлично! ":sc>=65?"Почти. ":"Ещё раз. ")+"Совпадение "+sc+"% · услышали: «"+(h.best||text)+"»"};
+    const p=P[k]=P[k]||{};p.v=p.v||{};p.v[i]=r;p.t=Date.now();save();
+    if(fb){fb.className="micfb "+r.c;fb.textContent=r.m}
+    const box=document.getElementById(`spv-${k}-${i}`);if(box)box.innerHTML=speakRec(k,i);
+  }catch(e){
+    if(VREC[k+":"+i]!==R)return;
+    soft("Проверка произношения сейчас недоступна (сервис перегружен или закончился лимит). Это не мешает: отправь запись, преподаватель её послушает.");t.disabled=false;
+  }
 }
 /* порядок событий: текущий порядок карточек */
 function sortOrder(b){
@@ -559,16 +580,19 @@ async function speakLine(t){
   t.classList.add("on");if(fb){fb.className="micfb";fb.textContent="Слушаю… прочитай реплику"}
   let r=null;
   try{let alts;
-    if(b.rec){   // с записью для преподавателя: запись и распознавание вместе, останавливается само после фразы
-      const c=await voiceStart({lang:"ko",auto:true,max:Math.min(20,4+line[1].length*.25)}),x=await c.done;
+    if(b.rec){   // запись для преподавателя: запись и отправка сами по себе; расшифровка — по возможности (браузер сразу, сервер по кнопке «Проверить произношение»)
+      const c=await voiceStart({lang:"ko",auto:true,noCloud:true,max:Math.min(20,4+line[1].length*.25)}),x=await c.done;
       const id=k+":"+i,old=VREC[id];if(old)try{URL.revokeObjectURL(old.url)}catch(e){}
       if(x.blob){VREC[id]={blob:x.blob,mime:x.mime,dur:x.dur,url:URL.createObjectURL(x.blob)};const pp=P[k]=P[k]||{};if(pp.u)delete pp.u[i];if(pp.v)delete pp.v[i];pp.done=false}
-      alts=x.alts.length?x.alts:x.text?[x.text]:[];if(!alts.length)throw {error:x.err||"no-speech"};
+      alts=x.alts.length?x.alts:x.text?[x.text]:[];
+      if(!alts.length){alts=null;if(fb){fb.className="micfb";fb.textContent=x.blob?"Запись готова. Послушай и отправь преподавателю.":E.errText({error:x.err||"no-speech"})}}
     }else alts=await E.recognize("ko",{max:Math.min(20000,4000+line[1].length*250)});
-    const h=E.heard(alts,line[1],"ko");
-    const sc=Math.round(h.score*100),c=sc>=85?"ok":sc>=65?"":"bad";
-    r={s:sc,c,h:h.best||alts[0],m:(sc>=85?"Отлично! ":sc>=65?"Почти. ":"Ещё раз. ")+"Совпадение "+sc+"% · услышали: «"+(h.best||alts[0])+"»"};
-    if(sc<65)setTimeout(()=>say(line[1]),400);
+    if(alts){
+      const h=E.heard(alts,line[1],"ko");
+      const sc=Math.round(h.score*100),c=sc>=85?"ok":sc>=65?"":"bad";
+      r={s:sc,c,h:h.best||alts[0],m:(sc>=85?"Отлично! ":sc>=65?"Почти. ":"Ещё раз. ")+"Совпадение "+sc+"% · услышали: «"+(h.best||alts[0])+"»"};
+      if(sc<65)setTimeout(()=>say(line[1]),400);
+    }
   }catch(e){if(fb){fb.className="micfb bad";const er=e&&e.error,keep=b.rec&&VREC[k+":"+i]&&er!=="no-speech"&&er!=="aborted";fb.textContent=(keep?"Распознать не получилось, но запись сохранена: послушай её и отправь. ":"")+E.errText(e)}}
   t.classList.remove("on");
   if(b.rec){const sb=document.getElementById(`spv-${k}-${i}`);if(sb)sb.innerHTML=speakRec(k,i);speakDone(b);refresh()}
@@ -620,6 +644,7 @@ function wire(){
       document.querySelectorAll(`#b-${k} .wr-model`).forEach(d=>d.hidden=false);save();return refresh()}
     if(t.dataset.vrec!==undefined)return voiceToggle(t);
     if(t.dataset.vline!==undefined)return voiceSendLine(t);
+    if(t.dataset.vchk!==undefined)return speakCheck(t);
     if(t.dataset.smv!==undefined){const li=t.closest(".srt-it"),ol=li.parentElement;if(+t.dataset.smv<0&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);else if(+t.dataset.smv>0&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);sortSave(ol);t.focus();return}
     if(t.dataset.spr!==undefined){const k=t.dataset.spr;P[k]=P[k]||{};P[k].role=t.dataset.r;save();const c=document.getElementById("b-"+k),b=blocks.find(x=>x._key===k);if(c){c.outerHTML=block(b);refresh()}return}
     if(t.dataset.spm!==undefined)return speakLine(t);
