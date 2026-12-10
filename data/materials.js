@@ -740,6 +740,14 @@ window.MATERIALS=[
   "level": "3급"
  },
  {
+  "id": "practice-ko-3-6-shopping",
+  "section": "course",
+  "kind": "practice",
+  "title": "3급 · 생활용품 구입 + 문화생활 · слова, чтение, письмо, говорение (고려대 한국어 3, домашка)",
+  "path": "lesson.html?l=ko-3-6-shopping",
+  "level": "3급"
+ },
+ {
   "id": "ko-hangul-games",
   "section": "korean",
   "kind": "game",
