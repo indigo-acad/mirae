@@ -676,6 +676,30 @@ window.MATERIALS=[
   "level": "3급"
  },
  {
+  "id": "lesson-sg-run-l1",
+  "section": "course",
+  "kind": "lesson",
+  "title": "3급 · видео · 슈가 퇴근런 · 1 · 부산에서 퇴근런",
+  "path": "lesson.html?l=sg-run-l1",
+  "level": "3급"
+ },
+ {
+  "id": "lesson-sg-run-l2",
+  "section": "course",
+  "kind": "lesson",
+  "title": "3급 · видео · 슈가 퇴근런 · 2 · 만덕에서 연산역까지",
+  "path": "lesson.html?l=sg-run-l2",
+  "level": "3급"
+ },
+ {
+  "id": "lesson-sg-run-l3",
+  "section": "course",
+  "kind": "lesson",
+  "title": "3급 · видео · 슈가 퇴근런 · 3 · 업힐 다음엔 다운힐",
+  "path": "lesson.html?l=sg-run-l3",
+  "level": "3급"
+ },
+ {
   "id": "lesson-l10-banmal",
   "section": "course",
   "kind": "lesson",
