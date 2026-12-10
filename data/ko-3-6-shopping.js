@@ -283,6 +283,234 @@ window.LESSONS["ko-3-6-shopping"] = {
    ]
   },
   {
+   "id": "listen",
+   "part": "practice",
+   "title": "듣기 · Аудирование",
+   "icon": "🎧",
+   "blocks": [
+    {
+     "type": "text",
+     "id": "l0",
+     "title": "생각해 봐요 · Track 061",
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 061</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-3-6-shopping/audio/track061.mp3\"></audio></div><div class='muted'>Объявление. Где это и о чём говорят?</div>"
+    },
+    {
+     "type": "choice",
+     "id": "l0q",
+     "title": "Вопросы к объявлению",
+     "instr": "Послушай и выбери ответ.",
+     "items": [
+      {
+       "q": "여기는 어디예요?",
+       "opts": [
+        "가구 백화점",
+        "전자제품 가게",
+        "식당",
+        "서점"
+       ],
+       "a": "가구 백화점"
+      },
+      {
+       "q": "무엇을 이야기해요?",
+       "opts": [
+        "개점 기념 할인 행사",
+        "새 제품 사용법",
+        "배송 방법",
+        "교환 방법"
+       ],
+       "a": "개점 기념 할인 행사"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "l1",
+     "title": "들어요 1 · Track 062",
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 062</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-3-6-shopping/audio/track062.mp3\"></audio></div><div class='muted'>Три коротких диалога: до покупки (전) или после (후)?</div>"
+    },
+    {
+     "type": "choice",
+     "id": "l1q",
+     "title": "전 или 후?",
+     "instr": "Послушай и выбери ответ.",
+     "items": [
+      {
+       "q": "1) 제품을 비교하고 있어요. 손님이 좀 더 생각해 보고 오겠다고 해요.",
+       "opts": [
+        "전 (до покупки)",
+        "후 (после покупки)"
+       ],
+       "a": "전 (до покупки)"
+      },
+      {
+       "q": "2) 의자를 직접 조립하고 있어요.",
+       "opts": [
+        "전 (до покупки)",
+        "후 (после покупки)"
+       ],
+       "a": "후 (после покупки)"
+      },
+      {
+       "q": "3) 스마트 워치를 쓰고 있는데 기능이 별로 없는 것 같아요.",
+       "opts": [
+        "전 (до покупки)",
+        "후 (после покупки)"
+       ],
+       "a": "후 (после покупки)"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "l2",
+     "title": "들어요 2 · Track 063",
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 063</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-3-6-shopping/audio/track063.mp3\"></audio></div><div class='muted'>Диалог в магазине: что хочет купить женщина и что она в итоге выбрала?</div>"
+    },
+    {
+     "type": "choice",
+     "id": "l2q",
+     "title": "Вопросы",
+     "instr": "Послушай и выбери ответ.",
+     "items": [
+      {
+       "q": "여자가 마지막에 산 물건은?",
+       "opts": [
+        "책장",
+        "책상",
+        "접이식 탁자"
+       ],
+       "a": "접이식 탁자"
+      },
+      {
+       "q": "내용과 같은 것은?",
+       "opts": [
+        "여자는 직원이 추천해 준 물건을 구입했습니다.",
+        "여자는 디자인이 예쁜 것을 사고 싶어 합니다.",
+        "여자는 이 물건을 집에 가져간 후에 조립할 것입니다."
+       ],
+       "a": "여자는 직원이 추천해 준 물건을 구입했습니다."
+      },
+      {
+       "q": "여자는 처음에 책상을 사려고 했어요.",
+       "opts": [
+        "O",
+        "X"
+       ],
+       "a": "O"
+      },
+      {
+       "q": "여자는 더 큰 물건을 원해요.",
+       "opts": [
+        "O",
+        "X"
+       ],
+       "a": "X"
+      },
+      {
+       "q": "탁자는 집에서 직접 조립해야 해요.",
+       "opts": [
+        "O",
+        "X"
+       ],
+       "a": "X"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "l3",
+     "title": "들어요 3 · Track 064",
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 064</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-3-6-shopping/audio/track064.mp3\"></audio></div><div class='muted'>Сравнение двух пылесосов A и B.</div>"
+    },
+    {
+     "type": "choice",
+     "id": "l3q",
+     "title": "Вопросы",
+     "instr": "Послушай и выбери ответ.",
+     "items": [
+      {
+       "q": "여자는 왜 방송을 해요?",
+       "opts": [
+        "자기 회사의 가전제품을 팔려고",
+        "A/S 받는 방법에 대해 설명하려고",
+        "자기가 써 본 물건의 정보를 알려 주려고"
+       ],
+       "a": "자기가 써 본 물건의 정보를 알려 주려고"
+      },
+      {
+       "q": "표에서 잘못된 것은? (가격: B 👍 / 크기: 비슷함 / 무게: A 👍 / 성능: A 👍)",
+       "opts": [
+        "가격",
+        "크기",
+        "무게",
+        "성능"
+       ],
+       "a": "성능"
+      },
+      {
+       "q": "무게는 어느 쪽이 더 가벼워요?",
+       "opts": [
+        "A사",
+        "B사"
+       ],
+       "a": "A사"
+      },
+      {
+       "q": "무료 A/S가 가능한 회사는?",
+       "opts": [
+        "A사",
+        "B사"
+       ],
+       "a": "A사"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "id": "l3f",
+     "title": "Цены",
+     "instr": "Впиши число.",
+     "items": [
+      {
+       "q": "A사 제품 가격: ___만 원",
+       "a": [
+        "84"
+       ]
+      },
+      {
+       "q": "B사 제품 가격: ___만 원",
+       "a": [
+        "65"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "l4",
+     "title": "더 들어요 · Track 065",
+     "html": "<div class=\"pgbox trackaudio\"><div class=\"muted\">🎧 Аудио · Track 065</div><audio controls preload=\"none\" style=\"width:100%;margin-top:6px\" src=\"materials/korean/ko-3-6-shopping/audio/track065.mp3\"></audio></div><div class='muted'>Реклама. Какой товар представлен?</div>"
+    },
+    {
+     "type": "choice",
+     "id": "l4q",
+     "title": "Реклама",
+     "instr": "Послушай и выбери ответ.",
+     "items": [
+      {
+       "q": "어떤 제품을 소개하고 있어요?",
+       "opts": [
+        "소파",
+        "침대",
+        "커튼"
+       ],
+       "a": "침대"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "prac",
    "part": "practice",
    "title": "Отработка",
@@ -484,38 +712,6 @@ window.LESSONS["ko-3-6-shopping"] = {
         "배송 안내"
        ],
        "a": "상품 문의"
-      }
-     ]
-    },
-    {
-     "type": "choice",
-     "id": "c5",
-     "title": "전 или 후?",
-     "instr": "Выбери ответ и нажми «Проверить».",
-     "items": [
-      {
-       "q": "이 청소기 어때요? 가벼워요?",
-       "opts": [
-        "전 (до покупки)",
-        "후 (после покупки)"
-       ],
-       "a": "전 (до покупки)"
-      },
-      {
-       "q": "어제 산 선풍기가 고장 났어요.",
-       "opts": [
-        "전 (до покупки)",
-        "후 (после покупки)"
-       ],
-       "a": "후 (после покупки)"
-      },
-      {
-       "q": "할인 행사를 한다고 해서 가 보려고요.",
-       "opts": [
-        "전 (до покупки)",
-        "후 (после покупки)"
-       ],
-       "a": "전 (до покупки)"
       }
      ]
     },
