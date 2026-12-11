@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Perfect vs Past Simple · B1 · MIRAÉ</title>
+<meta name="theme-color" content="#0B1535">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161a2b;--muted:#636a80;--line:#e6e8f0;--bg:#f4f3ef;--card:#fff;
+    --pc:#2f6fe4;--pcbg:#e8f0ff;   /* Present Perfect */
+    --ps:#e8622c;--psbg:#fff0e8;   /* Past Simple */
+    --pp:#7a4fd8;--ppbg:#f1ebff;   /* Now */
+    --ok:#18935a;--okbg:#e6f7ee;--bad:#d23f3f;--badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16.5px}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+  .hero{background:linear-gradient(135deg,#161a2b 0%,#2a2350 60%,#4b2d7a 100%);color:#fff;border-radius:22px;padding:22px 22px 20px;margin-bottom:12px;position:relative;overflow:hidden}
+  .hero:after{content:"⏳";position:absolute;right:18px;top:10px;font-size:64px;opacity:.18}
+  .hero .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#ffffff22;padding:3px 10px;border-radius:99px}
+  .hero h1{margin:8px 0 4px;font-size:28px;line-height:1.15}
+  .hero p{margin:0;color:#d9d6f2}
+  .who{font-size:14px;color:#cfcaf0;margin-top:8px}
+  .card{background:var(--card);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 14px #1a1d3a0d}
+  h2{margin:0 0 6px;font-size:22px}
+  h3{margin:14px 0 6px;font-size:18px}
+  .muted{color:var(--muted);font-size:14.5px}
+  button{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#eceef4;color:var(--ink);margin:4px 4px 4px 0;transition:transform .08s}
+  button:active{transform:scale(.97)}
+  button.primary{background:var(--ink);color:#fff}
+  button.sm{font-size:14px;padding:6px 12px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input[type=text],textarea{font:inherit;padding:10px 12px;border:1.5px solid #cdd1dc;border-radius:11px;width:100%;background:#fff}
+  textarea{min-height:220px;resize:vertical;line-height:1.6}
+  input.gap{width:150px;padding:3px 8px;border:0;border-bottom:2px solid #8a91a6;border-radius:0;background:#f7f8fb;text-align:center}
+  input.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+  input.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+  .fix{color:var(--ok);font-weight:700;font-size:14px;margin-left:6px}
+  nav{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{margin:0;font-size:14.5px;white-space:nowrap;background:#fff;flex:none}
+  nav button.active{background:var(--ink);color:#fff}
+  nav .done:after{content:" ✓";color:var(--ok)}
+  nav button.active.done:after{color:#8ff0b5}
+  .bar{height:7px;background:#e3e4ea;border-radius:5px;overflow:hidden;margin:2px 0 4px}
+  .bar div{height:100%;background:linear-gradient(90deg,var(--pc),var(--pp),var(--ps));width:0;transition:width .4s}
+  .hidden{display:none!important}
+  /* roles */
+  .pc{color:var(--pc)} .ps{color:var(--ps)} .pp{color:var(--pp)}
+  .chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+  .chip.pc{background:var(--pcbg)} .chip.ps{background:var(--psbg)} .chip.pp{background:var(--ppbg)}
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .role{border-radius:16px;padding:14px}
+  .role .ico{font-size:28px}
+  .role b{display:block;font-size:17px;margin:2px 0}
+  .role.pc{background:var(--pcbg);color:var(--ink)} .role.ps{background:var(--psbg);color:var(--ink)} .role.pp{background:var(--ppbg);color:var(--ink)}
+  .role .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#ffffffaa;border-radius:8px;padding:4px 8px;margin:6px 0;display:inline-block}
+  .role .ex{font-size:14.5px;font-style:italic}
+  .ru{background:#fbf7e6;border-left:4px solid #e6c34a;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14.5px}
+  .ru:before{content:"RU ";font-weight:800;color:#b48a00;font-size:12px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+  table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  table.tbl th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .vs{display:grid;gap:8px;margin:10px 0}
+  .vs div{background:#f6f7fa;border-radius:12px;padding:10px 12px}
+  .vs div i{color:var(--muted);font-size:14px;display:block}
+  .warn{background:var(--badbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+  .tip{background:var(--okbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+  .signals{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .signals span{background:#f0f1f5;border-radius:99px;padding:3px 11px;font-size:14px}
+  /* story */
+  .story{background:#fffdf6;border:1px solid #eee5c7;border-radius:14px;padding:14px 16px;font-family:Georgia,serif;font-size:17px;line-height:1.75}
+  .story u{text-decoration:none;border-bottom:2px dashed #9aa0b3;padding:0 1px}
+  .story u.c-pc{border-color:var(--pc);background:var(--pcbg)}
+  .story u.c-ps{border-color:var(--ps);background:var(--psbg)}
+  .story u.c-pp{border-color:var(--pp);background:var(--ppbg)}
+  .clsrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .clsrow .v{min-width:130px;font-weight:700}
+  .clsrow button{font-size:14px;padding:6px 10px;margin:0}
+  .clsrow button.sel{outline:2px solid var(--ink)}
+  .clsrow button.ok{background:var(--okbg);outline:2px solid var(--ok)}
+  .clsrow button.bad{background:var(--badbg);outline:2px solid var(--bad)}
+  /* mcq */
+  .q{padding:12px 0;border-bottom:1px dashed var(--line)}
+  .q .s{font-size:17px}
+  .q .n{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-right:6px}
+  .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .opts button{margin:0;background:#f1f2f6}
+  .opts button.ok{background:var(--okbg);outline:2px solid var(--ok)}
+  .opts button.bad{background:var(--badbg);outline:2px solid var(--bad)}
+  .why{font-size:14.5px;margin-top:6px;color:#37405a;background:#f6f7fa;border-radius:10px;padding:6px 10px}
+  .blank{display:inline-block;min-width:70px;border-bottom:2px solid #9aa0b3;text-align:center;font-weight:700}
+  .wrongw{background:var(--badbg);color:var(--bad);border-radius:5px;padding:0 4px;text-decoration:line-through;text-decoration-thickness:1.5px}
+  .gaptext{font-size:17px;line-height:2.1}
+  .score{font-size:18px;font-weight:700;margin-top:12px}
+  .actions{margin-top:12px}
+  .tl{width:100%;height:auto;margin:6px 0}
+  .prompts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .prompts button{margin:0;text-align:left;background:#f3f1fb;padding:12px}
+  .prompts button.sel{outline:2px solid var(--pp);background:var(--ppbg)}
+  .meter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .meter span{font-size:14px;border-radius:99px;padding:4px 12px;font-weight:600}
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps li{position:relative;padding:6px 0 6px 38px}
+  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;text-align:center;font-size:13px;line-height:26px;font-weight:700}
+  table.res{width:100%;border-collapse:collapse;font-size:15.5px}
+  table.res td{padding:8px 4px;border-bottom:1px solid var(--line)}
+  .feedback{min-height:24px;margin-top:8px;font-weight:600}
+  .sub{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 4px}
+  @media(max-width:620px){.roles{grid-template-columns:1fr}.prompts{grid-template-columns:1fr}input.gap{width:118px}.hero h1{font-size:24px}}
+
+  /* ===== MIRAÉ brand ===== */
+  :root{--indigo:#0B1535;--indigo2:#1E2A56;--gold:#D4AF7C;--ivory:#F8F7F2;--silver:#C0C6D4}
+  body{background:linear-gradient(180deg,var(--indigo),var(--indigo2));background-attachment:fixed;font-family:Inter,system-ui,sans-serif}
+  .hero{background:url(../../../img/scene-en.svg) bottom/100% 110px no-repeat;border-radius:0;margin:0 -14px 10px;padding:40px 18px 120px}
+  .hero:after{display:none}
+  .hero h1{font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--gold);font-size:clamp(36px,8vw,52px)}
+  .hero .tag{background:transparent;border:1px solid rgba(212,175,124,.5);color:var(--gold)}
+  .hero p,.who{color:var(--silver)}
+  .card{background:var(--ivory);color:#1a2040}
+  .card h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;color:var(--indigo)}
+  nav{background:transparent;backdrop-filter:blur(6px)}
+  nav button{background:transparent;color:var(--gold);border:1px solid rgba(212,175,124,.45);border-radius:99px}
+  nav button.active{background:var(--gold);color:var(--indigo)}
+  nav .done:after{color:#8fe0b0} nav button.active.done:after{color:var(--indigo)}
+  .bar{background:rgba(255,255,255,.12)}
+  .bar div{background:var(--gold)}
+  button.primary{background:var(--indigo);color:var(--gold)}
+  .q .n,.steps li:before{background:var(--indigo);color:var(--gold)}
+  .actions[style] button.primary{background:var(--gold);color:var(--indigo)}
+  .sendstat{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0B1535;color:#D4AF7C;border-radius:999px;padding:6px 14px;font:600 13px system-ui;opacity:0;transition:opacity .4s;pointer-events:none}.sendstat.on{opacity:.93}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
+<div class="wrap"><div id="sendStat" class="sendstat"></div>
+
+<div class="hero">
+  <span class="tag">Grammar · B1</span>
+  <h1>Present Perfect vs Past Simple</h1>
+  <p>From have + V3 to telling a story: experience, details, result.</p>
+  <div class="who hidden" id="whoLine"></div>
+</div>
+
+<div id="login" class="card">
+  <h2>👋 Hi! What's your name?</h2>
+  <p class="muted">Your answers will be sent to your teacher at the end.</p>
+  <input type="text" id="nameInput" placeholder="Your name">
+  <div class="actions"><button class="primary" onclick="start()">Start →</button></div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="bar"><div id="pbar"></div></div>
+  <nav id="nav"></nav>
+  <div id="pane"></div>
+</div>
+
+</div>
+<script>
+const TG_TOKEN   = "9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU";
+const TG_CHAT_ID = "347625701";
+const KEY = "pp_ps_b1_v1";
+const $ = id => document.getElementById(id);
+let STATE = {name:"", res:{}, story:"", prompt:"", done:{}};
+let liveTm=null;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(STATE))}catch(e){}
+  if(window.MIRAE&&STATE.name){ clearTimeout(liveTm); liveTm=setTimeout(saveLive,2500); } }
+function saveLive(){ if(!window.MIRAE) return; MIRAE.live(buildReport().replace(/<\/?b>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")); const st=$("sendStat"); st.textContent="✓ Результаты сохраняются, преподаватель их видит"; st.className="sendstat on"; setTimeout(()=>st.className="sendstat",4000); }
+function load(){ try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.name) STATE=Object.assign(STATE,s);}catch(e){} }
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+
+/* normalise typed answers: case, spaces, apostrophes, contractions */
+function norm(s){
+  s=" "+String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"]/g," ")+" ";
+  s=s.replace(/n't /g," not ").replace(/ can not /g," cannot ").replace(/ could not /g," could not ")
+     .replace(/(\w)'d /g,"$1 had ").replace(/ wo not /g," will not ");
+  return s.replace(/\s+/g," ").trim();
+}
+function match(val,answers){ const v=norm(val); return answers.some(a=>norm(a)===v); }
+
+/* ============ CONTENT ============ */
+
+const TABS = [
+  {id:"warm",  t:"1 · Warm-up"},
+  {id:"learn", t:"2 · Learn"},
+  {id:"choose",t:"3 · Choose"},
+  {id:"meaning",t:"4 · Meaning"},
+  {id:"story", t:"5 · Story gaps"},
+  {id:"fix",   t:"6 · Fix it"},
+  {id:"join",  t:"7 · Join"},
+  {id:"book",  t:"📘 Coursebook"},
+  {id:"write", t:"✍️ Your story"},
+  {id:"send",  t:"🚀 Send"}
+];
+
+const WARM = {
+  text:`I [have worked] in three different countries. I [moved] to Berlin in 2015 because I [got] a job in logistics. After two years I [went] to Lisbon, where I [met] my business partner. We [opened] a small café together. I [have lived] in Madrid since 2020, and I [think] it's the best city I [have ever worked] in. I [haven't taken] a long holiday yet, but I [am planning] one for the summer.`,
+  key:{"have worked":"pc","moved":"ps","got":"ps","went":"ps","met":"ps","opened":"ps","have lived":"pc","think":"pp","have ever worked":"pc","haven't taken":"pc","am planning":"pp"}
+};
+
+const CHOOSE = [
+  {q:"I ___ my keys, so I can't get into my flat.",o:["lost","have lost","was losing"],a:1,why:"Past action, but the result is visible NOW → Present Perfect."},
+  {q:"We ___ to Madrid in 2020.",o:["moved","have moved","have been moving"],a:0,why:"'in 2020' = exact time → Past Simple."},
+  {q:"How long ___ you ___ your boss?",o:["did / know","have / known","are / knowing"],a:1,why:"Still true now → How long + Present Perfect. 'Know' is a state verb: no -ing."},
+  {q:"She ___ the report yet.",o:["didn't finish","hasn't finished","isn't finishing"],a:1,why:"'yet' at the end + not finished up to now → Present Perfect."},
+  {q:"I've worked here ___ 2019.",o:["for","since","ago"],a:1,why:"2019 is a point in time → since. (for + a period: for six years)"},
+  {q:"When ___ you first ___ abroad?",o:["have / travelled","did / travel","do / travel"],a:1,why:"A question about WHEN → always Past Simple."},
+  {q:"He ___ already booked the hotel.",o:["did","has","was"],a:1,why:"already + have/has + V3."},
+  {q:"She ___ ten kilometres yesterday morning.",o:["ran","has run","has been running"],a:0,why:"'yesterday morning' is finished and named → Past Simple."},
+  {q:"Have you ever ___ sushi?",o:["eat","ate","eaten"],a:2,why:"have + V3 (eat → ate → eaten)."},
+  {q:"They ___ in Berlin for ten years now.",o:["live","lived","have lived"],a:2,why:"Started in the past, continues now + for → Present Perfect."},
+  {q:"I ___ to Japan, so I'd love to go.",o:["never was","have never been","didn't be"],a:1,why:"Experience up to now, time not important → have never been."},
+  {q:"Last night we ___ a great film.",o:["have seen","saw","have been seeing"],a:1,why:"'last night' = exact time → Past Simple."}
+];
+
+const MEANING = [
+  {q:"I <b>lived</b> in Lisbon for three years.",o:["I live in Lisbon now","I don't live there any more","I'm moving there"],a:1,why:"Past Simple = a finished period."},
+  {q:"I <b>have lived</b> in Lisbon for three years.",o:["I still live in Lisbon","I don't live there any more","I will move there"],a:0,why:"Present Perfect = the period goes up to now."},
+  {q:"She <b>has lost</b> her phone.",o:["She has no phone now","She found it yesterday","She lost it, but it doesn't matter"],a:0,why:"Result is visible now."},
+  {q:"She <b>lost</b> her phone last week.",o:["We know when: last week","We don't know when","She is still without it, for sure"],a:0,why:"Exact time → Past Simple."},
+  {q:"Have you <b>ever been</b> to Italy?",o:["I ask about your life up to now","I ask about last summer","I ask about tomorrow"],a:0,why:"ever + Present Perfect = experience."},
+  {q:"Did you <b>go</b> to Italy last summer?",o:["I ask about your life experience","I ask about one specific time","I ask about the future"],a:1,why:"Specific time → Past Simple."}
+];
+
+/* {answer|alt} placeholders */
+const STORY = {
+  title:"💼 The Job Offer",
+  text:`I {have worked} (work) in marketing for eight years. I {started} (start) at a small agency in Kyiv in 2016. In 2019 I {got} (get) a job in Warsaw, and I {have lived|'ve lived} (live) there ever since. Last month a big company {called} (call) me with an offer. I {haven't decided|have not decided} (not decide) yet, but I {have already talked|'ve already talked|have talked|'ve talked} (already / talk) to my family about it. My manager {has just heard|'s just heard|has heard} (just / hear) the news. Yesterday we {spoke|talked} (speak) for an hour. Since then I {have been|'ve been} (be) really stressed.`
+};
+
+const FIX = [
+  {s:"I [have visited] Rome last summer.",a:["visited"],why:"'last summer' = exact time → Past Simple."},
+  {s:"[When have you bought] this car?",a:["When did you buy"],why:"A question with 'when' → Past Simple."},
+  {s:"How long [do you live] here?",a:["have you lived"],why:"Still true now → How long + Present Perfect."},
+  {s:"She [works] here since 2019.",a:["has worked","'s worked"],why:"since + point in time → Present Perfect."},
+  {s:"[Did you ever try] Georgian food?",a:["Have you ever tried"],why:"Experience, time not named → Present Perfect."},
+  {s:"We [didn't finish] the project yet.",a:["haven't finished","have not finished"],why:"yet + not finished until now → Present Perfect."},
+  {s:"I've known him [since] ten years.",a:["for"],why:"ten years = a period → for."},
+  {s:"They [have moved] to Lisbon in 2018.",a:["moved"],why:"in 2018 = exact time → Past Simple."}
+];
+
+const JOIN = [
+  {a:"We moved to Vienna three years ago.",w:"FOR",ans:["We have lived in Vienna for three years.","We've lived in Vienna for three years."]},
+  {a:"I last saw Anna in May.",w:"SINCE",ans:["I haven't seen Anna since May.","I have not seen Anna since May."]},
+  {a:"Tom bought his laptop a week ago.",w:"HAD",ans:["Tom has had his laptop for a week.","Tom has had his laptop since last week.","Tom's had his laptop for a week."]},
+  {a:"She started working here in 2019.",w:"BEEN",ans:["She has been working here since 2019.","She's been working here since 2019.","She has been here since 2019.","She's been here since 2019."]},
+  {a:"I met my partner a long time ago.",w:"KNOWN",ans:["I have known my partner for a long time.","I've known my partner for a long time."]},
+  {a:"He last called me on Monday.",w:"SINCE",ans:["He hasn't called me since Monday.","He has not called me since Monday."]}
+];
+
+/* Coursebook-style practice (adapted from the course pages: 2B, 3.5, 4.2, Grammar Bank) */
+const BOOK_2A = [
+  {q:"I only read ten pages today, but the evening is still long.",o:["I only read","I've only read","I'd only read"],a:1},
+  {q:"I never see a ghost, but I'd love to.",o:["I've never seen","I never saw","I was never seeing"],a:0},
+  {q:"I've called my landlord last night, but he still hasn't answered.",o:["I called","I was calling","I'd called"],a:0},
+  {q:"Our neighbours sell their house, so the flat next door is empty now.",o:["were selling","have sold","had sold"],a:1}
+];
+const BOOK_2B = `I love travelling. I {have visited} (visit) more than thirty countries in my life. Some of them {have been} (be) amazing, but I {haven't enjoyed|have not enjoyed} (not enjoy) every trip. Last year I {went} (go) to Vietnam three times. I still remember the first time I {flew} (fly) abroad: my mother {took} (take) me to Spain when I was ten. I {felt} (feel) so excited! Since then I {have sat|'ve sat} (sit) in hundreds of airport lounges, but I still get excited like that first time.`;
+const BOOK_135_1 = `1. {Have you ever been} (you/ever/be) to a jazz club? — Yes, I {went} (go) last month.<br>
+2. Nadia {has written} (write) six crime novels. She {wrote} (write) her first one in 2017.<br>
+3. Look, Omar {has just uploaded} (just/upload) the photos.<br>
+4. My favourite band {released} (release) a new single last week, but I {haven't heard it yet|have not heard it yet} (not hear it/yet).<br>
+5. Emily {has already bought} (already/buy) a present for her mum.`;
+const BOOK_135_3 = [
+  {q:"I've lived in this flat ___ 2019.",o:["for","since","ago"],a:1},
+  {q:"How long ___ you known your landlord?",o:["did","have","are"],a:1},
+  {q:"She hasn't called me ___. I'm still waiting.",o:["already","just","yet"],a:2},
+  {q:"We ___ to Rome in 2018.",o:["have been","went","have gone"],a:1},
+  {q:"They've worked here ___ six years.",o:["since","for","from"],a:1},
+  {q:"I'm tired because I ___ just finished a marathon.",o:["have","did","was"],a:0}
+];
+
+const PROMPTS = [
+  "💼 A career move I made",
+  "✈️ The best trip I've ever taken",
+  "🍽 The best meal I've ever had",
+  "🔄 A time I changed my mind",
+  "🏠 A place I'd like to return to",
+  "🎬 A film or series I'll never forget"
+];
+
+/* ============ RENDER ============ */
+let cur = "warm";
+function start(){
+  const n=$("nameInput").value.trim(); if(!n){$("nameInput").focus();return;}
+  if(STATE.name && STATE.name!==n){ STATE={name:n,res:{},story:"",prompt:"",done:{}}; }
+  STATE.name=n; save();
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("whoLine").textContent="Student: "+n; $("whoLine").classList.remove("hidden");
+  renderNav(); go(cur);
+}
+function renderNav(){
+  const nv=$("nav"), sl=nv.scrollLeft;
+  nv.innerHTML=TABS.map(t=>`<button id="nb-${t.id}" class="${t.id===cur?"active":""} ${STATE.done[t.id]?"done":""}" onclick="go('${t.id}')">${t.t}</button>`).join("");
+  nv.scrollLeft=sl; const ab=nv.querySelector("button.active"); if(ab){ const l=ab.offsetLeft, r=l+ab.offsetWidth; if(l<nv.scrollLeft) nv.scrollLeft=l-8; else if(r>nv.scrollLeft+nv.clientWidth) nv.scrollLeft=r-nv.clientWidth+8; }
+  const scored=TABS.filter(t=>!["learn","send"].includes(t.id));
+  $("pbar").style.width=Math.round(100*scored.filter(t=>STATE.done[t.id]).length/scored.length)+"%";
+}
+function markDone(id){ STATE.done[id]=true; save(); renderNav(); }
+function go(id){
+  cur=id; renderNav(); window.scrollTo({top:0,behavior:"smooth"});
+  const f={warm:rWarm,learn:rLearn,choose:()=>rMcq("choose","3 · Choose the correct form","Tap the best option. Read the explanation after each answer.",CHOOSE),
+    meaning:()=>rMcq("meaning","4 · What does it mean?","Same start, different tense → different story! Choose the meaning.",MEANING),
+    story:rStory,fix:rFix,join:rJoin,book:rBook,write:rWrite,send:rSend}[id];
+  $("pane").innerHTML=""; f();
+  const i=TABS.findIndex(t=>t.id===id);
+  if(!["learn","send"].includes(id)) $("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" id="tsend-${id}" onclick="sendTask('${id}')">📩 Send this task to the teacher</button> <span class="muted" id="tsfb-${id}"></span></div>`);
+  if(i<TABS.length-1) $("pane").insertAdjacentHTML("beforeend",`<div class="actions" style="text-align:right"><button class="primary" onclick="go('${TABS[i+1].id}')">Next: ${TABS[i+1].t.replace(/^\S+ · /,"")} →</button></div>`);
+}
+function card(html){ $("pane").insertAdjacentHTML("beforeend",`<div class="card">${html}</div>`); }
+
+/* ---- 1. Warm-up ---- */
+function rWarm(){
+  const verbs=Object.keys(WARM.key);
+  const txt=WARM.text.replace(/\[([^\]]+)\]/g,(m,v)=>`<u id="sv-${v.replace(/ /g,"_")}">${v}</u>`);
+  card(`<h2>1 · Warm-up: A professional story 💼</h2>
+  <p class="muted">Read the story. Every good story has three layers. Decide what each underlined verb does.</p>
+  <div class="story">${txt}</div>
+  <div class="roles" style="margin-top:14px">
+    <div class="role pc"><span class="chip pc">🔵 Present Perfect</span><div class="ex">Opener: experience, or something that goes up to now.</div></div>
+    <div class="role ps"><span class="chip ps">⚡ Past Simple</span><div class="ex">Story: when, where, what happened.</div></div>
+    <div class="role pp"><span class="chip pp">🟣 Now</span><div class="ex">Result: what I think or plan today.</div></div>
+  </div>
+  <div id="cls" style="margin-top:10px">${verbs.map((v,i)=>`<div class="clsrow" data-v="${v}"><span class="v">${v}</span>
+    <button onclick="pickCls(${i},'pc',this)">🔵 Present Perfect</button><button onclick="pickCls(${i},'ps',this)">⚡ Past Simple</button><button onclick="pickCls(${i},'pp',this)">🟣 Now</button></div>`).join("")}</div>
+  <div class="actions"><button class="primary" onclick="checkCls()">Check</button></div>
+  <div id="clsFb" class="score"></div>
+  <div id="clsQ" class="hidden">
+    <h3>💡 Now look at the forms</h3>
+    <p>All the 🔵 verbs look like <b>have / has + V3</b>. The ⚡ verbs are <b>V2</b> (moved, went, met) and always come with a time or a place. The 🟣 verbs are ordinary present forms.</p>
+    <p>The pattern of a good story: <span class="chip pc">Opener</span> → <span class="chip ps">Story</span> → <span class="chip pp">Result</span></p>
+  </div>`);
+}
+const CLS={};
+function pickCls(i,r,b){ CLS[i]=r; b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("sel","ok","bad")); b.classList.add("sel"); }
+function checkCls(){
+  const verbs=Object.keys(WARM.key); let ok=0; const wrong=[];
+  verbs.forEach((v,i)=>{
+    const row=document.querySelectorAll("#cls .clsrow")[i]; const bs=row.querySelectorAll("button"); const map={pc:0,ps:1,pp:2};
+    bs.forEach(x=>x.classList.remove("ok","bad"));
+    const right=WARM.key[v];
+    if(CLS[i]===right){ok++; bs[map[right]].classList.add("ok");}
+    else { if(CLS[i]) bs[map[CLS[i]]].classList.add("bad"); bs[map[right]].classList.add("ok"); wrong.push(v); }
+    const u=$("sv-"+v.replace(/ /g,"_")); if(u) u.className="c-"+right;
+  });
+  $("clsFb").textContent=`Score: ${ok} / ${verbs.length}`;
+  $("clsQ").classList.remove("hidden");
+  if(!STATE.res.warm){ STATE.res.warm={score:ok,total:verbs.length,wrong:wrong}; }
+  markDone("warm");
+}
+
+/* ---- 2. Learn ---- */
+function lOn(i){ return !window.MIRAE_PICK || MIRAE_PICK.has("t:learn") || MIRAE_PICK.has("b:learn:"+i); }
+function rLearn(){
+  if(lOn(0)) card(`<h2>2 · The perfect scheme 🧩</h2>
+  <p>One machine for all perfect tenses: <b>have / has / had + V3</b>. The only thing that changes is the point we count from.</p>
+  <table class="tbl">
+    <tr><th>Tense</th><th>Scheme</th><th>Counts from</th><th>Example</th></tr>
+    <tr><td><span class="chip pc">Present Perfect</span></td><td>have/has + V3</td><td><b>now</b></td><td>I've finished the report.</td></tr>
+    <tr><td><span class="chip pp">Past Perfect</span></td><td>had + V3</td><td><b>a moment in the past</b></td><td>When I arrived, the meeting had already started.</td></tr>
+  </table>
+  <div class="ru">В русском нет перфекта, поэтому мы переводим по смыслу. Present Perfect = «связь с настоящим»: результат, опыт или период, который идёт до сих пор.</div>`);
+
+  if(lOn(1)) card(`<h2>⏱ On the timeline</h2>
+  <svg class="tl" viewBox="0 0 520 220" aria-label="Timeline: Past Simple is a point, Present Perfect is an arrow to now">
+    <line x1="10" y1="60" x2="500" y2="60" stroke="#161a2b" stroke-width="3"/>
+    <circle cx="150" cy="60" r="12" fill="#e8622c"/>
+    <text x="150" y="30" font-size="20" fill="#e8622c" text-anchor="middle" font-weight="700">went ⚡ 2019</text>
+    <text x="10" y="100" font-size="16" fill="#636a80">Past Simple: a point. We know WHEN.</text>
+    <line x1="10" y1="160" x2="500" y2="160" stroke="#161a2b" stroke-width="3"/>
+    <line x1="470" y1="130" x2="470" y2="190" stroke="#7a4fd8" stroke-width="4"/>
+    <text x="470" y="122" font-size="18" fill="#7a4fd8" text-anchor="middle" font-weight="700">NOW</text>
+    <circle cx="150" cy="160" r="12" fill="#2f6fe4"/>
+    <path d="M162 160 H452" stroke="#2f6fe4" stroke-width="4" fill="none"/><polygon points="452,152 468,160 452,168" fill="#2f6fe4"/>
+    <text x="300" y="148" font-size="20" fill="#2f6fe4" text-anchor="middle" font-weight="700">have been 🔵</text>
+    <text x="10" y="205" font-size="16" fill="#636a80">Present Perfect: an arrow to NOW.</text>
+  </svg>
+  <p class="muted">I <b class="ps">went</b> to Rome in 2019. I <b class="pc">have been</b> to Rome.</p>`);
+
+  if(lOn(2)) card(`<h2>🔧 Present Perfect: form and 3 uses</h2>
+  <table class="tbl">
+    <tr><th>+</th><th>−</th><th>?</th></tr>
+    <tr><td>I <b>'ve been</b> to Poland.</td><td>He <b>hasn't worked</b> here before.</td><td><b>Have</b> you <b>bought</b> a new car?</td></tr>
+  </table>
+  <div class="vs">
+    <div><span class="chip pc">1 · Experience</span> time is not important<br>I've been to Paris. Have you <b>ever</b> been to New York? I've <b>never</b> met your brother.</div>
+    <div><span class="chip pc">2 · Result now</span><br>I've hurt my leg (so I can't play today).</div>
+    <div><span class="chip pc">3 · Unfinished period</span><br>I've run six miles <b>today</b>. (today is not over)</div>
+  </div>
+  <div class="tip">💡 V3: go → went → <b>gone/been</b>, see → saw → <b>seen</b>, write → wrote → <b>written</b>, take → took → <b>taken</b>, win → won → <b>won</b>.</div>`);
+
+  if(lOn(3)) card(`<h2>🚦 Signal words, for and since</h2>
+  <table class="tbl">
+    <tr><th>Word</th><th>Where</th><th>Example</th></tr>
+    <tr><td>ever</td><td>questions</td><td>Have you ever been to an art gallery?</td></tr>
+    <tr><td>never</td><td>replaces not</td><td>I've never left England.</td></tr>
+    <tr><td>just, already</td><td>between have and V3</td><td>They have just left. I've already seen it.</td></tr>
+    <tr><td>yet</td><td>at the end, − and ?</td><td>Has she written any songs yet?</td></tr>
+    <tr><td>since then</td><td>after a past point</td><td>She won in 2006. Since then she has sold millions.</td></tr>
+  </table>
+  <div class="signals"><span>since + point: since 2000, since Monday, since I was born</span><span>for + period: for five minutes, for two weeks, for ages</span></div>
+  <p>Question: <b>How long</b> have you lived here? — I've lived here <b>for</b> three years / <b>since</b> 2023.</p>
+  <div class="ru">«Я живу здесь три года» → I've lived here for three years (не I live). «Я знаю его десять лет» → I've known him for ten years.</div>`);
+
+  if(lOn(4)) card(`<h2>⚡ Past Simple, and how to choose</h2>
+  <p>Past Simple = V2 (didn't + V for no, did + V for questions). It answers <b>WHEN?</b></p>
+  <table class="tbl">
+    <tr><th>Present Perfect 🔵</th><th>Past Simple ⚡</th></tr>
+    <tr><td>I've been to London.</td><td>I went to London last year.</td></tr>
+    <tr><td>I've run five kilometres today.</td><td>I ran five kilometres this morning.</td></tr>
+    <tr><td>She has won a Grammy.</td><td>She won a Grammy in 2016.</td></tr>
+  </table>
+  <h3>Three-question traffic light 🚦</h3>
+  <div class="vs">
+    <div>1. Is the exact time named (yesterday, in 2019, two years ago, when…?) → <b class="ps">Past Simple</b></div>
+    <div>2. Is the period still going (today, this week, so far)? → <b class="pc">Present Perfect</b></div>
+    <div>3. Does the result matter now? → <b class="pc">Present Perfect</b></div>
+  </div>
+  <div class="warn">The question about time is always Past Simple: <b>When did you see</b> Blur play live? ❌ <s>When have you seen</s></div>`);
+
+  if(lOn(5)) card(`<h2>🎬 Narrative: Opener → Story → Result</h2>
+  <p>Conversations about experience often start with the Present Perfect and continue in the Past Simple when we add details.</p>
+  <div class="vs">
+    <div>A: <b class="pc">I've been</b> to Colombia.<br>B: Really? Where <b class="ps">did you go</b>?<br>A: I <b class="ps">went</b> to Medellín.</div>
+    <div><b class="pc">I've worked</b> in three countries. I <b class="ps">moved</b> to Berlin in 2015 because I <b class="ps">got</b> a job in logistics. I <b class="pc">'ve lived</b> in Madrid since 2020, and I <b class="pp">think</b> it's the best city I've ever worked in.</div>
+  </div>
+  <div class="ru">Схема рассказа: 1) Present Perfect — «был/делал» (опыт), 2) Past Simple — детали (когда, где, что), 3) вывод в настоящем.</div>`);
+
+  if(lOn(6)) card(`<h2>⚠️ Watch out</h2>
+  <div class="warn">❌ I <s>have visited</s> Rome last summer. → ✅ I <b>visited</b> Rome last summer.<br><span class="muted">Named time → Past Simple.</span></div>
+  <div class="warn">❌ How long <s>do you live</s> here? → ✅ How long <b>have you lived</b> here?<br><span class="muted">Started in the past, continues now → Present Perfect.</span></div>
+  <div class="warn">❌ She <s>works</s> here since 2019. → ✅ She <b>has worked</b> here since 2019.</div>
+  <div class="warn">❌ We <s>didn't finish</s> the project yet. → ✅ We <b>haven't finished</b> the project yet.</div>
+  <div class="ru">Past Perfect — другая история: «раньше другого момента в прошлом» (When I called, she had left). Present Perfect связан с «сейчас».</div>`);
+  markDone("learn");
+}
+
+/* ---- MCQ engine ---- */
+function rMcq(id,title,intro,items,host){
+  const html=`${title?`<h2>${title}</h2><p class="muted">${intro}</p>`:""}
+  ${items.map((it,i)=>`<div class="q" id="${id}-q${i}"><div class="s"><span class="n">${i+1}</span>${it.q.replace("___",'<span class="blank">___</span>')}</div>
+    <div class="opts">${it.o.map((o,j)=>`<button onclick="answerMcq('${id}',${i},${j})">${o}</button>`).join("")}</div><div class="why hidden"></div></div>`).join("")}
+  <div class="score" id="${id}-score"></div>`;
+  if(host) host.insertAdjacentHTML("beforeend",html); else card(html);
+  MCQ[id]={items,ans:{}};
+}
+const MCQ={};
+function answerMcq(id,i,j){
+  const M=MCQ[id]; if(M.ans[i]!==undefined) return;
+  M.ans[i]=j; const it=M.items[i]; const box=$(`${id}-q${i}`); const bs=box.querySelectorAll(".opts button");
+  bs[it.a].classList.add("ok"); if(j!==it.a) bs[j].classList.add("bad");
+  if(it.why){ const w=box.querySelector(".why"); w.innerHTML=(j===it.a?"✅ ":"❌ ")+it.why; w.classList.remove("hidden"); }
+  const n=Object.keys(M.ans).length;
+  if(n===M.items.length){
+    const ok=M.items.filter((x,k)=>M.ans[k]===x.a).length;
+    $(`${id}-score`).textContent=`Score: ${ok} / ${M.items.length}`+(ok===M.items.length?" 🔥":"");
+    STATE.res[id]={score:ok,total:M.items.length,wrong:M.items.map((x,k)=>M.ans[k]!==x.a?`${x.q.replace(/<[^>]+>/g,"")} → chose "${x.o[M.ans[k]]}" (✓ ${x.o[x.a]})`:null).filter(Boolean)};
+    save(); bookOrMark(id);
+  }
+}
+function bookOrMark(id){ if(id.startsWith("book")) checkBookDone(); else markDone(id); }
+
+/* ---- Gap engine: {ans|alt} (hint) ---- */
+function gapHTML(id,text){
+  let k=0; GAPS[id]=[];
+  return text.replace(/\{([^}]+)\}/g,(m,a)=>{ GAPS[id].push(a.split("|")); return `<input class="gap" id="${id}-g${k++}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+}
+const GAPS={};
+function checkGaps(id){
+  const A=GAPS[id]; let ok=0; const wrong=[];
+  A.forEach((ans,i)=>{
+    const inp=$(`${id}-g${i}`); const old=inp.nextElementSibling; if(old&&old.classList.contains("fix")) old.remove();
+    inp.classList.remove("ok","bad");
+    if(match(inp.value,ans)){ ok++; inp.classList.add("ok"); }
+    else { inp.classList.add("bad"); inp.insertAdjacentHTML("afterend",`<span class="fix hidden">${esc(ans[0])}</span>`); wrong.push(`${i+1}) "${inp.value||"—"}" (✓ ${ans[0]})`); }
+  });
+  $(`${id}-score`).textContent=`Score: ${ok} / ${A.length}`+(ok===A.length?" 🔥":"");
+  $(`${id}-show`).classList.remove("hidden");
+  if(!STATE.res[id]){ STATE.res[id]={score:ok,total:A.length,wrong}; save(); }
+  bookOrMark(id);
+}
+function showGaps(id){ document.querySelectorAll(`[id^="${id}-g"]+.fix`).forEach(x=>x.classList.remove("hidden")); }
+function gapBlock(id,text){
+  return `<div class="gaptext">${gapHTML(id,text)}</div>
+  <div class="actions"><button class="primary" onclick="checkGaps('${id}')">Check</button><button id="${id}-show" class="hidden" onclick="showGaps('${id}')">Show answers</button></div>
+  <div class="score" id="${id}-score"></div>`;
+}
+
+/* ---- 5. Story ---- */
+function rStory(){
+  card(`<h2>5 · Story gaps: ${STORY.title}</h2>
+  <p class="muted">Put the verbs in brackets into Past Simple or Present Perfect. Short forms (weren't, 'd) are OK. First try counts for your score.</p>
+  ${gapBlock("story",STORY.text)}`);
+}
+
+/* ---- 6. Fix ---- */
+function rFix(){
+  card(`<h2>6 · Fix the mistake 🛠</h2>
+  <p class="muted">The red part is wrong. Type the correct form.</p>
+  ${FIX.map((f,i)=>`<div class="q"><div class="s"><span class="n">${i+1}</span>${f.s.replace(/\[([^\]]+)\]/,'<span class="wrongw">$1</span>')}</div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="text" id="fix-g${i}" placeholder="correct form" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:280px"></div>
+    <div class="why hidden" id="fix-w${i}"></div></div>`).join("")}
+  <div class="actions"><button class="primary" onclick="checkFix()">Check</button></div><div class="score" id="fix-score"></div>`);
+}
+function checkFix(){
+  let ok=0; const wrong=[];
+  FIX.forEach((f,i)=>{ const inp=$(`fix-g${i}`); const w=$(`fix-w${i}`); inp.classList.remove("ok","bad");
+    const good=match(inp.value,f.a); if(good){ok++;inp.classList.add("ok");} else {inp.classList.add("bad"); wrong.push(`${f.s.replace(/\[|\]/g,"*")} → "${inp.value||"—"}" (✓ ${f.a[0]})`);}
+    w.innerHTML=(good?"✅ ":"❌ <b>"+esc(f.a[0])+"</b> — ")+f.why; w.classList.remove("hidden"); });
+  $("fix-score").textContent=`Score: ${ok} / ${FIX.length}`+(ok===FIX.length?" 🔥":"");
+  if(!STATE.res.fix){ STATE.res.fix={score:ok,total:FIX.length,wrong}; save(); }
+  markDone("fix");
+}
+
+/* ---- 7. Join ---- */
+function rJoin(){
+  card(`<h2>7 · Join the sentences 🔗</h2>
+  <p class="muted">Write ONE sentence with a similar meaning. Use the word in capitals. Think: which action came first?</p>
+  ${JOIN.map((j,i)=>`<div class="q"><div class="s"><span class="n">${i+1}</span>${j.a} <span class="chip pp">${j.w}</span></div>
+    <input type="text" id="join-g${i}" style="margin-top:8px" autocomplete="off" spellcheck="false"><div class="why hidden" id="join-w${i}"></div></div>`).join("")}
+  <div class="actions"><button class="primary" onclick="checkJoin()">Check</button></div><div class="score" id="join-score"></div>`);
+}
+function checkJoin(){
+  let ok=0; const wrong=[];
+  JOIN.forEach((j,i)=>{ const inp=$(`join-g${i}`); const w=$(`join-w${i}`); inp.classList.remove("ok","bad");
+    const good=match(inp.value,j.ans); if(good){ok++;inp.classList.add("ok");} else {inp.classList.add("bad"); wrong.push(`${j.w}: "${inp.value||"—"}"`);}
+    w.innerHTML=good?"✅ Great!":"Possible answer: <b>"+esc(j.ans[0])+"</b><br><span class='muted'>If your sentence is different but you think it's correct — your teacher will check it.</span>"; w.classList.remove("hidden"); });
+  $("join-score").textContent=`Score: ${ok} / ${JOIN.length}`;
+  if(!STATE.res.join){ STATE.res.join={score:ok,total:JOIN.length,wrong}; save(); }
+  markDone("join");
+}
+
+/* ---- Coursebook ---- */
+function bkOn(k){ return !window.MIRAE_PICK || MIRAE_PICK.has("e:"+k); }
+function rBook(){
+  card(`<h2>📘 Coursebook check</h2>
+  <p class="muted">Practice based on your coursebook pages (2B, 3.5, 4.2, Grammar Bank) — do it here and check yourself.</p>
+  ${bkOn("book2a")?`<div class="sub">Find the mistake · Choose the best correction</div><div id="hostA"></div>`:""}
+  ${bkOn("book2b")?`<div class="sub">Blog text · Past Simple or Present Perfect</div>${gapBlock("book2b",BOOK_2B)}`:""}
+  ${bkOn("book135a")?`<div class="sub">Sentences · just / already / yet and Past Simple</div>${gapBlock("book135a",BOOK_135_1)}`:""}
+  ${bkOn("book135c")?`<div class="sub">for / since and tense · Choose A, B or C</div><div id="hostB"></div>`:""}`);
+  if(bkOn("book2a")) rMcq("book2a","","",BOOK_2A,$("hostA"));
+  if(bkOn("book135c")) rMcq("book135c","","",BOOK_135_3,$("hostB"));
+}
+function checkBookDone(){ if(["book2a","book2b","book135a","book135c"].filter(bkOn).every(k=>STATE.res[k])) markDone("book"); }
+
+/* ---- Write ---- */
+function rWrite(){
+  card(`<h2>✍️ Your story</h2>
+  <p class="muted">Choose a topic (or tell a true story of your own). Write 80–150 words.</p>
+  <div class="prompts">${PROMPTS.map((p,i)=>`<button class="${STATE.prompt===p?"sel":""}" onclick="pickPrompt(${i},this)">${p}</button>`).join("")}</div>
+  <h3>Story plan: Opener → Story → Result</h3>
+  <ol class="steps">
+    <li><b class="pc">🔵 Opener.</b> One sentence about your experience. <i class="muted">I've worked in…, I've never…, I've been to…</i></li>
+    <li><b class="ps">⚡ Story.</b> Three or four details: when, where, what happened. <i class="muted">I moved to… in 2015 because I got…</i></li>
+    <li><b class="pc">🔵 Up to now.</b> One sentence with for / since or yet / already / just. <i class="muted">I've lived here since…, I haven't … yet.</i></li>
+    <li><b class="pp">🟣 Result.</b> What you think or plan now. <i class="muted">So now I think…, I'm planning…</i></li>
+  </ol>
+  <textarea id="storyBox" placeholder="Start here… e.g. I've worked in three different countries. I moved to Berlin in 2015 because…" oninput="storyInput()">${esc(STATE.story)}</textarea>
+  <div class="meter" id="meter"></div>
+  <p class="muted">The counter is just a helper — it can't check grammar perfectly. 🙂</p>
+  <div class="card" style="background:#f6f7fa;box-shadow:none;margin-top:16px">
+    <h3 style="margin-top:0">🗣 Speaking in class</h3>
+    <p>Tell your story to your partner/teacher without reading. Your partner must ask <b>two questions</b>:</p>
+    <div class="signals"><span>Have you ever …?</span><span>When did you …?</span><span>Where did you go?</span><span>How long have you …?</span></div>
+  </div>`);
+  storyInput();
+}
+
+function pickPrompt(i,b){ STATE.prompt=PROMPTS[i]; save(); document.querySelectorAll(".prompts button").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); }
+function storyStats(t){
+  const words=(t.trim().match(/\S+/g)||[]).length;
+  const pc=(t.match(/\b(have|has|haven't|hasn't|have not|has not|'ve)\s+(already\s+|just\s+|never\s+|ever\s+|only\s+)?\w+(ed|en|wn|ne|lt|ft|ht|ght|nt|ld|ok|un|ung|ad|id|ay|ept|ost|ot|ut|et|it|ade|old|ound|ard|been|gone|done|seen)\b/gi)||[]).length;
+  const pp=(t.match(/\b(went|saw|met|took|got|had|was|were|did|made|came|gave|found|told|felt|left|ran|wrote|bought|knew|began|flew|spoke|moved|visited|started|decided|opened|worked|lived|called|travelled|loved|liked)\b/gi)||[]).length;
+  return {words,pc,pp};
+}
+function storyInput(){
+  const b=$("storyBox"); if(!b) return; STATE.story=b.value; save();
+  const s=storyStats(b.value);
+  $("meter").innerHTML=`<span style="background:#eef0f4">📝 ${s.words} words</span>
+    <span class="chip pc" style="font-size:14px">🔵 Present Perfect: ${s.pc}</span>
+    <span class="chip pp" style="font-size:14px">⚡ Past Simple: ${s.pp}</span>`;
+  if(s.words>=80 && s.pc>=1 && s.pp>=1) markDone("write");
+}
+
+/* ---- Send ---- */
+const NAMES={warm:"Warm-up (sorting)",choose:"Choose",meaning:"Meaning",story:"Story gaps",fix:"Fix it",join:"Join",book2a:"Book · Find the mistake",book2b:"Book · Blog text",book135a:"Book · just/already/yet",book135c:"Book · for/since"};
+function rSend(){
+  const rows=Object.keys(NAMES).map(k=>{ const r=STATE.res[k]; return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?`<b>${r.score} / ${r.total}</b>`:'<span class="muted">not done</span>'}</td></tr>`; }).join("");
+  const s=storyStats(STATE.story||"");
+  card(`<h2>🚀 Send to your teacher</h2>
+  <table class="res">${rows}<tr><td>Your story</td><td style="text-align:right">${s.words?`<b>${s.words} words</b>`:'<span class="muted">not written</span>'}</td></tr></table>
+  <div class="actions"><button class="primary" id="sendBtn" onclick="sendResults()">Send results 📩</button>
+  <button class="sm" onclick="if(confirm('Start again from zero?')){STATE={name:STATE.name,res:{},story:'',prompt:'',done:{}};save();go('warm')}">Reset</button></div>
+  <div class="feedback" id="sendFb"></div><textarea id="copyBox" class="hidden" readonly></textarea>`);
+}
+function buildReport(){
+  let t=`📒 <b>Present Perfect vs Past Simple B1</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`;
+  let tot=0,max=0;
+  Object.keys(NAMES).forEach(k=>{ const r=STATE.res[k]; if(!r){ t+=`\n▫️ ${NAMES[k]}: —`; return; }
+    tot+=r.score; max+=r.total; t+=`\n${r.score===r.total?"✅":"🔸"} <b>${NAMES[k]}: ${r.score}/${r.total}</b>`;
+    r.wrong.forEach(w=>t+=`\n   • ${esc(w)}`); });
+  t+=`\n\n<b>Total: ${tot}/${max}</b>`;
+  if(STATE.story && STATE.story.trim()){ const s=storyStats(STATE.story);
+    t+=`\n\n✍️ <b>Story</b>${STATE.prompt?" — "+esc(STATE.prompt):""} (${s.words} words, PC ${s.pc}, PP ${s.pp}):\n${esc(STATE.story.trim())}`; }
+  return t;
+}
+/* отчёт по одному заданию — кнопка «Send this task» под каждой вкладкой */
+const TASK_KEYS={book:["book2a","book2b","book135a","book135c"]};
+function buildTaskReport(id){
+  const tab=TABS.find(t=>t.id===id), title=tab?tab.t.replace(/^\S+ · /,""):id;
+  let t=`📒 <b>Present Perfect vs Past Simple B1 · ${esc(title)}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`;
+  if(id==="write"){ const s=storyStats(STATE.story||"");
+    return t+(STATE.story&&STATE.story.trim()?`\n✍️ <b>Story</b>${STATE.prompt?" — "+esc(STATE.prompt):""} (${s.words} words, PC ${s.pc}, PP ${s.pp}):\n${esc(STATE.story.trim())}`:"\n✍️ Story: not written yet"); }
+  (TASK_KEYS[id]||[id]).filter(k=>NAMES[k]).forEach(k=>{ const r=STATE.res[k];
+    if(!r){ t+=`\n▫️ ${NAMES[k]}: not done`; return; }
+    t+=`\n${r.score===r.total?"✅":"🔸"} <b>${NAMES[k]}: ${r.score}/${r.total}</b>`; r.wrong.forEach(w=>t+=`\n   • ${esc(w)}`); });
+  return t;
+}
+async function sendTask(id){
+  const b=$("tsend-"+id), fb=$("tsfb-"+id), text=buildTaskReport(id); b.disabled=true; fb.textContent="Sending…";
+  try{ for(const part of chunks(text)){ const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})}); const j=await r.json(); if(!j.ok) throw new Error(j.description); }
+    fb.textContent="✅ Sent!"; }
+  catch(e){ fb.textContent="Couldn't send — your answers are saved, send everything at the end (🚀 Send)."; }
+  b.disabled=false;
+}
+function chunks(text){ const out=[]; let cur=""; text.split("\n").forEach(l=>{ if((cur+"\n"+l).length>3800){ out.push(cur); cur=l; } else cur=cur?cur+"\n"+l:l; }); if(cur)out.push(cur); return out; }
+async function sendResults(){
+  const text=buildReport(); $("sendBtn").disabled=true; $("sendFb").textContent="Sending…";
+  try{ for(const part of chunks(text)){ const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})}); const j=await r.json(); if(!j.ok) throw new Error(j.description); }
+    $("sendFb").textContent="✅ Sent! Well done!"; $("sendBtn").disabled=false; }
+  catch(e){ $("sendBtn").disabled=false; $("sendFb").textContent="Couldn't send ("+e.message+"). Copy the text and send it to your teacher:"; const b=$("copyBox"); b.value=text.replace(/<\/?b>/g,""); b.classList.remove("hidden"); b.select(); }
+}
+
+load(); if(STATE.name) $("nameInput").value=STATE.name;
+if(window.MIRAE&&MIRAE.user){ $("nameInput").value=MIRAE.user; start(); }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ clearTimeout(liveTm); saveLive(); } });
+
+/* ---------- MIRAÉ: задания для домашки (см. js/bridge.js) ----------
+   MIRAE_PARTS — задания тренажёра с ключами для «Задать домашку»; при ?only=… остаются только выбранные. */
+/* Блоки внутри вкладок: ключ "b:<вкладка>:<номер>" (Learn — карточки, Choose/Meaning/Fix it/Join — отдельные вопросы).
+   Старый ключ "t:<вкладка>" по-прежнему означает вкладку целиком. */
+const plain=x=>String(x).replace(/<[^>]+>/g,"").replace(/[\[\]]/g,"").replace(/\s+/g," ").trim();
+const cut=(x,n)=>{ x=plain(x); return x.length>n?x.slice(0,n-1)+"…":x; };
+const BLOCKS={
+  learn:{g:"2 · Learn",n:7,name:i=>["The perfect scheme","On the timeline","Present Perfect: form and uses","Signal words, for and since","Past Simple and how to choose","Narrative: Opener, Story, Result","Watch out"][i]},
+  choose:{g:"3 · Choose",arr:CHOOSE,name:(x,i)=>(i+1)+". "+cut(x.q,60)},
+  meaning:{g:"4 · Meaning",arr:MEANING,name:(x,i)=>(i+1)+". "+cut(x.q,60)},
+  fix:{g:"6 · Fix it",arr:FIX,name:(x,i)=>(i+1)+". "+cut(x.s,60)},
+  join:{g:"7 · Join",arr:JOIN,name:(x,i)=>(i+1)+". "+cut(x.a,45)+" ("+x.w+")"}
+};
+Object.keys(BLOCKS).forEach(id=>{ const B=BLOCKS[id]; if(B.arr) B.n=B.arr.length; });
+const bkeys=["book2a","book2b","book135a","book135c"];
+/* задания в порядке вкладок урока: Warm-up, Learn, Choose, Meaning, Story gaps, Fix it, Join, Coursebook, Your story */
+const BOOKP={g:"📘 Coursebook",t:[{k:"e:book2a",n:"Find the mistake · Choose the best correction"},{k:"e:book2b",n:"Blog text · Past Simple or Present Perfect"},{k:"e:book135a",n:"Sentences · just / already / yet and Past Simple"},{k:"e:book135c",n:"for / since and tense · Choose A, B or C"}]};
+window.MIRAE_PARTS=TABS.filter(x=>x.id!=="send").map(x=>{
+  if(x.id==="book") return BOOKP;
+  const B=BLOCKS[x.id];
+  if(B) return {g:B.g,t:Array.from({length:B.n},(_,i)=>({k:"b:"+x.id+":"+i,n:B.arr?B.name(B.arr[i],i):B.name(i)}))};
+  return {g:x.t,t:[{k:"t:"+x.id,n:x.t.replace(/^\S+ · /,"")+(x.id==="write"?" — writing 80–150 words + speaking":"")}]};
+});
+if(window.MIRAE_PICK){ const P=MIRAE_PICK;
+  const bOn=(id,i)=>P.has("t:"+id)||P.has("b:"+id+":"+i);
+  const tabOn=id=>P.has("t:"+id)||(BLOCKS[id]&&Array.from({length:BLOCKS[id].n},(_,i)=>i).some(i=>P.has("b:"+id+":"+i)));
+  P.take(TABS,TABS.map((x,i)=>i).filter(i=>{ const x=TABS[i]; return x.id==="send"||(x.id==="book"?bkeys.some(k=>P.has("e:"+k)):tabOn(x.id)); }));
+  Object.keys(BLOCKS).forEach(id=>{ const B=BLOCKS[id]; if(B.arr) P.take(B.arr,B.arr.map((x,i)=>i).filter(i=>bOn(id,i))); });
+  Object.keys(NAMES).forEach(k=>{ if(!(bkeys.includes(k)?P.has("e:"+k):tabOn(k))) delete NAMES[k]; });
+  cur=TABS[0].id; }
+
+$("nav").addEventListener("wheel",e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ $("nav").scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+addEventListener("pagehide",()=>saveLive());
+$("nameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") start(); });
+</script>
+</body>
+</html>
