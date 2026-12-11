@@ -271,6 +271,15 @@ const BOOK_135_3 = [
   {q:"I'm tired because I ___ just finished a marathon.",o:["have","did","was"],a:0}
 ];
 
+const BOOK_204 = `1. I think having an exciting {plot} is important.<br>
+2. You need a {hero} that you like.<br>
+3. I like a happy {ending}, too.<br>
+4. My grandmother told me {fairytales|fairy tales}.<br>
+5. It's the same with {TV shows} and films.<br>
+6. Everything depends on the {storyteller}.<br>
+7. I love the actors' {performances}.<br>
+8. They bring the {characters} to life.`;
+
 const PROMPTS = [
   "💼 A career move I made",
   "✈️ The best trip I've ever taken",
@@ -536,6 +545,12 @@ function bkOn(k){ return !window.MIRAE_PICK || MIRAE_PICK.has("e:"+k); }
 function rBook(){
   card(`<h2>📘 Coursebook check</h2>
   <p class="muted">Practice based on your coursebook pages (2B, 3.5, 4.2, Grammar Bank) — do it here and check yourself.</p>
+  ${bkOn("book204")?`<div class="sub">🎧 Listening 2.04 · What makes a good story?</div>
+  <p class="muted">A. Listen to three people talking about what makes a good story. Which ideas do they mention? Make notes. B. Listen again and complete the sentences with the words in the box.</p>
+  <iframe title="Audio 2.04" width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnot-bed-skul%2Fspeakout-3e-b1-sb-020-audio-2-04&color=%234b2d7a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>
+  <p class="muted"><a href="https://soundcloud.com/not-bed-skul/speakout-3e-b1-sb-020-audio-2-04" target="_blank" rel="noopener">Open on SoundCloud</a></p>
+  <div class="signals"><span>characters</span><span>ending</span><span>fairytales</span><span>hero</span><span>performances</span><span>plot</span><span>storyteller</span><span>TV shows</span></div>
+  ${gapBlock("book204",BOOK_204)}`:""}
   ${bkOn("book2a")?`<div class="sub">Find the mistake · Choose the best correction</div><div id="hostA"></div>`:""}
   ${bkOn("book2b")?`<div class="sub">Blog text · Past Simple or Present Perfect</div>${gapBlock("book2b",BOOK_2B)}`:""}
   ${bkOn("book135a")?`<div class="sub">Sentences · just / already / yet and Past Simple</div>${gapBlock("book135a",BOOK_135_1)}`:""}
@@ -543,7 +558,7 @@ function rBook(){
   if(bkOn("book2a")) rMcq("book2a","","",BOOK_2A,$("hostA"));
   if(bkOn("book135c")) rMcq("book135c","","",BOOK_135_3,$("hostB"));
 }
-function checkBookDone(){ if(["book2a","book2b","book135a","book135c"].filter(bkOn).every(k=>STATE.res[k])) markDone("book"); }
+function checkBookDone(){ if(["book204","book2a","book2b","book135a","book135c"].filter(bkOn).every(k=>STATE.res[k])) markDone("book"); }
 
 /* ---- Write ---- */
 function rWrite(){
@@ -585,7 +600,7 @@ function storyInput(){
 }
 
 /* ---- Send ---- */
-const NAMES={warm:"Warm-up (sorting)",choose:"Choose",meaning:"Meaning",story:"Story gaps",fix:"Fix it",join:"Join",book2a:"Book · Find the mistake",book2b:"Book · Blog text",book135a:"Book · just/already/yet",book135c:"Book · for/since"};
+const NAMES={book204:"Listening 2.04",warm:"Warm-up (sorting)",choose:"Choose",meaning:"Meaning",story:"Story gaps",fix:"Fix it",join:"Join",book2a:"Book · Find the mistake",book2b:"Book · Blog text",book135a:"Book · just/already/yet",book135c:"Book · for/since"};
 function rSend(){
   const rows=Object.keys(NAMES).map(k=>{ const r=STATE.res[k]; return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?`<b>${r.score} / ${r.total}</b>`:'<span class="muted">not done</span>'}</td></tr>`; }).join("");
   const s=storyStats(STATE.story||"");
@@ -607,7 +622,7 @@ function buildReport(){
   return t;
 }
 /* отчёт по одному заданию — кнопка «Send this task» под каждой вкладкой */
-const TASK_KEYS={book:["book2a","book2b","book135a","book135c"]};
+const TASK_KEYS={book:["book204","book2a","book2b","book135a","book135c"]};
 function buildTaskReport(id){
   const tab=TABS.find(t=>t.id===id), title=tab?tab.t.replace(/^\S+ · /,""):id;
   let t=`📒 <b>Present Perfect vs Past Simple B1 · ${esc(title)}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`;
@@ -651,9 +666,9 @@ const BLOCKS={
   join:{g:"7 · Join",arr:JOIN,name:(x,i)=>(i+1)+". "+cut(x.a,45)+" ("+x.w+")"}
 };
 Object.keys(BLOCKS).forEach(id=>{ const B=BLOCKS[id]; if(B.arr) B.n=B.arr.length; });
-const bkeys=["book2a","book2b","book135a","book135c"];
+const bkeys=["book204","book2a","book2b","book135a","book135c"];
 /* задания в порядке вкладок урока: Warm-up, Learn, Choose, Meaning, Story gaps, Fix it, Join, Coursebook, Your story */
-const BOOKP={g:"📘 Coursebook",t:[{k:"e:book2a",n:"Find the mistake · Choose the best correction"},{k:"e:book2b",n:"Blog text · Past Simple or Present Perfect"},{k:"e:book135a",n:"Sentences · just / already / yet and Past Simple"},{k:"e:book135c",n:"for / since and tense · Choose A, B or C"}]};
+const BOOKP={g:"📘 Coursebook",t:[{k:"e:book204",n:"Listening 2.04 · What makes a good story? (complete the sentences)"},{k:"e:book2a",n:"Find the mistake · Choose the best correction"},{k:"e:book2b",n:"Blog text · Past Simple or Present Perfect"},{k:"e:book135a",n:"Sentences · just / already / yet and Past Simple"},{k:"e:book135c",n:"for / since and tense · Choose A, B or C"}]};
 window.MIRAE_PARTS=TABS.filter(x=>x.id!=="send").map(x=>{
   if(x.id==="book") return BOOKP;
   const B=BLOCKS[x.id];
