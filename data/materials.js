@@ -108,6 +108,14 @@ window.MATERIALS=[
   "level": "B1"
  },
  {
+  "id": "en-present-perfect-past-simple",
+  "section": "english",
+  "kind": "lesson",
+  "title": "Present Perfect vs Past Simple · от схемы до рассказа",
+  "path": "materials/english/en-present-perfect-past-simple/",
+  "level": "B1"
+ },
+ {
   "id": "en-my-home-vocab",
   "section": "english",
   "kind": "lesson",
