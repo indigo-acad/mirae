@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 4–5 · Lesson 10 · People’s lives: Language · MIRAÉ</title>
+<meta name="theme-color" content="#0B1535">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161a2b;--muted:#636a80;--line:#e6e8f0;--ok:#18935a;--okbg:#e6f7ee;--bad:#d23f3f;--badbg:#fdecec;--indigo:#0B1535;--indigo2:#1E2A56;--gold:#D4AF7C;--ivory:#F8F7F2;--silver:#C0C6D4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,var(--indigo),var(--indigo2));background-attachment:fixed;color:var(--ink);line-height:1.55;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.hero{background:url(../../../img/scene-en.svg) bottom/100% 110px no-repeat;margin:0 -14px 10px;padding:40px 18px 120px;color:#fff}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(212,175,124,.5);color:var(--gold);padding:3px 10px;border-radius:99px}
+.hero h1{margin:8px 0 4px;font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--gold);font-size:clamp(34px,8vw,50px);line-height:1.1}
+.hero p,.who{margin:0;color:var(--silver)}.who{font-size:14px;margin-top:8px}
+.card{background:var(--ivory);color:#1a2040;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 14px #0003}
+.card h2{margin:0 0 6px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:29px;color:var(--indigo);line-height:1.15}
+.muted{color:var(--muted);font-size:14.5px}
+button{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#eceef4;color:var(--ink);margin:4px 4px 4px 0}
+button:active{transform:scale(.97)}button.primary{background:var(--indigo);color:var(--gold)}button.sm{font-size:14px;padding:6px 12px}button:disabled{opacity:.45}
+input[type=text],textarea,select{font:inherit;padding:8px 10px;border:1.5px solid #cdd1dc;border-radius:11px;background:#fff;max-width:100%}
+textarea{width:100%;margin-top:6px}input.gap{width:150px;text-align:center;padding:3px 8px}select{padding:4px 6px;font-size:15.5px}
+input.ok,select.ok{border-color:var(--ok)!important;background:var(--okbg)!important}input.bad,select.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.ch button{margin:0;padding:5px 11px;background:#fff;border:1.5px solid #ddd8c6;font-size:15px}
+.ch button.on{background:var(--indigo);color:var(--gold)}.ch.ok button.on{background:var(--okbg);color:var(--ink);outline:2px solid var(--ok)}.ch.bad button.on{background:var(--badbg);color:var(--ink);outline:2px solid var(--bad)}.ch .right{outline:2px solid var(--ok)}
+.fix{color:var(--ok);font-weight:700;font-size:14px;margin-left:6px}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;padding:8px 0;z-index:5;scrollbar-width:none;backdrop-filter:blur(6px)}nav::-webkit-scrollbar{display:none}
+nav button{margin:0;font-size:14.5px;white-space:nowrap;background:transparent;color:var(--gold);border:1px solid rgba(212,175,124,.45);border-radius:99px}
+nav button.active{background:var(--gold);color:var(--indigo)}nav .done:after{content:" ✓";color:#8fe0b0}nav button.active.done:after{color:var(--indigo)}
+.bar{height:7px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden;margin:2px 0 4px}.bar div{height:100%;background:var(--gold);width:0;transition:width .4s}
+.hidden{display:none!important}
+.tip{background:var(--okbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}.warn{background:var(--badbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.step{display:inline-block;background:var(--indigo);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.q{padding:10px 0;border-bottom:1px dashed var(--line);line-height:2.1}
+.n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--indigo);color:var(--gold);font-size:13px;font-weight:700;margin-right:6px;padding:0 4px}
+.score,.feedback{font-weight:700;margin-top:8px}.actions{margin-top:12px}
+.pill{display:inline-block;background:#efe9da;border-radius:99px;padding:2px 10px;font-size:14px;margin:2px}
+.story{background:#fffdf6;border:1px solid #eee5c7;border-radius:14px;padding:14px 16px;font-family:Georgia,serif;font-size:17px;line-height:1.75}.story h4{margin:0 0 8px;text-align:center;font-size:20px}.story p{margin:6px 0}
+.hl{background:#fff3a8;padding:0 2px;border-radius:3px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:8px 0}.words>div{background:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.words button{margin:0;padding:6px 9px;background:#f0ece0;flex:none}.emo{font-size:26px}
+.sub{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px}
+.player{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.player audio{width:100%}
+table.res{width:100%;border-collapse:collapse}table.res td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.sendstat{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0B1535;color:#D4AF7C;border-radius:999px;padding:6px 14px;font:600 13px system-ui;opacity:0;transition:opacity .4s;pointer-events:none}.sendstat.on{opacity:.93}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
+<div class="wrap"><div id="sendStat" class="sendstat"></div>
+<div class="hero">
+  <span class="tag">IELTS · Band 4–5 · Lesson 10</span>
+  <h1>Language · Spelling · Review</h1>
+  <p>People’s lives · Vocabulary, spelling, Reviews Unit 1 and 2</p>
+  <div class="who hidden" id="whoLine"></div>
+</div>
+<div id="login" class="card">
+  <h2>👋 Hi! What's your name?</h2>
+  <p class="muted">Напишите имя — результаты увидит преподаватель.</p>
+  <input type="text" id="nameInput" placeholder="Your name">
+  <div class="actions"><button class="primary" onclick="start()">Start →</button></div>
+</div>
+<div id="app" class="hidden"><div class="bar"><div id="pbar"></div></div><nav id="nav"></nav><div id="pane"></div></div>
+</div>
+<script>
+const TG_TOKEN="9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU",TG_CHAT_ID="347625701";
+const KEY="ielts45_l10_lang_v1",TITLE="IELTS 4–5 · Lesson 10 · People’s lives: Language";
+const $=id=>document.getElementById(id);
+let STATE={name:"",res:{}},liveTm=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(STATE))}catch(e){}if(window.MIRAE&&STATE.name){clearTimeout(liveTm);liveTm=setTimeout(saveLive,2500)}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.name)STATE=Object.assign(STATE,s)}catch(e){}}
+function saveLive(){if(!window.MIRAE||!STATE.name)return;MIRAE.live(plain(rep(ALL_EX())));const st=$("sendStat");st.textContent="✓ Результаты сохраняются, преподаватель их видит";st.className="sendstat on";setTimeout(()=>st.className="sendstat",4000)}
+function plain(t){return t.replace(/<\/?b>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function norm(s){s=" "+String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"—–-]/g," ")+" ";s=s.replace(/n't /g," not ").replace(/ can not /g," cannot ");return s.replace(/\s+/g," ").trim()}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ===== CONTENT ===== */
+
+const NAMES={vw1:"Word parts: match 1–5",vw2:"Word forms: complete 1–10",vw3:"Word forms 2: complete 1–8",kv:"Key vocabulary: Paul Theroux",sp1:"-ed spelling: 4 rules",sp2:"-ed spelling: complete 1–8",sp3:"Spelling: write the past simple",sp4:"Spelling: which is correct?",pr:"Pronunciation: /t/ /ɪd/ /d/",kg:"Key grammar: infinitive → past",r1v:"Unit 1 · vocabulary: complete",r1m:"Unit 1 · match the phrases",cw2:"Unit 1 · crossword",r1g:"Unit 1 · grammar: present simple / continuous",r2v:"Unit 2 · vocabulary: able / can / how / know / learn",r2m:"Unit 2 · match words and definitions",r2g:"Unit 2 · grammar: past simple",r2c:"Unit 2 · also / and / but / however"};
+const VW1=["<b>ant, ist</b> and <b>er</b> are often used at the end of a word… {*c|a|b|d|e}","<b>un</b> is often used at the beginning of a word… {*e|a|b|c|d}","<b>able</b> and <b>ic</b> are often used at the end of a word… {*b|a|c|d|e}","<b>re</b> is often used at the beginning of a word… {*a|b|c|d|e}","<b>fy</b> is often used at the end of a word… {*d|a|b|c|e}"];
+const VW2=["My essay on famous explorers was so bad that I had to {=rewrite} it. <span class=\"muted\">(write)</span>","When you arrive at the hotel, the {=receptionist} will give you your key and tell you which room you’re in. <span class=\"muted\">(receive)</span>","Sylvia Earle thinks that the amount of fish we are catching at sea is {=unacceptable}. <span class=\"muted\">(accept)</span>","There were over 300 {=runners} in the race. <span class=\"muted\">(run)</span>","In my opinion, travelling with friends is {=preferable} to travelling on your own. <span class=\"muted\">(prefer)</span>","Can you {=identify} the famous explorer in this picture? I think I recognise him, but I’m not sure. <span class=\"muted\">(identity)</span>","Unfortunately, there’s a lot of {=uncertainty} about her future with the company, and she may lose her job. <span class=\"muted\">(certainty)</span>","This restaurant is not expensive. The food is good and {=affordable}. <span class=\"muted\">(afford)</span>","She was very {=apologetic} about missing the meeting and said sorry to everyone. <span class=\"muted\">(apology)</span>","We need a good {=accountant} to take care of our business finances. <span class=\"muted\">(account)</span>"];
+const VW3=["Unfortunately, the computer I tried to order on the Internet was {=unavailable}. <span class=\"muted\">(available)</span>","He gave me a horrible look. He absolutely {=terrified} me. <span class=\"muted\">(terror)</span>","A sportsman or sportswoman needs a good {=trainer} to help them succeed. <span class=\"muted\">(train)</span>","I can’t see you tonight, so can we {=rearrange} our meeting for another time? <span class=\"muted\">(arrange)</span>","The audience applauded as the world-famous {=pianist} walked onto the stage. <span class=\"muted\">(piano)</span>","I can’t eat seafood because I’m {=allergic} to it. <span class=\"muted\">(allergy)</span>","There were almost 100 {=applicants} for the job. <span class=\"muted\">(apply)</span>","<i>Dog, man, flower</i> and <i>book</i> are examples of {=countable} nouns. <i>Rice, water, air</i> and <i>earth</i> are {=uncountable}. <span class=\"muted\">(count)</span>"];
+const KV=["<b>1</b> Many people <u>regard</u> Paul Theroux as one of the world’s best travel writers. <i>The Happy Isles of Oceania</i>, one of his classic travel books, is an <b>2</b> {account} of a long <b>3</b> {voyage} around the islands of the South Pacific. The book <b>4</b> {combines} stories about the people he meets with a <b>5</b> {commentary} on how he feels from day to day.","This is important, because he made the trip at a time in his life when he had a lot of personal problems. He wanted to <b>6</b> {prove} to himself that he could get on with life, even when things were going badly. At first, he found the trip difficult because he missed his family and friends. However, on each of the islands he visited, he stayed with a local <b>7</b> {community}, and the people he met made him realise that life could be good, even under difficult circumstances. He <b>8</b> {eventually} returned home a happier person."];
+const SP1=["<b>admit</b> → rule {1|2|3|*4} → {=admitted}","<b>appear</b> → rule {1|*2|3|4} → {=appeared}","<b>carry</b> → rule {1|2|*3|4} → {=carried}","<b>combine</b> → rule {*1|2|3|4} → {=combined}","<b>end</b> → rule {1|*2|3|4} → {=ended}","<b>memorise</b> → rule {*1|2|3|4} → {=memorised}","<b>miss</b> → rule {1|*2|3|4} → {=missed}","<b>plan</b> → rule {1|2|3|*4} → {=planned}","<b>play</b> → rule {1|*2|3|4} → {=played}","<b>prefer</b> → rule {1|2|3|*4} → {=preferred}","<b>prove</b> → rule {*1|2|3|4} → {=proved}","<b>save</b> → rule {*1|2|3|4} → {=saved}","<b>stop</b> → rule {1|2|3|*4} → {=stopped}","<b>study</b> → rule {1|2|*3|4} → {=studied}"];
+const SP2=["I {=tried} <span class=\"muted\">(try)</span> Japanese food for the first time last night.","When she was eight, she {=decided} <span class=\"muted\">(decide)</span> she wanted to become a doctor.","When I was growing up, I {=lived} <span class=\"muted\">(live)</span> with my grandparents.","We {=visited} <span class=\"muted\">(visit)</span> all the sights during our trip to New York.","They met in 2003 and {=married} <span class=\"muted\">(marry)</span> two years later.","As soon as she {=arrived} <span class=\"muted\">(arrive)</span>, everyone left.","Our friends only had a small house, so we {=stayed} <span class=\"muted\">(stay)</span> in a hotel.","His strange behaviour really {=worried} <span class=\"muted\">(worry)</span> everyone."];
+const SP3=["admit → {=admitted}","appear → {=appeared}","carry → {=carried}","end → {=ended}","open → {=opened}","play → {=played}","save → {=saved}","stop → {=stopped}"];
+const SP4=["{occured|*occurred}","{*remembered|rememberred}","{prefered|*preferred}","{*dropped|droped}","{*developed|developped}","{happenned|*happened}","{staied|*stayed}","{*studied|studed}","{*destroyed|destroied}","{*remained|remainded}"];
+const sy=w=>` <button class="sm" onclick="say('${w}')">🔊</button>`;
+const PR=["asked","appeared","ended","enjoyed","finished","hoped","improved","invented","liked","looked","needed","occurred","played","remembered","started","wanted","watched","wished"];
+const PRA={asked:"t",appeared:"d",ended:"id",enjoyed:"d",finished:"t",hoped:"t",improved:"d",invented:"id",liked:"t",looked:"t",needed:"id",occurred:"d",played:"d",remembered:"d",started:"id",wanted:"id",watched:"t",wished:"t"};
+const PRI=PR.map(w=>`<b>${w}</b>${sy(w)} {${PRA[w]==="t"?"*":""}/t/|${PRA[w]==="id"?"*":""}/ɪd/|${PRA[w]==="d"?"*":""}/d/}`);
+const KG=["be → {=was|were}","spend → {=spent}","look → {=looked}","play → {=played}","start → {=started}","make → {=made}","enjoy → {=enjoyed}","go → {=went}","watch → {=watched}","do → {=did}","like → {=liked}","explain → {=explained}","learn → {=learned|learnt}","miss → {=missed}"];
+const R1V=["Feodor is keen on climbing and he would love to live in the {mountains}.","Khaled lives in the {city centre}, just near the main square and next to the central station.","Leila takes a bus to get to college from her home on the {outskirts} of the city.","Hua was born and brought up in the {country}, surrounded by fields and farms.","I don’t really live in the city; I live in a village nearby, so I suppose I live in the {suburbs}.","Piau’s father was a fisherman, so he has always lived by the {sea}."];
+const R1VB=["city centre","country","mountains","outskirts","sea","suburbs"];
+const M1=["Everyone is in a rush.","The local population is very welcoming.","The pavements are full of people.","There are plenty of interesting places to visit.","A quiet way of life.","There are wonderful views from the hotel.","The underground will take you rapidly where you want to go.","Is known for"];
+const R1M=["crowded streets = {The pavements are full of people.}","fast public transport = {The underground will take you rapidly where you want to go.}","friendly inhabitants = {The local population is very welcoming.}","lots to do = {There are plenty of interesting places to visit.}","people in a hurry = {Everyone is in a rush.}","spectacular scenery = {There are wonderful views from the hotel.}","has a reputation for = {Is known for}","a relaxed lifestyle = {A quiet way of life.}"];
+const CW=[{w:"tiny",r:0,c:2,d:"A",n:1,cl:"Students in this city tend to share ___ flats, so their living conditions are very crowded."},{w:"industrial",r:0,c:3,d:"D",n:2,cl:"Fatma comes from a large, ___ city with lots of factories and smoke."},{w:"busy",r:2,c:5,d:"D",n:3,cl:"Neighbours who live by the ___ main road often complain about the traffic noise."},{w:"pretty",r:5,c:0,d:"A",n:4,cl:"It’s such a ___ village that it attracts plenty of tourists."},{w:"quiet",r:7,c:1,d:"A",n:5,cl:"Raul’s house is in a ___ suburb with a low crime rate."},{w:"tall",r:9,c:0,d:"A",n:6,cl:"Chen lives on the 15th floor of a ___ apartment block."}];
+const R1G=["The number of medical students at my university {=is rising|is increasing} <span class=\"muted\">(rise)</span>. <span class=\"muted\">← example: is rising</span>","Sayed {=enjoys} <span class=\"muted\">(enjoy)</span> playing football when he {=has} <span class=\"muted\">(have)</span> time.","Walid {=lives} <span class=\"muted\">(live)</span> in Qatar, where he was born, but he {=works} <span class=\"muted\">(work)</span> in Dubai almost every day.","Nowadays, more and more people {=are leaving} <span class=\"muted\">(leave)</span> villages to work in the city.","Katya {=is studying} <span class=\"muted\">(study)</span> English because she {=wants} <span class=\"muted\">(want)</span> to be a flight attendant.","People’s reading habits {=are changing} <span class=\"muted\">(change)</span> because they {=read|are reading} <span class=\"muted\">(read)</span> more on the Internet and fewer books."];
+const R2V=["I {can} swim quite well.","I’d like to be {able} to fly a plane.","I don’t {know} how to cook well.","I want to {learn} to paint.","Once you’ve learned, you never forget {how} to ride a bicycle."];
+const D2=["impossible to see as different or separate","look again very carefully, especially to try to discover something","measure the amount of something","pleased because something happened in the way that they wanted","so strange or unusual that you cannot understand or explain it","someone who plays a violin","too bad to be allowed to continue","very unusually"];
+const R2M=["His friends found his behaviour <i>unacceptable</i>. = {too bad to be allowed to continue}","The examiners were <i>satisfied</i> that he had a good knowledge of the subject. = {pleased because something happened in the way that they wanted}","Scientists decided to <i>re-examine</i> the evidence, as it did not completely match their theory. = {look again very carefully, especially to try to discover something}","The Moon approaches <i>exceptionally</i> close to the Earth every 19 years. = {very unusually}","Although he’s highly intelligent, his behaviour is <i>inexplicable</i>. = {so strange or unusual that you cannot understand or explain it}","The colours were <i>indistinguishable</i> at such a great distance. = {impossible to see as different or separate}","It was impossible to <i>quantify</i> how many people used the new service. = {measure the amount of something}","Paganini was perhaps the best <i>violinist</i> of all time. = {someone who plays a violin}"];
+const R2G=["The town council {=built} <span class=\"muted\">(build)</span> a bridge across the river to the island.","Mahfouz {=wrote} <span class=\"muted\">(write)</span> more than 15 books during his life.","In my country, many people {=stopped} <span class=\"muted\">(stop)</span> smoking when the price of cigarettes {=went} <span class=\"muted\">(go)</span> up.","In this region, most people {=spoke} <span class=\"muted\">(speak)</span> the local language a hundred years ago.","In 2004, the company {=developed} <span class=\"muted\">(develop)</span> a new technique using digital technology.","The change {=happened} <span class=\"muted\">(happen)</span> because more immigrants {=arrived} <span class=\"muted\">(arrive)</span> in the country.","The storm which {=occurred} <span class=\"muted\">(occur)</span> at the end of January {=destroyed} <span class=\"muted\">(destroy)</span> several houses.","The number of students in higher education {=rose} <span class=\"muted\">(rise)</span> until 2003 and then {=fell} <span class=\"muted\">(fall)</span> the following year."];
+const R2C=["The journey was long {and} complicated. <span class=\"muted\">← example</span>","Few students look forward to doing exams, {but} they realise they are necessary.","Many people travel to see new places. They {also} want to experience other cultures.","Marco Polo travelled to Persia {and} then he travelled to China.","Visitors to this region are often surprised that the inhabitants are poor {but} happy.","Working with children can be very challenging. {however}, it can be very satisfying as well."];
+
+
+let TABS=[{id:"vw",t:"1 · 🔤 Word forms",ex:["vw1","vw2","vw3","kv"]},{id:"sp",t:"2 · ✍️ Spelling",ex:["sp1","sp2","sp3","sp4"]},{id:"pr",t:"3 · 🔊 -ed & verbs",ex:["pr","kg"]},{id:"r1",t:"4 · Review Unit 1",ex:["r1v","r1m","cw2","r1g"]},{id:"r2",t:"5 · Review Unit 2",ex:["r2v","r2m","r2g","r2c"]},{id:"send",t:"🚀 Send",ex:[]}];
+
+/* MIRAÉ: каждое упражнение — отдельное задание для домашки */
+window.MIRAE_PARTS=TABS.filter(t=>t.ex.length).map(t=>({g:t.t.replace(/^\S+ · /,""),t:t.ex.map(e=>({k:"e:"+e,n:NAMES[e]}))}));
+const PICK=window.MIRAE_PICK||null;
+if(PICK){PICK.used=true;TABS.forEach(t=>t.ex=t.ex.filter(e=>PICK.has("e:"+e)));TABS=TABS.filter(t=>t.id==="send"||t.ex.length)}
+const show=e=>!PICK||PICK.has("e:"+e);
+const ALL_EX=()=>TABS.reduce((a,t)=>a.concat(t.ex),[]);
+
+/* ===== ENGINE ===== */
+let cur=TABS[0].id;
+function start(){const n=$("nameInput").value.trim();if(!n){$("nameInput").focus();return}
+  if(STATE.name&&STATE.name!==n)STATE={name:n,res:{}};STATE.name=n;save();
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("whoLine").textContent="Student: "+n;$("whoLine").classList.remove("hidden");go(cur)}
+function tabDone(t){return t.ex.length&&t.ex.every(e=>STATE.res[e])}
+function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button id="nb-${t.id}" class="${t.id===cur?"active":""} ${tabDone(t)?"done":""}" onclick="go('${t.id}')">${t.t}</button>`).join("");
+  const all=ALL_EX();$("pbar").style.width=(all.length?Math.round(100*all.filter(e=>STATE.res[e]).length/all.length):0)+"%";
+  const a=$("nb-"+cur);if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
+function go(id){cur=id;renderNav();scrollTo({top:0,behavior:"smooth"});$("pane").innerHTML="";
+  R[id]();
+  const i=TABS.findIndex(t=>t.id===id),T=TABS[i];
+  if(T.ex.length)$("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" onclick="redo('${id}')">🔁 Сделать раздел заново</button></div>`);
+  if(i<TABS.length-1)$("pane").insertAdjacentHTML("beforeend",`<div class="actions" style="text-align:right"><button class="primary" style="background:var(--gold);color:var(--indigo)" onclick="go('${TABS[i+1].id}')">Next: ${TABS[i+1].t.replace(/^\S+ · /,"")} →</button></div>`)}
+function redo(id){if(!confirm("Начать этот раздел заново? Прежние ответы сотрутся."))return;TABS.find(t=>t.id===id).ex.forEach(e=>delete STATE.res[e]);save();go(id)}
+function card(h){$("pane").insertAdjacentHTML("beforeend",`<div class="card">${h}</div>`);return $("pane").lastElementChild}
+function setRes(id,r){STATE.res[id]=r;save();renderNav()}
+const EX={};
+const BTNS=id=>`<div class="actions"><button class="primary" onclick="chk('${id}')">Check</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`;
+/* sels: {answer} — выбор из списка bank; {a~b} — допустимы оба; {A|*B|C} — кнопки, * = верный (без * — проверяет учитель); {=word|alt} — вписать */
+function sels(id,items,host,bank,n0){const g=[];let h="";
+  items.forEach((t,i)=>{h+='<div class="q">'+(n0?`<span class="n">${n0+i}</span>`:"")+t.replace(/\{([^}]+)\}/g,(m,a)=>{const gid=id+"-g"+g.length;
+    if(a[0]=="="){g.push({a:a.slice(1).split("|")});return `<input type="text" class="gap" id="${gid}" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+    if(a.includes("|")){const o=a.split("|"),c=o.find(x=>x[0]=="*"),O=o.map(x=>x.replace(/^\*/,""));g.push({a:c?[c.slice(1)]:null});
+      return `<span class="ch" id="${gid}">${O.map(x=>`<button onclick="pick('${gid}',this)">${x}</button>`).join("")}</span>`}
+    g.push({a:a.split("~")});return `<select id="${gid}"><option value="">…</option>${bank.map(b=>`<option>${b}</option>`).join("")}</select>`})+"</div>"});
+  host.insertAdjacentHTML("beforeend",h+BTNS(id));EX[id]={g}}
+function pick(g,b){const s=$(g);s.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");s.dataset.v=b.textContent}
+const gv=e=>e.tagName=="SPAN"?(e.dataset.v||""):e.value;
+function chk(id){const D=EX[id];let ok=0,n=0;const wrong=[],lines=[];
+  D.g.forEach((x,i)=>{const e=$(id+"-g"+i),val=gv(e),f=e.nextElementSibling;if(f&&f.classList.contains("fix"))f.remove();
+    if(x.a){n++;const good=x.a.some(a=>norm(a)===norm(val));e.classList.remove("ok","bad");e.classList.add(good?"ok":"bad");
+      if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>b.classList.remove("right"));
+      if(good)ok++;else{wrong.push(`${i+1}) "${val||"—"}" (✓ ${x.a[0]})`);
+        if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>{if(norm(b.textContent)===norm(x.a[0]))b.classList.add("right")});
+        else e.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x.a[0])}</span>`)}}
+    else lines.push(`${i+1}) ${val||"—"}`)});
+  $(id+"-score").textContent=n?`Score: ${ok} / ${n}`+(ok===n?" 🔥":" · исправьте красные и нажмите Check ещё раз"):"Saved ✓ — your teacher will check your answers";
+  if(n){const H=(STATE.hist=STATE.hist||{}),a=(H[id]=H[id]||[]),p=a[a.length-1];
+    if(!p||p.s!==ok||p.w.join("|")!==wrong.join("|")){a.push({s:ok,t:n,w:wrong.slice()});if(a.length>12)a.splice(1,1)}}
+  D.done=1;setRes(id,{score:ok,total:n,wrong,lines})}
+/* opn: письменные ответы (обсуждение) — уходят учителю */
+function opn(id,prompts,host){host.insertAdjacentHTML("beforeend",prompts.map((p,i)=>`<div class="q"><span class="n">${i+1}</span>${p}<textarea id="${id}-t${i}" rows="2" placeholder="Write 2–3 sentences…"></textarea></div>`).join("")+
+  `<div class="actions"><button class="primary" onclick="saveOpen('${id}')">Save</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`);EX[id]={n:prompts.length}}
+function saveOpen(id){const lines=[];for(let i=0;i<EX[id].n;i++){const t=$(`${id}-t${i}`).value.trim();lines.push(`${i+1}) ${t||"—"}`)}
+  setRes(id,{score:0,total:0,wrong:[],lines});$(id+"-score").textContent="Saved ✓ — your teacher will read it"}
+const aud=(id,src)=>`<div class="player"><audio id="${id}" controls preload="metadata" src="${src}"></audio><div><button class="sm" onclick="$('${id}').currentTime=Math.max(0,$('${id}').currentTime-5)">⏪ 5 sec</button><button class="sm" onclick="$('${id}').playbackRate=.8">🐢 0.8×</button><button class="sm" onclick="$('${id}').playbackRate=1">1×</button></div><div class="warn hidden" id="${id}E">Аудио пока не загружено (${src}). Попросите преподавателя добавить файл.</div></div>`;
+
+
+
+const hint=h=>`<div class="tip">${h}</div>`;
+const warn=h=>`<div class="warn">${h}</div>`;
+function ex(id,items,title,bank,intro,n0){if(show(id))sels(id,items,card(`<div class="step">${NAMES[id]}</div><h2>${title}</h2>${intro||""}`),bank,n0===undefined?1:n0)}
+const wl=a=>a.map(x=>`<div><button onclick="say('${x[0].replace(/'/g,"\\'")}')">🔊</button><div><b>${x[0]}</b><br><span class="muted">${x[1]}</span></div></div>`).join("");
+const AUDF=(id,src,lab,note)=>`<div class="player"><b>${lab}</b>${note?`<p class="muted" style="margin:2px 0">${note}</p>`:""}<audio id="${id}" controls preload="metadata" src="${src}" onerror="document.getElementById('${id}E').classList.remove('hidden')"></audio><div><button class="sm" onclick="$('${id}').currentTime=Math.max(0,$('${id}').currentTime-5)">⏪ 5 sec</button><button class="sm" onclick="$('${id}').playbackRate=.8">🐢 0.8×</button><button class="sm" onclick="$('${id}').playbackRate=1">1×</button></div><div class="warn hidden" id="${id}E">Аудио пока не загружено (файл <b>${src}</b>). Преподаватель добавит запись — а пока можно сделать остальные задания.</div></div>`;
+function essay(id,prompt,host,min){opn(id,[prompt],host);const ta=$(id+"-t0");ta.rows=14;ta.placeholder="Write your essay here…";const c=document.createElement("div");c.className="muted";c.id=id+"-wc";c.textContent="0 words (minimum "+min+")";ta.insertAdjacentElement("afterend",c);ta.addEventListener("input",()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;c.textContent=n+" words (minimum "+min+")"+(n>=min?" ✓":"")})}
+
+function crossword(){const R=Math.max(...CW.map(x=>x.r+(x.d=="D"?x.w.length-1:0)))+1,C=Math.max(...CW.map(x=>x.c+(x.d=="A"?x.w.length-1:0)))+1,cell={},nm={};
+CW.forEach(x=>{nm[x.r+","+x.c]=x.n;for(let i=0;i<x.w.length;i++)cell[(x.r+(x.d=="D"?i:0))+","+(x.c+(x.d=="A"?i:0))]=x.w[i]});
+let h='<table style="border-collapse:collapse;margin:8px auto">';for(let r=0;r<R;r++){h+="<tr>";for(let c=0;c<C;c++){const k=r+","+c;h+=cell[k]?`<td style="border:1.5px solid #8a8fa6;background:#fff;width:34px;height:34px;padding:0;position:relative">${nm[k]?`<span style="position:absolute;left:2px;top:0;font-size:10px;color:#636a80">${nm[k]}</span>`:""}<input id="cw-${k.replace(",","_")}" maxlength="1" autocomplete="off" autocapitalize="off" style="width:100%;height:100%;border:0;text-align:center;font:600 18px Inter,sans-serif;text-transform:uppercase;background:transparent;padding:6px 0 0"></td>`:`<td style="width:34px;height:34px"></td>`}h+="</tr>"}
+h+="</table>";const cl=d=>CW.filter(x=>x.d==d).sort((a,b)=>a.n-b.n).map(x=>`<div><b>${x.n}.</b> ${x.cl}</div>`).join("");
+const cd=card(`<div class="step">${NAMES.cw2}</div><h2>Crossword</h2>${h}<div class="sub">Across</div>${cl("A")}<div class="sub">Down</div>${cl("D")}<div class="actions"><button class="primary" onclick="chkCw()">Check</button><button class="sm" onclick="sendResults(['cw2'],this)">📩 Send to teacher</button></div><div class="score" id="cw2-score"></div><div class="feedback" id="cw2-fb"></div>`);
+cd.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{i.value=i.value.slice(-1)}))}
+function chkCw(){let ok=0,n=0;const wrong=[];CW.forEach(x=>{let got="";for(let i=0;i<x.w.length;i++){const k=(x.r+(x.d=="D"?i:0))+"_"+(x.c+(x.d=="A"?i:0));got+=($("cw-"+k).value||"").toLowerCase()}
+n++;const g=got===x.w;if(g)ok++;else wrong.push(`${x.n} ${x.d=="A"?"across":"down"}: "${got.replace(/ /g,"")||"—"}" (✓ ${x.w})`);
+for(let i=0;i<x.w.length;i++){const e=$("cw-"+(x.r+(x.d=="D"?i:0))+"_"+(x.c+(x.d=="A"?i:0)));e.style.background=e.value.toLowerCase()===x.w[i]?"#e6f7ee":"#fdecec"}});
+$("cw2-score").textContent=`Score: ${ok} / ${n}`+(ok===n?" 🔥":" · исправьте красные и нажмите Check ещё раз");
+const H=(STATE.hist=STATE.hist||{}),a=(H.cw2=H.cw2||[]),p=a[a.length-1];if(!p||p.s!==ok||p.w.join("|")!==wrong.join("|"))a.push({s:ok,t:n,w:wrong.slice()});setRes("cw2",{score:ok,total:n,wrong,lines:[]})}
+
+
+function rVw(){
+ card(`<div class="step">Workbook p.15 · Vocabulary</div><h2>Working out the meanings of words</h2>${hint("У слов есть части: <b>приставка</b> (в начале) и <b>окончание</b> (в конце). Они меняют смысл слова. Например: <i>write → <b>re</b>write</i> (написать снова), <i>accept → <b>un</b>acceptable</i> (неприемлемый).")}`);
+ ex("vw1",VW1,"Match the first part of each sentence with the second part (a–e)",null,hint("<b>a</b> to indicate that something must be done again · <b>b</b> to change a verb or noun into an adjective · <b>c</b> to indicate a person, especially a person with a particular job · <b>d</b> to change a noun or adjective into a verb · <b>e</b> to make a word negative"));
+ ex("vw2",VW2,"Complete these sentences with the correct form of the words in the box",null,hint("Слова в рамке: <b>accept · account · afford · apology · certainty · prefer · run · write · receive · identity</b>. В скобках — слово, от которого нужно образовать новое (первое слово уже сделано как пример)."));
+ ex("vw3",VW3,"Complete these sentences with the correct form of the word in brackets (use the rules in Exercise 1)",null,hint("Подумайте: нужна приставка (un-, re-), окончание (-ist, -er, -ic, -ify) или другая форма слова?"));
+ card(`<div class="step">Key vocabulary</div><h2>Paul Theroux</h2>`);
+ ex("kv",KV,"Complete the passage with words and phrases from the box",["account","combines","commentary","community","eventually","prove","regard","voyage"],hint("Слова в рамке: <b>account · combines · commentary · community · eventually · prove · regard · voyage</b>. Первое слово (<u>regard</u>) уже вставлено."),0)}
+function rSp(){
+ card(`<div class="step">Spelling · Changes when adding -ed</div><h2>4 rules</h2><div class="story"><p><b>Rule 1</b> · слово уже заканчивается на <b>-e</b> → добавьте только <b>-d</b>: <i>move → moved</i><br><b>Rule 2</b> · обычное слово → добавьте <b>-ed</b>: <i>play → played</i><br><b>Rule 3</b> · согласная + <b>y</b> → <b>y</b> меняем на <b>i</b> и добавляем <b>-ed</b>: <i>carry → carried</i><br><b>Rule 4</b> · короткое слово (согласная–гласная–согласная) или ударение на конце → <b>удваиваем последнюю букву</b> + <b>-ed</b>: <i>stop → stopped</i></p></div>${hint("Обратите внимание: <i>play → played</i> (а не <i>plaied</i>), потому что перед <b>y</b> стоит <u>гласная</u> (a). А в <i>carry</i> перед y — согласная (r), поэтому <i>carried</i>.")}`);
+ ex("sp1",SP1,"How do you spell the past simple forms of these regular verbs?",null,hint("Выберите номер правила (1–4) и впишите форму прошедшего времени. Пример уже сделан: <b>move → moved</b> (rule 1)."));
+ ex("sp2",SP2,"The words in brackets each follow one of the rules. Write them in the past simple",null,hint("Правило 3 — <i>try, marry, study, worry</i>; правило 1 — слово на -e; остальные — просто -ed."));
+ ex("sp3",SP3,"Write these verbs in the past simple (adding –ed and a double letter where necessary)");
+ ex("sp4",SP4,"IELTS candidates often make mistakes with these words. Which word in each pair is spelled correctly?",null,hint("Это самые частые ошибки на экзамене. Запомните: <i>occurred, preferred</i> (удвоение), <i>dropped, happened, developed</i> (<b>не</b> удваиваем), <i>stayed, destroyed</i> (y после гласной не меняется)."))}
+function rPr(){
+ card(`<div class="step">Pronunciation · Verbs + -ed</div><h2>Three sounds of -ed</h2><div class="story"><p><b>/t/</b> — после глухих звуков (p, k, f, s, sh, ch): <i>looked, finished, watched</i><br><b>/ɪd/</b> — после <b>t</b> и <b>d</b>: <i>wanted, needed</i> (добавляется целый слог!)<br><b>/d/</b> — после остальных (гласных и звонких): <i>played, enjoyed</i></p></div>${hint("Нажимайте 🔊, слушайте и выбирайте звук. Помните: <b>-ed</b> произносится по-разному, но пишется всегда одинаково.")}`);
+ ex("pr",PRI,"Put the verbs into the correct column");
+ card(`<div class="step">Key grammar · Past simple</div><h2>Infinitive → past</h2>${hint("Правильные глаголы + <b>-ed</b>. Неправильные нужно знать наизусть: <i>go → went, do → did, make → made, spend → spent</i>.")}`);
+ ex("kg",KG,"Write the past simple form")}
+function rR1(){
+ card(`<div class="step">Review · Unit 1</div><h2>Vocabulary and grammar review</h2>${hint("Повторение темы Unit 1 «Great places to be».")}`);
+ ex("r1v",R1V,"Complete the sentences with words and phrases from the box",R1VB,hint("<b>city centre · country · mountains · outskirts · sea · suburbs</b>"));
+ ex("r1m",R1M,"Match the phrases on the left (1–8) with phrases on the right (a–h) which express similar ideas",M1,hint("Выберите фразу с похожим смыслом."));
+ if(show("cw2"))crossword();
+ ex("r1g",R1G,"Complete these sentences with the correct form of the verb in brackets: present simple or present continuous",null,hint("<b>Present simple</b> — привычки и факты (<i>works every day</i>). <b>Present continuous</b> — сейчас или временно (<i>is studying now</i>, <i>nowadays more and more people are leaving</i>)."))}
+function rR2(){
+ card(`<div class="step">Review · Unit 2</div><h2>Vocabulary and grammar review</h2>${hint("Повторение темы Unit 2 «People’s lives».")}`);
+ ex("r2v",R2V,"Complete the sentences with the words in the box",["able","can","how","know","learn"],hint("<b>able · can · how · know · learn</b>. Помните: <i>can + глагол</i>, <i>be able to + глагол</i>, <i>know how to + глагол</i>, <i>learn to + глагол</i>."));
+ ex("r2m",R2M,"Match the words in italics in sentences 1–8 with their definitions",D2,hint("Определения a–h — в выпадающем списке."));
+ ex("r2g",R2G,"Complete these sentences with the past simple of the verbs in brackets",null,hint("Неправильные: <i>write → wrote, go → went, speak → spoke, rise → rose, fall → fell</i>."));
+ ex("r2c",R2C,"Complete these sentences with also, and, but or however",["also","and","but","however"],hint("<b>and</b> — добавляет · <b>but</b> — противопоставляет (внутри предложения) · <b>also</b> — тоже · <b>However,</b> — «однако» в начале нового предложения."))}
+const R={vw:rVw,sp:rSp,pr:rPr,r1:rR1,r2:rR2,send:rSend};
+
+function rSend(){
+  const rows=ALL_EX().map(k=>{const r=STATE.res[k];return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?(r.total?`<b>${r.score} / ${r.total}</b>`:"✍️ saved"):'<span class="muted">not done</span>'}</td></tr>`}).join("");
+  card(`<h2>🚀 Send to your teacher</h2><table class="res">${rows}</table>
+  <div class="actions"><button class="primary" onclick="sendResults(null,this)">Send all results 📩</button><button class="sm" onclick="if(confirm('Start again from zero?')){STATE={name:STATE.name,res:{},hist:STATE.hist};save();go(TABS[0].id)}">Reset</button></div><div class="feedback" id="sendFb"></div>`);
+}
+function rep(ids){let t=`🏖 <b>${TITLE}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`,tot=0,max=0,fin=0;
+  ids.forEach(k=>{const r=STATE.res[k];if(!r){t+=`\n▫️ ${NAMES[k]}: —`;return}
+    if(r.total){const H=(STATE.hist||{})[k]||[],a=H[0]||{s:r.score,t:r.total,w:r.wrong},z=H[H.length-1]||a;
+      tot+=a.s;fin+=z.s;max+=a.t;
+      t+=`\n${z.s===z.t?"✅":"🔸"} <b>${NAMES[k]}: ${z.s}/${z.t}</b>`+(H.length>1?` · с 1-й попытки ${a.s}/${a.t} · попыток: ${H.length}`:"");
+      const bad=H.filter(h=>h.w.length);
+      (bad.length?bad:[a]).filter(h=>h.w.length).slice(0,5).forEach(h=>{if(H.length>1)t+=`\n   ✗ попытка ${H.indexOf(h)+1} (${h.s}/${h.t}):`;h.w.forEach(w=>t+=`\n   • ${esc(w)}`)});
+      if(bad.length>5)t+=`\n   … ещё ошибочных попыток: ${bad.length-5}`}
+    else t+=`\n✍️ <b>${NAMES[k]}</b> (проверить вручную)`;
+    (r.lines||[]).forEach(w=>t+=`\n   ${esc(w)}`)});
+  if(max)t+=`\n\n<b>Total с 1-й попытки: ${tot}/${max}</b>`+(fin!==tot?` · после исправлений: ${fin}/${max}`:"");return t}
+function chunks(text){const out=[];let c="";text.split("\n").forEach(l=>{if((c+"\n"+l).length>3800){out.push(c);c=l}else c=c?c+"\n"+l:l});if(c)out.push(c);return out}
+async function sendResults(ids,btn){const all=!ids;ids=ids||ALL_EX();const fb=$(all?"sendFb":ids[0]+"-fb"),text=rep(ids);
+  if(btn)btn.disabled=true;fb.textContent="Sending…";
+  try{for(const part of chunks(text)){const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})});const j=await r.json();if(!j.ok)throw new Error(j.description)}
+    fb.textContent="✅ Sent! Well done!"}
+  catch(e){fb.innerHTML="Couldn't send ("+esc(e.message)+"). Copy the text and send it to your teacher:<textarea readonly style='min-height:150px'>"+esc(plain(text))+"</textarea>"}
+  if(btn)btn.disabled=false}
+
+load();if(STATE.name)$("nameInput").value=STATE.name;
+$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+if(window.MIRAE&&MIRAE.user){$("nameInput").value=MIRAE.user;start()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearTimeout(liveTm);saveLive()}});
+addEventListener("pagehide",()=>saveLive());
+</script>
+</body>
+</html>
