@@ -193,6 +193,8 @@ const TABS = [
   {id:"join",  t:"7 · Join"},
   {id:"book",  t:"📘 Practice"},
   {id:"tb",    t:"📚 Учебник"},
+  {id:"more",  t:"🧪 More practice"},
+  {id:"plan",  t:"👩‍🏫 Lesson plan"},
   {id:"write", t:"✍️ Your story"},
   {id:"send",  t:"🚀 Send"}
 ];
@@ -362,6 +364,58 @@ const TB = [
  {q:"5C-10. It's not enough to read your story twice when checking it.",o:["True","False"],a:0}]}
 ];
 
+/* 🧪 More practice: все дополнительные упражнения урока */
+const MP = [
+{k:"mp_1",src:"Perfect как схема",t:"mcq",ins:"Present Perfect or Past Perfect?",x:[
+ {q:"She has left the office.",o:["Present Perfect","Past Perfect"],a:0},
+ {q:"When I called, she had left the office.",o:["Present Perfect","Past Perfect"],a:1},
+ {q:"We've signed the contract.",o:["Present Perfect","Past Perfect"],a:0},
+ {q:"The train had gone when we reached the station.",o:["Present Perfect","Past Perfect"],a:1}]},
+{k:"mp_2",src:"Past Simple или Present Perfect",t:"mcq",ins:"Choose the correct form.",x:[
+ {q:"I ___ my passport, so I can't travel.",o:["lost","have lost"],a:1},
+ {q:"We ___ to Madrid in 2020.",o:["moved","have moved"],a:0},
+ {q:"She ___ ten kilometres yesterday.",o:["ran","has run"],a:0},
+ {q:"___ the new exhibition last Sunday?",o:["Did you see","Have you seen"],a:0},
+ {q:"I've never ___ to Japan.",o:["been","went"],a:0},
+ {q:"He ___ three novels so far.",o:["wrote","has written"],a:1},
+ {q:"When ___ your business?",o:["did you start","have you started"],a:0},
+ {q:"They've known each other ___ university.",o:["since","for"],a:0}]},
+{k:"mp_3",src:"just / already / yet в предложении",t:"gap",ins:"Add the word in the correct place. Write the whole sentence.",x:`1 I haven't answered his email. (yet)<br>{I haven't answered his email yet.}<br>2 She has booked the hotel, so don't worry. (already)<br>{She has already booked the hotel, so don't worry.}<br>3 They have arrived at the airport. (just)<br>{They have just arrived at the airport.}<br>4 Have you finished the report? (yet)<br>{Have you finished the report yet?}<br>5 We've seen that film, so let's choose another one. (already)<br>{We've already seen that film, so let's choose another one.}<br>6 He hasn't called me back. (yet)<br>{He hasn't called me back yet.}`},
+{k:"mp_4",src:"for или since",t:"mcq",ins:"Choose for or since (or have).",x:[
+ {q:"I've worked in this team ___ 2021.",o:["for","since"],a:1},
+ {q:"She has lived in Prague ___ six years.",o:["for","since"],a:0},
+ {q:"We haven't spoken ___ Monday.",o:["for","since"],a:1},
+ {q:"He has been a manager ___ a long time.",o:["for","since"],a:0},
+ {q:"They've had the same car ___ they got married.",o:["for","since"],a:1},
+ {q:"How long ___ you known your landlord?",o:["have","did"],a:0}]},
+{k:"mp_5",src:"Форма глагола",t:"gap",ins:"Put the verbs in brackets in the correct form.",x:`1 I {have never tried|'ve never tried} (never/try) sushi, but I'd like to.<br>2 My manager {joined} (join) the company in 2018.<br>3 {Have you ever worked} (you/ever/work) abroad?<br>4 She {has just finished|'s just finished} (just/finish) her presentation.<br>5 We {haven't seen|have not seen} (not/see) each other since the conference.<br>6 He {moved} (move) to Lisbon last year and {has lived|'s lived} (live) there ever since.`},
+{k:"mp_6",src:"Исправь ошибку",t:"gap",ins:"Correct the mistake. Write the correct sentence.",x:`1 I have visited Rome last summer.<br>{I visited Rome last summer.}<br>2 When have you bought this car?<br>{When did you buy this car?}<br>3 How long do you live here?<br>{How long have you lived here?}<br>4 She works here since 2019.<br>{She has worked here since 2019.}<br>5 Did you ever try Georgian food?<br>{Have you ever tried Georgian food?}<br>6 We didn't finish the project yet.<br>{We haven't finished the project yet.}`},
+{k:"mp_7",src:"Нарратив: Present Perfect + Past Simple",t:"gap",ins:"Put the verbs in the Past Simple or Present Perfect.",x:`I {have worked|'ve worked} (work) in sales for eight years. I {started} (start) at a small firm in Kyiv in 2016. In 2019 I {got} (get) a job in Warsaw, and I {have been|'ve been} (be) there ever since. I {have already managed|'ve already managed} (already/manage) three big projects, but I {haven't taken|have not taken} (not/take) a long holiday yet this year.`},
+{k:"mp_8",src:"Story words",t:"gap",ins:"Words: characters, ending, hero, performances, plot, show, storyteller, fairytale.",x:`1 The {plot} of the film is simple: a detective looks for a stolen painting.<br>2 I didn't like the {ending}: everything was too neat.<br>3 The actors' {performances} were excellent.<br>4 My grandmother is a great {storyteller}; she can make any story exciting.<br>5 The main {hero} is a lawyer who loses her job.<br>6 I watched a good TV {show} last night.<br>7 The {characters} are so real that I forgot they were actors.<br>8 Cinderella is a {fairytale|fairy tale} that exists in many cultures.`},
+{k:"mp_9",src:"Types of film",t:"gap",ins:"Name the type of film. The first letter is given.",x:`1 It made me laugh from start to finish. c{comedy}<br>2 It explained how bees live and why they matter. d{documentary}<br>3 Two strangers meet and fall in love. r{romantic comedy|romcom}<br>4 It told the life of a famous pianist. b{biopic}<br>5 Car chases, fights and explosions. a{action film}<br>6 Nobody knew who the thief was until the end. m{mystery}`},
+{k:"mp_10",src:"Вопросы: How long / Have you ever",t:"gap",ins:"Write a question from the prompt.",x:`1 you / know / your boss<br>{How long have you known your boss?}<br>2 you / ever / lose / your phone<br>{Have you ever lost your phone?}<br>3 she / work / here<br>{How long has she worked here?}<br>4 they / live / in Berlin<br>{How long have they lived in Berlin?}<br>5 you / see / this film / yet<br>{Have you seen this film yet?}`},
+{k:"mp_11",src:"Диалоги: продолжи",t:"gap",ins:"Complete the dialogues.",x:`1 A: I've been to Iceland. B: {When did you go?} A: Last March.<br>2 A: Have you ever eaten oysters? B: Yes, {I have}. A: {Where did you eat them?} B: In Paris, two years ago.<br>3 A: Has your sister found a job yet? B: No, {she hasn't found one yet|she hasn't|she has not}.`},
+{k:"mp_12",src:"Итоговый тест (20)",t:"mcq",ins:"Final test.",x:[
+ {q:"I ___ my keys yesterday.",o:["have lost","lost"],a:1},{q:"She ___ to Italy twice.",o:["has been","was"],a:0},
+ {q:"We ___ them since June.",o:["didn't see","haven't seen"],a:1},{q:"When ___?",o:["did you arrive","have you arrived"],a:0},
+ {q:"He has lived here ___ 2015.",o:["for","since"],a:1},{q:"Have you finished the report ___?",o:["yet","already"],a:0},
+ {q:"They ___ left.",o:["have just","just have"],a:0},{q:"How long ___ here?",o:["do you work","have you worked"],a:1},
+ {q:"I ___ a ghost.",o:["never saw","have never seen"],a:1},{q:"In 2019 she ___ to Oslo.",o:["has moved","moved"],a:1},
+ {q:"I've been in this job ___ six months.",o:["for","since"],a:0},{q:"He ___ three books so far.",o:["has written","wrote"],a:0},
+ {q:"The film ___ at eight yesterday.",o:["has started","started"],a:1},{q:"She hasn't called me ___.",o:["already","yet"],a:1},
+ {q:"We ___ to the theatre last night.",o:["went","have gone"],a:0},{q:"Have you ever ___ to Asia?",o:["be","been"],a:1},
+ {q:"They ___ in Rome for ten years now.",o:["lived","have lived"],a:1},{q:"I ___ anything today.",o:["haven't eaten","didn't eat"],a:0},
+ {q:"She ___ her arm, so she can't type.",o:["broke","has broken"],a:1},{q:"What ___ last weekend?",o:["did you do","have you done"],a:0}]},
+{k:"mp_13",src:"Чтение: A career change",t:"mcq",ins:"Daniel is forty-two. He has worked as an accountant for fifteen years, but last spring he decided to change his life. He took an evening course in graphic design and finished it in December. Since then he has built a small portfolio and has already found two clients. He hasn't left his old job yet, because he wants to save more money first.",x:[
+ {q:"Daniel has been an accountant for fifteen years.",o:["True","False"],a:0},
+ {q:"He finished the course last spring.",o:["True","False"],a:1},
+ {q:"He has found two clients.",o:["True","False"],a:0},
+ {q:"He has already left his old job.",o:["True","False"],a:1}]},
+{k:"mp_14",src:"Трансформации (до 5 слов)",t:"gap",ins:"Complete the second sentence so that it means the same. Use the word in capitals.",x:`1 We moved to Vienna three years ago. FOR<br>We {have lived in Vienna for} three years.<br>2 I last saw Anna in May. SINCE<br>I {haven't seen Anna since} May.<br>3 Tom bought his laptop a week ago. HAD<br>Tom {has had his laptop for} a week.<br>4 She started working here in 2019. BEEN<br>She {has been here since|has been working here since} 2019.<br>5 I met my partner a long time ago. KNOWN<br>I {have known my partner for} a long time.<br>6 He last called me on Monday. SINCE<br>He {hasn't called me since} Monday.`},
+{k:"mp_15",src:"Длинный текст: Spanish",t:"gap",ins:"Put the verbs in the Past Simple or Present Perfect.",x:`Last year I {decided} (decide) to learn Spanish. I {signed up} (sign up) for a course in January and I {have gone|'ve gone} (go) to every class since then. I {have already learnt|have already learned|'ve already learnt|'ve already learned} (already/learn) about eight hundred words, but I {haven't spoken|have not spoken} (not/speak) with a native speaker yet. In March my teacher {organised|organized} (organise) a conversation evening, and I {was} (be) really nervous. I {said} (say) only a few sentences, but people {were} (be) kind. Since that evening I {have practised|have practiced|'ve practised|'ve practiced} (practise) every day for twenty minutes.`},
+{k:"mp_16",src:"just / already / yet в диалогах",t:"gap",ins:"Complete the dialogues.",x:`1 A: Have you sent the invoice? B: Yes, I've {just} sent it.<br>2 A: Has the meeting started? B: No, it hasn't started {yet}.<br>3 A: Shall I tell Max the news? B: No need, he's {already} heard.<br>4 A: Have they replied {yet}? B: Not {yet}. I'm still waiting.`}
+];
+
 const PROMPTS = [
   "💼 A career move I made",
   "✈️ The best trip I've ever taken",
@@ -393,10 +447,10 @@ function go(id){
   cur=id; renderNav(); window.scrollTo({top:0,behavior:"smooth"});
   const f={warm:rWarm,learn:rLearn,choose:()=>rMcq("choose","3 · Choose the correct form","Tap the best option. Read the explanation after each answer.",CHOOSE),
     meaning:()=>rMcq("meaning","4 · What does it mean?","Same start, different tense → different story! Choose the meaning.",MEANING),
-    story:rStory,fix:rFix,join:rJoin,book:rBook,tb:rTextbook,write:rWrite,send:rSend}[id];
+    story:rStory,fix:rFix,join:rJoin,book:rBook,tb:rTextbook,more:rMore,plan:rPlan,write:rWrite,send:rSend}[id];
   $("pane").innerHTML=""; f();
   const i=TABS.findIndex(t=>t.id===id);
-  if(!["learn","send"].includes(id)) $("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" id="tsend-${id}" onclick="sendTask('${id}')">📩 Send this task to the teacher</button> <span class="muted" id="tsfb-${id}"></span></div>`);
+  if(!["learn","send","plan"].includes(id)) $("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" id="tsend-${id}" onclick="sendTask('${id}')">📩 Send this task to the teacher</button> <span class="muted" id="tsfb-${id}"></span></div>`);
   if(i<TABS.length-1) $("pane").insertAdjacentHTML("beforeend",`<div class="actions" style="text-align:right"><button class="primary" onclick="go('${TABS[i+1].id}')">Next: ${TABS[i+1].t.replace(/^\S+ · /,"")} →</button></div>`);
 }
 function card(html){ $("pane").insertAdjacentHTML("beforeend",`<div class="card">${html}</div>`); }
@@ -550,8 +604,57 @@ function answerMcq(id,i,j){
     save(); bookOrMark(id);
   }
 }
-function bookOrMark(id){ if(id.startsWith("tb")) checkTbDone(); else if(id.startsWith("book")) checkBookDone(); else markDone(id); }
+function bookOrMark(id){ if(id.startsWith("mp_")) checkMpDone(); else if(id.startsWith("tb")) checkTbDone(); else if(id.startsWith("book")) checkBookDone(); else markDone(id); }
 function checkTbDone(){ if(TB.filter(x=>bkOn(x.k)).every(x=>STATE.res[x.k])) markDone("tb"); }
+
+function checkMpDone(){ if(MP.filter(x=>bkOn(x.k)).every(x=>STATE.res[x.k])) markDone("more"); }
+function rMore(){
+  card(`<h2>🧪 More practice</h2><p class="muted">Дополнительные упражнения урока: схема perfect, выбор времени, сигнальные слова, лексика, итоговый тест.</p>`);
+  MP.filter(x=>bkOn(x.k)).forEach((x,n)=>{
+    card(`<div class="sub">${n+1} · ${x.src}</div><p class="muted">${x.ins}</p>${x.t==="gap"?gapBlock(x.k,x.x):`<div id="h-${x.k}"></div>`}`);
+    if(x.t==="mcq") rMcq(x.k,"","",x.x,$("h-"+x.k));
+  });
+  card(`<h2>🔤 Неправильные глаголы V1 · V2 · V3</h2>
+  <table class="tbl"><tr><th>V1</th><th>V2</th><th>V3</th><th>V1</th><th>V2</th><th>V3</th></tr>
+  <tr><td>be</td><td>was/were</td><td>been</td><td>meet</td><td>met</td><td>met</td></tr>
+  <tr><td>buy</td><td>bought</td><td>bought</td><td>read</td><td>read</td><td>read</td></tr>
+  <tr><td>do</td><td>did</td><td>done</td><td>see</td><td>saw</td><td>seen</td></tr>
+  <tr><td>go</td><td>went</td><td>gone/been</td><td>take</td><td>took</td><td>taken</td></tr>
+  <tr><td>have</td><td>had</td><td>had</td><td>win</td><td>won</td><td>won</td></tr>
+  <tr><td>know</td><td>knew</td><td>known</td><td>write</td><td>wrote</td><td>written</td></tr></table>
+  <p class="muted">Игра: назовите V1, партнёр отвечает V2 и V3 за 3 секунды.</p>
+  <h3>🔊 Контрактное have (читайте вслух)</h3>
+  <p>I've seen it. We've met. They've left. She's done it. He's gone. I've never been there. Have you ever tried it? What have you done today?</p>
+  <p class="muted">Диктант (учитель читает): 1 I've already eaten. 2 They haven't called yet. 3 We've lived here for years. 4 She's just left.</p>`);
+  card(`<h2>🎭 Ролевые карточки</h2>
+  <div class="vs"><div><b>A · Job interview.</b> Ask: Have you ever managed a team? When did you start? Why did you leave your last job? How long have you worked in this field?</div>
+  <div><b>B · Candidate.</b> Answer: Opener → Story → Result. Make 3 facts in Present Perfect and 3 details in Past Simple.</div>
+  <div><b>C · New neighbours.</b> How long have you lived here? Where did you live before? Have you been to the local market yet?</div></div>
+  <h3>📝 Error log</h3><p class="muted">После урока: 1) фраза ученика дословно, 2) исправление, 3) правило одной строкой, 4) новая фраза ученика.</p>
+  <div class="tip">Пример: I have seen him yesterday → I saw him yesterday → «yesterday» называет время → I saw her at the station yesterday.</div>`);
+}
+function rPlan(){
+  card(`<h2>👩‍🏫 План урока (~120 минут)</h2>
+  <p class="muted">Для преподавателя. Удобно разбить на два занятия: блоки 0–3 и 4–7. Вся теория и задания на других вкладках этой страницы.</p>
+  <table class="tbl"><tr><th>Блок</th><th>Время</th><th>Что делаем</th></tr>
+  <tr><td>0 · Разогрев</td><td>5–8</td><td>Вопросы без подсказок, ошибки ученика записываем дословно: What did you do last weekend? Have you ever been abroad? How long have you lived here? What have you done today?</td></tr>
+  <tr><td>1 · Perfect как схема</td><td>15</td><td>вкладка Learn, карточки 1–2. have/has/had + V3. Мостик: «I'd turned the heating up last night» → I turned (время названо → Past Simple).</td></tr>
+  <tr><td>2 · Present Perfect</td><td>20</td><td>Learn, карточки 3–4. Три крючка, сигнальные слова, for/since. Устно: русская фраза → for/since + перевод.</td></tr>
+  <tr><td>3 · Past Simple</td><td>15</td><td>Learn, карточка 5. Светофор из трёх вопросов. Вопрос про время всегда в Past Simple.</td></tr>
+  <tr><td>4 · Нарратив</td><td>20</td><td>Learn, карточка 6 + Warm-up. Opener (Present Perfect) → Story (Past Simple) → Result (сейчас).</td></tr>
+  <tr><td>5 · Учебник</td><td>30</td><td>вкладка 📚 Учебник: 3.5, стр. 139/141/48, Lesson 2B, Grammar Bank, чтение.</td></tr>
+  <tr><td>6 · Говорение</td><td>20</td><td>Find someone who…, Cultural things, for/since диалоги, ролевые карточки на вкладке More practice.</td></tr>
+  <tr><td>7 · Письмо и финал</td><td>10</td><td>Вкладка Your story: 5–7 предложений. Домашнее: стр. 139 Ex 2–3, голосовое 1–2 минуты, 10 неправильных глаголов.</td></tr></table>`);
+  card(`<h2>🎯 Исправление ошибок в речи</h2>
+  <div class="vs"><div>1. Не перебиваем ученика посреди мысли.</div><div>2. Записываем ошибку дословно, после ответа показываем.</div><div>3. Ученик сам находит и исправляет. Подсказка вопросом: Is the time named? Is the period still going?</div><div>4. В конце урока возвращаемся к 3–4 ошибкам из разогрева.</div></div>
+  <h3>⚠️ Типичные ловушки носителя русского</h3>
+  <div class="warn">«Я живу здесь три года» → I've lived here for three years (не I live).</div>
+  <div class="warn">I have seen him yesterday → I saw him yesterday.</div>
+  <div class="warn">When have you bought…? → When did you buy…?</div>
+  <div class="tip">Ключ к Lesson 2B, Grammar 3A: 1c, 2a, 3a, 4b.</div>`);
+  markDone("plan");
+}
+
 function rTextbook(){
   card(`<h2>📚 Учебник</h2><p class="muted">Задания со страниц учебника. Статьи для чтения (стр. 13 и 24) читайте в книге, здесь только упражнения. Аудио и speaking не включены.</p>`);
   TB.filter(x=>bkOn(x.k)).forEach(x=>{
@@ -692,6 +795,7 @@ function storyInput(){
 /* ---- Send ---- */
 const NAMES={book204:"Listening 2.04",warm:"Warm-up (sorting)",choose:"Choose",meaning:"Meaning",story:"Story gaps",fix:"Fix it",join:"Join",book2a:"Book · Find the mistake",book2b:"Book · Blog text",book135a:"Book · just/already/yet",book135c:"Book · for/since"};
 TB.forEach(x=>{ NAMES[x.k]="📚 "+x.src; });
+MP.forEach(x=>{ NAMES[x.k]="🧪 "+x.src; });
 function rSend(){
   const rows=Object.keys(NAMES).map(k=>{ const r=STATE.res[k]; return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?`<b>${r.score} / ${r.total}</b>`:'<span class="muted">not done</span>'}</td></tr>`; }).join("");
   const s=storyStats(STATE.story||"");
@@ -715,6 +819,7 @@ function buildReport(){
 /* отчёт по одному заданию — кнопка «Send this task» под каждой вкладкой */
 const TASK_KEYS={book:["book204","book2a","book2b","book135a","book135c"]};
 TASK_KEYS.tb=TB.map(x=>x.k);
+TASK_KEYS.more=MP.map(x=>x.k);
 function buildTaskReport(id){
   const tab=TABS.find(t=>t.id===id), title=tab?tab.t.replace(/^\S+ · /,""):id;
   let t=`📒 <b>Present Perfect vs Past Simple B1 · ${esc(title)}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`;
@@ -763,6 +868,7 @@ const bkeys=["book204","book2a","book2b","book135a","book135c"];
 const BOOKP={g:"📘 Practice",t:[{k:"e:book204",n:"Listening 2.04 · What makes a good story? (complete the sentences)"},{k:"e:book2a",n:"Find the mistake · Choose the best correction"},{k:"e:book2b",n:"Blog text · Past Simple or Present Perfect"},{k:"e:book135a",n:"Sentences · just / already / yet and Past Simple"},{k:"e:book135c",n:"for / since and tense · Choose A, B or C"}]};
 window.MIRAE_PARTS=TABS.filter(x=>x.id!=="send").map(x=>{
   if(x.id==="book") return BOOKP;
+  if(x.id==="more") return {g:"🧪 More practice",t:MP.map(y=>({k:"e:"+y.k,n:y.src}))};
   if(x.id==="tb") return {g:"📚 Учебник",t:TB.map(y=>({k:"e:"+y.k,n:y.src}))};
   const B=BLOCKS[x.id];
   if(B) return {g:B.g,t:Array.from({length:B.n},(_,i)=>({k:"b:"+x.id+":"+i,n:B.arr?B.name(B.arr[i],i):B.name(i)}))};
