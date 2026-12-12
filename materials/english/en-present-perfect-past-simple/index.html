@@ -34,7 +34,9 @@
   button:disabled{opacity:.45;cursor:not-allowed}
   input[type=text],textarea{font:inherit;padding:10px 12px;border:1.5px solid #cdd1dc;border-radius:11px;width:100%;background:#fff}
   textarea{min-height:220px;resize:vertical;line-height:1.6}
-  input.gap{width:150px;padding:3px 8px;border:0;border-bottom:2px solid #8a91a6;border-radius:0;background:#f7f8fb;text-align:center}
+  input.gap.wide{width:100%;max-width:560px;text-align:left}
+  .src{display:inline-block;background:#fff3d6;color:#7a4b00;border-radius:8px;padding:2px 8px;font-weight:700;font-size:13px;margin-right:6px}
+  .gap{width:150px;padding:3px 8px;border:0;border-bottom:2px solid #8a91a6;border-radius:0;background:#f7f8fb;text-align:center}
   input.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
   input.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
   .fix{color:var(--ok);font-weight:700;font-size:14px;margin-left:6px}
@@ -173,7 +175,7 @@ function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">
 /* normalise typed answers: case, spaces, apostrophes, contractions */
 function norm(s){
   s=" "+String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"]/g," ")+" ";
-  s=s.replace(/n't /g," not ").replace(/ can not /g," cannot ").replace(/ could not /g," could not ")
+  s=s.replace(/(\w)'ve /g,"$1 have ").replace(/(\w)'s (just|already|never|ever|been|got|not|had|done|made|written|seen|gone|known|lived|studied|worked) /g,"$1 has $2 ").replace(/n't /g," not ").replace(/ can not /g," cannot ").replace(/ could not /g," could not ")
      .replace(/(\w)'d /g,"$1 had ").replace(/ wo not /g," will not ");
   return s.replace(/\s+/g," ").trim();
 }
@@ -189,7 +191,8 @@ const TABS = [
   {id:"story", t:"5 · Story gaps"},
   {id:"fix",   t:"6 · Fix it"},
   {id:"join",  t:"7 · Join"},
-  {id:"book",  t:"📘 Coursebook"},
+  {id:"book",  t:"📘 Practice"},
+  {id:"tb",    t:"📚 Учебник"},
   {id:"write", t:"✍️ Your story"},
   {id:"send",  t:"🚀 Send"}
 ];
@@ -280,6 +283,85 @@ const BOOK_204 = `1. I think having an exciting {plot} is important.<br>
 7. I love the actors' {performances}.<br>
 8. They bring the {characters} to life.`;
 
+
+/* 📚 Учебник: задания со страниц учебника. Тексты статей читают в книге. */
+const TB = [
+{k:"tb35_3",src:"Unit 3.5 · стр. Grammar · Ex 3",t:"gap",ins:"Complete the examples using the verb phrases in blue in Exercise 2.",x:`1. Another term {has} just {ended} at the BRIT School.<br>2. We {haven't|have not} {heard} of them yet.<br>3. She {has|'s} already {won} numerous music awards.<br>4. In 2006, Leona Lewis {won} The X Factor.`},
+{k:"tb35_4",src:"Unit 3.5 · Grammar · Ex 4",t:"gap",ins:"Choose the correct time expression and write it in the correct place. Which sentences are true for you?",x:`1. I lent my iPod to my sister but she hasn't given it back {yet}. (yet / just)<br>2. I've {just} updated my Facebook profile with some new photos. (just / yet)<br>3. I want to learn the guitar but I haven't found a teacher {yet}. (already / yet)<br>4. I got my favourite band's new album recently and I've {already} learnt all the words. (already / yet)<br>5. I've {just|already} finished a really good book. (already / just)`},
+{k:"tb35_5",src:"Unit 3.5 · Grammar · Ex 5",t:"gap",ins:"Complete the text with the Present Perfect or the Past Simple forms of the verbs in brackets.",x:`Adele Laurie Blue Adkins <i>grew up</i> in London with her mum and {began} (begin) singing when she was four. She {graduated} (graduate) from the BRIT School in 2006. Adele {has already earned|has earned already} (already earn) millions of pounds, but according to her friends, she {hasn't changed|has not changed} (not change). She's still the same girl they {knew} (know) before she was famous. She {wrote} (write) her first two albums about two relationships that ended badly, but continued to write good songs while she was happily married. Adele says, 'I don't know what's going to happen if my music career goes wrong, I {haven't had|have not had} (not have) a proper job yet!'`},
+{k:"tb139_2",src:"Reference and Practice · стр. 139 · Ex 2",t:"gap",ins:"Complete the sentences with the words in brackets in the correct tense.",x:`1 A: {Have you ever been} (you/ever/be) to the opera? B: Yes. I {went} (go) to the opera last month. I {saw} (see) Madame Butterfly by Puccini.<br>2 Camilla Läckberg {has written} (write) a lot of crime stories. She {wrote} (write) The Witch in 2017.<br>3 Look, Pierre {has just uploaded} (just/upload) some videos.<br>4 My favourite singer {released} (release) his new single last week, but I {haven't heard it yet|have not heard it yet} (not hear it/yet).<br>5 Emily {has already bought} (already/buy) a birthday present for her mum.`},
+{k:"tb139_3",src:"Reference and Practice · стр. 139 · Ex 3",t:"mcq",ins:"Choose the correct option. (AN OPERA TO REMEMBER)",x:[
+ {q:"I ___ back from the opera house where I watched a new production of The Magic Flute.",o:["just came","have just come"],a:1},
+ {q:"It is one of the best operas I ___ !",o:["have ever seen","ever saw"],a:0},
+ {q:"Wolfgang Amadeus Mozart ___ it around 1790.",o:["wrote","has written"],a:0},
+ {q:"The audiences in the eighteenth century ___ it was a bit silly.",o:["thought","have thought"],a:0},
+ {q:"The latest film version of the opera ___ out in 2006.",o:["has come","came"],a:1},
+ {q:"The film ___ very good reviews at the time.",o:["didn't receive","hasn't received"],a:0},
+ {q:"You can't really understand the beauty of The Magic Flute if you ___ a chance to see it in an opera house.",o:["haven't had","didn't have"],a:0}]},
+{k:"tb139_4",src:"Reference and Practice · стр. 139 · Ex 4",t:"gap",ins:"Choose the best option from the brackets and add it to the sentence in the correct position. Write the whole sentence.",x:`1 I haven't seen the new Star Wars film. (yet / just)<br>{I haven't seen the new Star Wars film yet.}<br>2 James has been to a rock concert, so he's got a bit of a headache at the moment. (just / already)<br>{James has just been to a rock concert, so he's got a bit of a headache at the moment.}<br>3 You can have your book back now because I've finished it. (already / yet)<br>{You can have your book back now because I've already finished it.}<br>4 Oliver hasn't been in a film, but he acted in a TV show last year. (already / yet)<br>{Oliver hasn't been in a film yet, but he acted in a TV show last year.}<br>5 I've been to Hollywood, but I've never been to Miami. (already / yet)<br>{I've already been to Hollywood, but I've never been to Miami.}<br>6 Hannah is tired because she has got home from the theatre and the play was over four hours long. (just / already)<br>{Hannah is tired because she has just got home from the theatre and the play was over four hours long.}`},
+{k:"tb141_3",src:"Reference and Practice · стр. 141 · Ex 3",t:"gap",ins:"Complete the sentences with the Present Perfect form of the verbs in brackets. Then choose for or since.",x:`1 We {have lived} (live) in this house {since} 2005.<br>2 I {haven't seen} (not/see) Rob {since} my birthday.<br>3 Birgit {has worked} (work) in Paris {for} ages.<br>4 We {haven't visited} (not/visit) grandma {since} last winter.<br>5 It looks like you {haven't cleaned} (not/clean) this kitchen {for} several weeks.<br>6 My family {has stayed} (stay) in this holiday villa in Spain every year {since} I was born.<br>7 John and Magda {haven't spoken} (not/speak) to each other {for} five days.<br>8 Karen {hasn't been} (not/be) near the sea {for} a long time.`},
+{k:"tb141_4",src:"Reference and Practice · стр. 141 · Ex 4",t:"gap",ins:"Correct the mistakes. Write the correct sentence.",x:`1 How long has Marta owned this cottage? (в этом предложении ошибки может не быть)<br>{How long has Marta owned this cottage?}<br>2 I have lived in the suburbs since three weeks.<br>{I have lived in the suburbs for three weeks.}<br>3 I love the countryside. How long you have been here?<br>{How long have you been here?}<br>4 Charlie, have you did the ironing?<br>{Charlie, have you done the ironing?}<br>5 Bob, look! Monica has came round to visit us.<br>{Bob, look! Monica has come round to visit us.}<br>6 I haven't spent Christmas with my family for 2015.<br>{I haven't spent Christmas with my family since 2015.}<br>7 I have known her from ten years.<br>{I have known her for ten years.}<br>8 Sarah hasn't got any money left because she has buy a new flat.<br>{Sarah hasn't got any money left because she has bought a new flat.}`},
+{k:"tb141_5",src:"Reference and Practice · стр. 141 · Ex 5",t:"gap",ins:"Complete the second sentence so that it means the same as the first. Use no more than five words including the word in capitals.",x:`1 We moved to Ankara two years ago. FOR<br>We {have lived in Ankara for} two years.<br>2 I last saw Mark in February. SINCE<br>I {haven't seen Mark since|have not seen Mark since} February.<br>3 Annette bought the cooker last week. HAD<br>Annette {has had the cooker since|has had the cooker for a week} last week.<br>4 Dad stopped making furniture about five years ago. NOT<br>Dad {has not made furniture since|hasn't made furniture since} about 2015.<br>5 I met my neighbour a long time ago. KNOWN<br>I {have known my neighbour for} ages.`},
+{k:"tb141_6",src:"Reference and Practice · стр. 141 · Ex 6",t:"gap",ins:"Complete the text with the correct form of the verbs in the box (invite, make, move, plan, promise, show). There are two extra gaps: use for or since.",x:`I'm really happy because my family has just {moved} near the sea. In fact, we've lived here {for} one month. Of course, I was sad to leave my friends back in Manchester, but I've {invited} them to stay with me next summer and I've {promised} to write to them often. I've been at my new school {since} last Monday and I have already {made} some new friends. They're really nice and have {shown} me the best places to see. I'm sure they've {planned} something interesting for this weekend too. I think I'm going to really enjoy living here.`},
+{k:"tb48_4",src:"Student's Book · стр. 48 · Ex 4 (Couchsurfer / Host)",t:"gap",ins:"Choose for or since and complete the comments with the Present Perfect form of the verbs in brackets.",x:`<b>Couchsurfer.</b> I've been a member {for} three years now. {Since} I became a member, I {have stayed|'ve stayed} (stay) in thirty-two countries in different types of accommodation. I {have slept|'ve slept} (sleep) in a luxury studio apartment in Manhattan, on a houseboat in Amsterdam and in a basement flat in London – all for free!<br><br><b>Host.</b> I {have been|'ve been} (be) a couchsurfing host {for} two years now and I {have already met|'ve already met|have met already} (already/meet) more than thirty people. At the moment, Miki is visiting from Tokyo. I {have only known|'ve only known} (only know) her {for} a week, but I'm sure we'll remain friends. Miki is happy too – she {has studied|'s studied} (study) English {for} ten years, but she {has never had|'s never had} (never/have) the chance to speak with a native speaker before. She {has been|'s been} (be) here {for} nearly a week, but she {hasn't felt|has not felt} (not feel) homesick because she says I make her feel at home.`},
+{k:"tb48_5",src:"Student's Book · стр. 48 · Ex 5",t:"gap",ins:"Complete the second sentence so that it has a similar meaning to the first.",x:`2 My dad gave my mum this watch when she was forty.<br>My mum {has had} (have) this watch {since} she was forty.<br>3 I met my best friend two years ago.<br>I {have known|'ve known} (know) my best friend {for} two years.<br>4 I bought these trainers last Christmas.<br>I {haven't bought|have not bought} (not buy) any new trainers {since} last Christmas.<br>5 I joined this English class three months ago.<br>I {have been|'ve been} (be) in this English class {for} three months.<br>6 I had breakfast at 7 a.m.<br>I {haven't eaten|have not eaten} (not eat) anything {since} 7 a.m.`},
+{k:"tb12_1A",src:"Lesson 2B · стр. 12 · Vocabulary 1A",t:"gap",ins:"Complete the conversation with the words in the box: characters, ending, hero, performances, plots, show.",x:`A: I saw a good TV {show} last night.<br>B: What was it about?<br>A: It was a drama. The {hero} was a police boss who was trying to find out who'd stolen some money.<br>B: What were the {performances} like? I hate bad acting.<br>A: They were good. The {characters} were interesting, too. We learnt something about the personal lives of all the officers in the team. I only saw the first episode, but it has a good story. It was different from the {plots} of other crime dramas, which usually tell the same type of story. The first episode had a surprising {ending}, too. I really want to know what happens next!`},
+{k:"tb12_1B",src:"Lesson 2B · стр. 12 · Vocabulary 1B",t:"mcq",ins:"Choose the correct word to complete the sentences.",x:[
+ {q:"My grandad used to read me old ___ when I was a child.",o:["fairytales","plots","performances"],a:0},
+ {q:"A good ___ keeps listeners interested from beginning to end.",o:["ending","storyteller","TV show"],a:1},
+ {q:"The ___ in the film had some different events to the one in the book.",o:["fairytale","performance","plot"],a:2},
+ {q:"There aren't many films where the ___ dies, but this one did.",o:["ending","hero","plot"],a:1},
+ {q:"The film was really good until the ___, when it became really silly.",o:["ending","hero","storyteller"],a:0}]},
+{k:"tb12_2",src:"Lesson 2B · стр. 12 · Vocabulary 2",t:"gap",ins:"Complete the descriptions with the correct types of film. The first letter is given.",x:`1 There was no silly love story and I laughed all the way through. c{comedy}<br>2 It was full of interesting facts about the environment and how we need to look after it. d{documentary}<br>3 It was the same old story. Two people meet, fall in love and do silly things. r{romantic comedy|romcom}<br>4 The actor looked just like the real-life woman that she played. b{biopic}<br>5 It was full of guns, fights and fast cars. Boring! a{action film}<br>6 It wasn't true, but it was a serious story about the relationship between a mother and her son. d{drama}<br>7 A man had disappeared and no one knew where he was. m{mystery}<br>8 A couple travelled around the world searching for some secret gold. a{adventure film}`},
+{k:"tb12_3A",src:"Lesson 2B · стр. 12 · Grammar 3A",t:"mcq",ins:"The sentences below have a mistake. Choose the best option to correct the mistake.",x:[
+ {q:"We only walk one kilometre today, but the day isn't finished so we have time to do more.",o:["We only walked","We're only walking","We've only walked"],a:2,why:"The day isn't finished → unfinished period → Present Perfect."},
+ {q:"I'm never seeing anything as beautiful as this view.",o:["I've never seen","I never saw","I was never seeing"],a:0},
+ {q:"I'd turned the heating up last night, but it's still very cold this morning.",o:["I turned","I was turning","I've turned"],a:0,why:"last night = exact time → Past Simple."},
+ {q:"Eri and Pete move to a new flat down the road, so they're our neighbours now.",o:["were moving","have moved","had moved"],a:1}]},
+{k:"tb12_3B",src:"Lesson 2B · стр. 12 · Grammar 3B (A life full of films)",t:"gap",ins:"Complete the blog post with the verbs in brackets in the past simple or present perfect form.",x:`I love films. I {have seen|'ve seen} (see) over a thousand in my lifetime. Some {have been|'ve been} (be) pretty bad, but I {haven't seen|have not seen} (not see) a film that I hated. I watch most films online, but I enjoy the cinema, too. Last month, I {went} (go) seven times. I still remember the first time I {visited} (visit) a cinema. My dad {took} (take) me to see an animation when I was four. I {felt} (feel) very excited. I {have sat|'ve sat} (sit) in a cinema seat hundreds of times during my life, but I still get excited like that first time.`},
+{k:"tbGB_1",src:"Grammar Bank 2B · стр. 109 · Practice 1",t:"gap",ins:"Complete the conversations with the correct past simple or present perfect form of the verbs in brackets.",x:`1 A: She {published} (publish) her first book in 2018.<br>B: {Has she written} (she/write) anything else since then?<br>A: Yes, she {sent} (send) me her second book a few months ago.<br>2 A: My partner {acted} (act) in a play last year.<br>B: Really? Which one?<br>A: I can't remember. He {has been} (be) in so many, I never remember the names.<br>3 A: I do most sports, but I {have never played|'ve never played} (never/play) tennis. I'd love to learn.<br>B: I can teach you. I {have played|'ve played} (play) all my life!<br>4 A: {Have you ever visited} (you/ever/visit) Warsaw?<br>B: Yes, many times. The last time I {went} (go) was in 2019.<br>A: Really?! I {was} (be) there in 2019, too.`},
+{k:"tbGB_2",src:"Grammar Bank 2B · стр. 109 · Practice 2 (Bookworms together)",t:"gap",ins:"Complete the text with the correct past simple or present perfect form of the verbs in brackets.",x:`I've known (know) my best friend Natasha for over twenty years. We {became} (become) close friends at school because of a shared love of stories. When I was young, I {was} (be) extremely shy. I spent most of my time reading. That's how I {met} (meet) Natasha – in the school library. We {discovered} (discover) that we both loved books and films. Since those days we {have gone|'ve gone} (go) to the cinema together hundreds of times. Also, we {have shared|'ve shared} (share) hundreds of books: if she reads something she likes, she gives it to me to read, and I do the same. In all these years we {haven't disagreed|have not disagreed} (not disagree) once!`},
+{k:"tb_2C",src:"Lesson 2B · Vocabulary · Ex 2C",t:"gap",ins:"Match the words in Ex 2B with the meanings. Write the word.",x:`a the main person in a story: <b>hero</b><br>b the people in a story: {characters}<br>c when people act or sing in front of people: {performances}<br>d the way a story finishes: {ending}<br>e a person who tells the story: {storyteller}<br>f programmes which are shown on television: {TV shows}<br>g traditional stories for children: {fairytales|fairy tales}<br>h the main events in a story: {plot}`},
+{k:"tb_1A",src:"Lesson 2B · Vocabulary · Ex 1A",t:"gap",ins:"Which films are the 10-word summaries about? (Answers are on page 147 of the book.)",x:`1 Boys go on long journey to throw away dangerous ring. {The Lord of the Rings|Lord of the Rings}<br>2 Girl travels to find sister who can stop ice age. {Frozen}<br>3 Great-grandma remembers the worst, most famous boat trip in history. {Titanic}<br>4 World's best theme park becomes world's most dangerous theme park. {Jurassic World|Jurassic Park}<br>5 Boy accidentally misses family holiday. Helps catch burglars at home. {Home Alone}`},
+{k:"tb24_3",src:"Reading · стр. 24 · Ex 3A–3B (читайте статью The lives of stories в книге)",t:"mcq",ins:"3A: What is the main topic? 3B: Are these ideas mentioned in the article?",x:[
+ {q:"3A. The main topic of the article is…",o:["ways in which storytelling has changed over time","differences in the way different cultures tell stories","how heroes are different in traditional and modern stories"],a:0},
+ {q:"3B-1. Storytelling is a very old art.",o:["Mentioned","Not mentioned"],a:0},
+ {q:"3B-2. We can learn a lot from stories.",o:["Mentioned","Not mentioned"],a:0},
+ {q:"3B-3. Schools don't usually teach fairytales.",o:["Mentioned","Not mentioned"],a:1},
+ {q:"3B-4. People who play video games help create the story.",o:["Mentioned","Not mentioned"],a:0},
+ {q:"3B-5. Technology has changed the way we tell stories.",o:["Mentioned","Not mentioned"],a:0},
+ {q:"3B-6. Writers spend a lot of time writing TV shows.",o:["Mentioned","Not mentioned"],a:1},
+ {q:"3B-7. Some stories remain popular for a long time.",o:["Mentioned","Not mentioned"],a:0}]},
+{k:"tb24_4",src:"Grammar · стр. 24 · Ex 4A–4B",t:"mcq",ins:"4A: Which verbs in bold are in the past simple and which are in the present perfect? 4B: Which tense do we use to describe…?",x:[
+ {q:"4A-1. In December 2019, researchers in Indonesia <b>found</b> a cave with paintings.",o:["past simple","present perfect"],a:0},
+ {q:"4A-2. People in the Middle East <b>have told</b> the story of Little Red Riding Hood for a thousand years.",o:["past simple","present perfect"],a:1},
+ {q:"4A-3. New technologies <b>have brought</b> exciting new ways to tell stories.",o:["past simple","present perfect"],a:1},
+ {q:"4B-1. An event that started and finished at a specific time in the past. (We know exactly when it happened.)",o:["past simple","present perfect"],a:0},
+ {q:"4B-2. Something that started in the past and continues, or is still important, now.",o:["past simple","present perfect"],a:1}]},
+{k:"tb13_5",src:"Reading · стр. 13 · Ex 5A–5C (читайте статью Steps for writing a good story в книге)",t:"mcq",ins:"5A: Does the article include…? 5B: Match the headings with the paragraphs. 5C: True or False?",x:[
+ {q:"5A. where to get story ideas from",o:["Yes","No"],a:0},
+ {q:"5A. the richest writers in the world",o:["Yes","No"],a:1},
+ {q:"5A. popular films at the moment",o:["Yes","No"],a:1},
+ {q:"5A. how to plan a story",o:["Yes","No"],a:0},
+ {q:"5A. ways to write an ending",o:["Yes","No"],a:0},
+ {q:"5A. the best poems ever written",o:["Yes","No"],a:1},
+ {q:"5B. Paragraph 1",o:["Checking your work","Decide how the story begins and finishes","It's all in the planning","Adding details","Getting ideas"],a:4},
+ {q:"5B. Paragraph 2",o:["Checking your work","Decide how the story begins and finishes","It's all in the planning","Adding details","Getting ideas"],a:2},
+ {q:"5B. Paragraph 3",o:["Checking your work","Decide how the story begins and finishes","It's all in the planning","Adding details","Getting ideas"],a:3},
+ {q:"5B. Paragraph 4",o:["Checking your work","Decide how the story begins and finishes","It's all in the planning","Adding details","Getting ideas"],a:1},
+ {q:"5B. Paragraph 5",o:["Checking your work","Decide how the story begins and finishes","It's all in the planning","Adding details","Getting ideas"],a:0},
+ {q:"5C-1. You should use the plots from other people's stories.",o:["True","False"],a:1},
+ {q:"5C-2. Your story should only come from things you have experienced in your life.",o:["True","False"],a:1},
+ {q:"5C-3. It's important to begin by writing down as many details as possible.",o:["True","False"],a:1},
+ {q:"5C-4. You can sometimes imagine a story well when you draw it.",o:["True","False"],a:0},
+ {q:"5C-5. It can be helpful to start with the story ending, and then plan the story beginning.",o:["True","False"],a:0},
+ {q:"5C-6. Noting down lots of points helps you to stop describing a character differently during a story.",o:["True","False"],a:0},
+ {q:"5C-7. It's important to spend more time on the story ending than the beginning.",o:["True","False"],a:1},
+ {q:"5C-8. Every reader enjoys stories more when the endings are open.",o:["True","False"],a:1},
+ {q:"5C-9. The only time you should focus on the grammar is when you read it the first time.",o:["True","False"],a:1},
+ {q:"5C-10. It's not enough to read your story twice when checking it.",o:["True","False"],a:0}]}
+];
+
 const PROMPTS = [
   "💼 A career move I made",
   "✈️ The best trip I've ever taken",
@@ -311,7 +393,7 @@ function go(id){
   cur=id; renderNav(); window.scrollTo({top:0,behavior:"smooth"});
   const f={warm:rWarm,learn:rLearn,choose:()=>rMcq("choose","3 · Choose the correct form","Tap the best option. Read the explanation after each answer.",CHOOSE),
     meaning:()=>rMcq("meaning","4 · What does it mean?","Same start, different tense → different story! Choose the meaning.",MEANING),
-    story:rStory,fix:rFix,join:rJoin,book:rBook,write:rWrite,send:rSend}[id];
+    story:rStory,fix:rFix,join:rJoin,book:rBook,tb:rTextbook,write:rWrite,send:rSend}[id];
   $("pane").innerHTML=""; f();
   const i=TABS.findIndex(t=>t.id===id);
   if(!["learn","send"].includes(id)) $("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" id="tsend-${id}" onclick="sendTask('${id}')">📩 Send this task to the teacher</button> <span class="muted" id="tsfb-${id}"></span></div>`);
@@ -468,12 +550,20 @@ function answerMcq(id,i,j){
     save(); bookOrMark(id);
   }
 }
-function bookOrMark(id){ if(id.startsWith("book")) checkBookDone(); else markDone(id); }
+function bookOrMark(id){ if(id.startsWith("tb")) checkTbDone(); else if(id.startsWith("book")) checkBookDone(); else markDone(id); }
+function checkTbDone(){ if(TB.filter(x=>bkOn(x.k)).every(x=>STATE.res[x.k])) markDone("tb"); }
+function rTextbook(){
+  card(`<h2>📚 Учебник</h2><p class="muted">Задания со страниц учебника. Статьи для чтения (стр. 13 и 24) читайте в книге, здесь только упражнения. Аудио и speaking не включены.</p>`);
+  TB.filter(x=>bkOn(x.k)).forEach(x=>{
+    card(`<div class="sub"><span class="src">📚 Учебник</span> ${x.src}</div><p class="muted">${x.ins}</p>${x.t==="gap"?gapBlock(x.k,x.x):`<div id="h-${x.k}"></div>`}`);
+    if(x.t==="mcq") rMcq(x.k,"","",x.x,$("h-"+x.k));
+  });
+}
 
 /* ---- Gap engine: {ans|alt} (hint) ---- */
 function gapHTML(id,text){
   let k=0; GAPS[id]=[];
-  return text.replace(/\{([^}]+)\}/g,(m,a)=>{ GAPS[id].push(a.split("|")); return `<input class="gap" id="${id}-g${k++}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+  return text.replace(/\{([^}]+)\}/g,(m,a)=>{ GAPS[id].push(a.split("|")); return `<input class="gap${a.split("|")[0].length>24?" wide":""}" id="${id}-g${k++}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
 }
 const GAPS={};
 function checkGaps(id){
@@ -543,9 +633,9 @@ function checkJoin(){
 /* ---- Coursebook ---- */
 function bkOn(k){ return !window.MIRAE_PICK || MIRAE_PICK.has("e:"+k); }
 function rBook(){
-  card(`<h2>📘 Coursebook check</h2>
+  card(`<h2>📘 Practice (adapted)</h2>
   <p class="muted">Practice based on your coursebook pages (2B, 3.5, 4.2, Grammar Bank) — do it here and check yourself.</p>
-  ${bkOn("book204")?`<div class="sub">🎧 Listening 2.04 · What makes a good story?</div>
+  ${bkOn("book204")?`<div class="sub"><span class="src">📚 Учебник</span> стр. 20 · Ex 2A–2B · 🎧 2.04 What makes a good story?</div>
   <p class="muted">A. Listen to three people talking about what makes a good story. Which ideas do they mention? Make notes. B. Listen again and complete the sentences with the words in the box.</p>
   <iframe title="Audio 2.04" width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnot-bed-skul%2Fspeakout-3e-b1-sb-020-audio-2-04&color=%234b2d7a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>
   <p class="muted"><a href="https://soundcloud.com/not-bed-skul/speakout-3e-b1-sb-020-audio-2-04" target="_blank" rel="noopener">Open on SoundCloud</a></p>
@@ -601,6 +691,7 @@ function storyInput(){
 
 /* ---- Send ---- */
 const NAMES={book204:"Listening 2.04",warm:"Warm-up (sorting)",choose:"Choose",meaning:"Meaning",story:"Story gaps",fix:"Fix it",join:"Join",book2a:"Book · Find the mistake",book2b:"Book · Blog text",book135a:"Book · just/already/yet",book135c:"Book · for/since"};
+TB.forEach(x=>{ NAMES[x.k]="📚 "+x.src; });
 function rSend(){
   const rows=Object.keys(NAMES).map(k=>{ const r=STATE.res[k]; return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?`<b>${r.score} / ${r.total}</b>`:'<span class="muted">not done</span>'}</td></tr>`; }).join("");
   const s=storyStats(STATE.story||"");
@@ -623,6 +714,7 @@ function buildReport(){
 }
 /* отчёт по одному заданию — кнопка «Send this task» под каждой вкладкой */
 const TASK_KEYS={book:["book204","book2a","book2b","book135a","book135c"]};
+TASK_KEYS.tb=TB.map(x=>x.k);
 function buildTaskReport(id){
   const tab=TABS.find(t=>t.id===id), title=tab?tab.t.replace(/^\S+ · /,""):id;
   let t=`📒 <b>Present Perfect vs Past Simple B1 · ${esc(title)}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`;
@@ -668,9 +760,10 @@ const BLOCKS={
 Object.keys(BLOCKS).forEach(id=>{ const B=BLOCKS[id]; if(B.arr) B.n=B.arr.length; });
 const bkeys=["book204","book2a","book2b","book135a","book135c"];
 /* задания в порядке вкладок урока: Warm-up, Learn, Choose, Meaning, Story gaps, Fix it, Join, Coursebook, Your story */
-const BOOKP={g:"📘 Coursebook",t:[{k:"e:book204",n:"Listening 2.04 · What makes a good story? (complete the sentences)"},{k:"e:book2a",n:"Find the mistake · Choose the best correction"},{k:"e:book2b",n:"Blog text · Past Simple or Present Perfect"},{k:"e:book135a",n:"Sentences · just / already / yet and Past Simple"},{k:"e:book135c",n:"for / since and tense · Choose A, B or C"}]};
+const BOOKP={g:"📘 Practice",t:[{k:"e:book204",n:"Listening 2.04 · What makes a good story? (complete the sentences)"},{k:"e:book2a",n:"Find the mistake · Choose the best correction"},{k:"e:book2b",n:"Blog text · Past Simple or Present Perfect"},{k:"e:book135a",n:"Sentences · just / already / yet and Past Simple"},{k:"e:book135c",n:"for / since and tense · Choose A, B or C"}]};
 window.MIRAE_PARTS=TABS.filter(x=>x.id!=="send").map(x=>{
   if(x.id==="book") return BOOKP;
+  if(x.id==="tb") return {g:"📚 Учебник",t:TB.map(y=>({k:"e:"+y.k,n:y.src}))};
   const B=BLOCKS[x.id];
   if(B) return {g:B.g,t:Array.from({length:B.n},(_,i)=>({k:"b:"+x.id+":"+i,n:B.arr?B.name(B.arr[i],i):B.name(i)}))};
   return {g:x.t,t:[{k:"t:"+x.id,n:x.t.replace(/^\S+ · /,"")+(x.id==="write"?" — writing 80–150 words + speaking":"")}]};
