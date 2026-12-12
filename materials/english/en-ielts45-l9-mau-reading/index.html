@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 4–5 · Lesson 9 · People’s lives: Reading 2 · MIRAÉ</title>
+<meta name="theme-color" content="#0B1535">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161a2b;--muted:#636a80;--line:#e6e8f0;--ok:#18935a;--okbg:#e6f7ee;--bad:#d23f3f;--badbg:#fdecec;--indigo:#0B1535;--indigo2:#1E2A56;--gold:#D4AF7C;--ivory:#F8F7F2;--silver:#C0C6D4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,var(--indigo),var(--indigo2));background-attachment:fixed;color:var(--ink);line-height:1.55;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.hero{background:url(../../../img/scene-en.svg) bottom/100% 110px no-repeat;margin:0 -14px 10px;padding:40px 18px 120px;color:#fff}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(212,175,124,.5);color:var(--gold);padding:3px 10px;border-radius:99px}
+.hero h1{margin:8px 0 4px;font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--gold);font-size:clamp(34px,8vw,50px);line-height:1.1}
+.hero p,.who{margin:0;color:var(--silver)}.who{font-size:14px;margin-top:8px}
+.card{background:var(--ivory);color:#1a2040;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 14px #0003}
+.card h2{margin:0 0 6px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:29px;color:var(--indigo);line-height:1.15}
+.muted{color:var(--muted);font-size:14.5px}
+button{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#eceef4;color:var(--ink);margin:4px 4px 4px 0}
+button:active{transform:scale(.97)}button.primary{background:var(--indigo);color:var(--gold)}button.sm{font-size:14px;padding:6px 12px}button:disabled{opacity:.45}
+input[type=text],textarea,select{font:inherit;padding:8px 10px;border:1.5px solid #cdd1dc;border-radius:11px;background:#fff;max-width:100%}
+textarea{width:100%;margin-top:6px}input.gap{width:150px;text-align:center;padding:3px 8px}select{padding:4px 6px;font-size:15.5px}
+input.ok,select.ok{border-color:var(--ok)!important;background:var(--okbg)!important}input.bad,select.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.ch button{margin:0;padding:5px 11px;background:#fff;border:1.5px solid #ddd8c6;font-size:15px}
+.ch button.on{background:var(--indigo);color:var(--gold)}.ch.ok button.on{background:var(--okbg);color:var(--ink);outline:2px solid var(--ok)}.ch.bad button.on{background:var(--badbg);color:var(--ink);outline:2px solid var(--bad)}.ch .right{outline:2px solid var(--ok)}
+.fix{color:var(--ok);font-weight:700;font-size:14px;margin-left:6px}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;padding:8px 0;z-index:5;scrollbar-width:none;backdrop-filter:blur(6px)}nav::-webkit-scrollbar{display:none}
+nav button{margin:0;font-size:14.5px;white-space:nowrap;background:transparent;color:var(--gold);border:1px solid rgba(212,175,124,.45);border-radius:99px}
+nav button.active{background:var(--gold);color:var(--indigo)}nav .done:after{content:" ✓";color:#8fe0b0}nav button.active.done:after{color:var(--indigo)}
+.bar{height:7px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden;margin:2px 0 4px}.bar div{height:100%;background:var(--gold);width:0;transition:width .4s}
+.hidden{display:none!important}
+.tip{background:var(--okbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}.warn{background:var(--badbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.step{display:inline-block;background:var(--indigo);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.q{padding:10px 0;border-bottom:1px dashed var(--line);line-height:2.1}
+.n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--indigo);color:var(--gold);font-size:13px;font-weight:700;margin-right:6px;padding:0 4px}
+.score,.feedback{font-weight:700;margin-top:8px}.actions{margin-top:12px}
+.pill{display:inline-block;background:#efe9da;border-radius:99px;padding:2px 10px;font-size:14px;margin:2px}
+.story{background:#fffdf6;border:1px solid #eee5c7;border-radius:14px;padding:14px 16px;font-family:Georgia,serif;font-size:17px;line-height:1.75}.story h4{margin:0 0 8px;text-align:center;font-size:20px}.story p{margin:6px 0}
+.hl{background:#fff3a8;padding:0 2px;border-radius:3px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:8px 0}.words>div{background:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.words button{margin:0;padding:6px 9px;background:#f0ece0;flex:none}.emo{font-size:26px}
+.sub{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px}
+.player{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.player audio{width:100%}
+table.res{width:100%;border-collapse:collapse}table.res td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.sendstat{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0B1535;color:#D4AF7C;border-radius:999px;padding:6px 14px;font:600 13px system-ui;opacity:0;transition:opacity .4s;pointer-events:none}.sendstat.on{opacity:.93}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
+<div class="wrap"><div id="sendStat" class="sendstat"></div>
+<div class="hero">
+  <span class="tag">IELTS · Band 4–5 · Lesson 9</span>
+  <h1>Reading 2 · Mau Piailug</h1>
+  <p>People’s lives · True / False / Not Given · Vocabulary</p>
+  <div class="who hidden" id="whoLine"></div>
+</div>
+<div id="login" class="card">
+  <h2>👋 Hi! What's your name?</h2>
+  <p class="muted">Напишите имя — результаты увидит преподаватель.</p>
+  <input type="text" id="nameInput" placeholder="Your name">
+  <div class="actions"><button class="primary" onclick="start()">Start →</button></div>
+</div>
+<div id="app" class="hidden"><div class="bar"><div id="pbar"></div></div><nav id="nav"></nav><div id="pane"></div></div>
+</div>
+<script>
+const TG_TOKEN="9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU",TG_CHAT_ID="347625701";
+const KEY="ielts45_l9_mau_v1",TITLE="IELTS 4–5 · Lesson 9 · People’s lives: Reading 2";
+const $=id=>document.getElementById(id);
+let STATE={name:"",res:{}},liveTm=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(STATE))}catch(e){}if(window.MIRAE&&STATE.name){clearTimeout(liveTm);liveTm=setTimeout(saveLive,2500)}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.name)STATE=Object.assign(STATE,s)}catch(e){}}
+function saveLive(){if(!window.MIRAE||!STATE.name)return;MIRAE.live(plain(rep(ALL_EX())));const st=$("sendStat");st.textContent="✓ Результаты сохраняются, преподаватель их видит";st.className="sendstat on";setTimeout(()=>st.className="sendstat",4000)}
+function plain(t){return t.replace(/<\/?b>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function norm(s){s=" "+String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"—–-]/g," ")+" ";s=s.replace(/n't /g," not ").replace(/ can not /g," cannot ");return s.replace(/\s+/g," ").trim()}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ===== CONTENT ===== */
+
+const NAMES={pre:"Before reading: problems at sea",q2:"Read quickly: 2 questions",tf4:"Statements 1–3: T / F / NG",tf5:"Statements 1–7: T / F / NG",v1:"Words: what do you think?",v2:"Words: choose the best option",v3:"-er / -or: what does it mean?",v4:"Words in italics",d6:"Talk: traditional skills"};
+const P=["In early 1976, Mau Piailug, a fisherman, led an expedition in which he sailed a traditional Polynesian boat across 2,500 miles of ocean from Hawaii to Tahiti. The Polynesian Voyaging Society had organised the expedition. Its purpose was to find out if seafarers in the distant past could have found their way from one island to the other without navigational instruments, or whether the islands had been populated by accident. At the time, Mau was the only man alive who knew how to navigate just by observing the stars, the wind and the sea.",
+"He had never before sailed to Tahiti, which was a long way to the south. However, he understood how the wind and the sea behave around islands, so he was confident he could find his way. The voyage took him and his crew a month to complete and he did it without a compass or charts.",
+"His grandfather began the task of teaching him how to navigate when he was still a baby. He showed him pools of water on the beach to teach him how the behaviour of the waves and wind changed in different places. Later, Mau used a circle of stones to memorise the positions of the stars. Each stone was laid out in the sand to represent a star.",
+"The voyage proved that Hawaii’s first inhabitants came in small boats and navigated by reading the sea and the stars. Mau himself became a keen teacher, passing on his traditional secrets to people of other cultures so that his knowledge would not be lost. He explained the positions of the stars to his students, but he allowed them to write things down because he knew they would never be able to remember everything as he had done."];
+const WRD=[["expedition","экспедиция"],["navigate","вести судно, ориентироваться"],["navigational instruments","навигационные приборы"],["populated","заселён (людьми)"],["by accident","случайно"],["compass","компас"],["charts","морские карты"],["pools","небольшие водоёмы, лужи"],["memorise","запомнить"],["represent","изображать; быть знаком чего-то"],["inhabitants","жители"],["keen","увлечённый, страстный"],["seafarer","человек, плавающий по морю"],["confident","уверенный"]];
+function passage(hl){const ps=P.map((p,i)=>`<p>${(hl&&i===0?p.replace(/purpose|boat|Polynesian Voyaging Society/g,'<span class="hl">$&</span>'):p)} <button class="sm" onclick="say(P[${i}])">🔊</button></p>`).join("");
+ card(`<details open><summary><b>📖 The passage · Mau Piailug, ocean navigator</b></summary><div class="story"><h4>Mau Piailug, ocean navigator</h4><p><i>Mau sailed from Hawaii to Tahiti using traditional methods.</i></p>${ps}</div></details>`)}
+const Q2=["What question did Mau want to answer by making his voyage? {*if it was possible for seafarers in the past to sail from Hawaii to Tahiti without navigational instruments|how long it takes to sail from Hawaii to Tahiti|how to build a traditional Polynesian boat}","How did the voyage change Mau’s life? {He became a fisherman.|*He started to teach his skills.|He moved to Tahiti.}"];
+const TF4=["The <i>purpose</i> of Mau’s voyage was to find the quickest route between Hawaii and Tahiti. {True|*False|Not Given}","The <i>purpose</i> of Mau’s voyage was to find out if navigating between islands had been possible in the past. {*True|False|Not Given}","Mau’s <i>boat</i> belonged to the <i>Polynesian Voyaging Society</i>. {True|False|*Not Given}"];
+const TF5=["<i>At the time</i> of his voyage, Mau had unique navigational skills. {*True|False|Not Given}","Mau was familiar with the sea around <i>Tahiti</i>. {True|*False|Not Given}","Mau thought it would be difficult to use a <i>compass</i> and charts. {True|False|*Not Given}","Mau’s <i>grandfather</i> was his only teacher. {True|False|*Not Given}","Mau used <i>stones</i> to learn where each star was situated in the sky. {*True|False|Not Given}","The <i>first inhabitants</i> of Hawaii could read and write. {True|False|*Not Given}","Mau expected his <i>students</i> to memorise the positions of the stars. {True|*False|Not Given}"];
+const V2=["<b>seafarers</b> {people who live on islands|*people who travel by sea}","<b>confident</b> {*certain about your ability to do things well|worried about your ability to do something}","<b>charts</b> {diagrams|*maps of the sea or the sky}","<b>pools</b> {*small areas of water|beds for babies}","<b>laid out</b> {*arranged in a pattern|found}","<b>represent</b> {look like|*be a sign or symbol for something}"];
+const V3=["<b>researcher</b> = {*someone who does research|a place for research|something that is researched}","<b>bottle opener</b> = {*a device for opening bottles|someone who opens bottles in a factory|a place where bottles are made}","<b>bystander</b> = {*someone who is / was standing nearby|a type of boat|someone who stands in a queue}","<b>communicator</b> = {*someone who communicates|a machine for talking|someone who is always silent}"];
+const V4=["<i>Cyclists</i> tend to have more accidents than <i>motorists</i>.<br>cyclists = {*people who ride bicycles|people who drive cars|people who walk}<br>motorists = {people who ride bicycles|*people who drive cars|people who walk}","Studies show that open, extrovert people are more <i>likeable</i> than quiet, reserved types.<br>likeable = {*can be liked, easy to like|can be counted|full of likes}","Moreover, <i>liquefying</i> gas makes it safer and easier to transport.<br>liquefying = {*making into a liquid|making into a gas|making into ice}","The islands were <i>undoubtedly</i> visited by <i>prehistoric voyagers</i>.<br>undoubtedly = {*certainly|probably|never}<br>prehistoric voyagers = {*people who travelled by sea before historical times|people who study history|people who build ships}","In ancient times, the river was <i>navigable</i> for nearly one thousand miles.<br>navigable = {*possible to navigate|impossible to see|very dangerous}","The film ‘Titanic’ has been <i>remade</i> several times.<br>remade = {*made again|made worse|never made}","<i>Informants</i> in different countries have helped to <i>simplify</i> the process.<br>informants = {*people who give information|people who ask for information|machines that give information}<br>simplify = {*make more simple|make more difficult|make shorter}","The roads are often <i>impassable</i> in winter due to snow.<br>impassable = {*cannot be passed along|easy to drive on|very fast}"];
+
+
+let TABS=[{id:"read",t:"1 · 📖 Read",ex:["pre","q2"]},{id:"tf",t:"2 · ✅ True / False",ex:["tf4","tf5"]},{id:"voc",t:"3 · 🔤 Words",ex:["v1","v2","v3","v4"]},{id:"talk",t:"4 · 🗣 Talk",ex:["d6"]},{id:"send",t:"🚀 Send",ex:[]}];
+
+/* MIRAÉ: каждое упражнение — отдельное задание для домашки */
+window.MIRAE_PARTS=TABS.filter(t=>t.ex.length).map(t=>({g:t.t.replace(/^\S+ · /,""),t:t.ex.map(e=>({k:"e:"+e,n:NAMES[e]}))}));
+const PICK=window.MIRAE_PICK||null;
+if(PICK){PICK.used=true;TABS.forEach(t=>t.ex=t.ex.filter(e=>PICK.has("e:"+e)));TABS=TABS.filter(t=>t.id==="send"||t.ex.length)}
+const show=e=>!PICK||PICK.has("e:"+e);
+const ALL_EX=()=>TABS.reduce((a,t)=>a.concat(t.ex),[]);
+
+/* ===== ENGINE ===== */
+let cur=TABS[0].id;
+function start(){const n=$("nameInput").value.trim();if(!n){$("nameInput").focus();return}
+  if(STATE.name&&STATE.name!==n)STATE={name:n,res:{}};STATE.name=n;save();
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("whoLine").textContent="Student: "+n;$("whoLine").classList.remove("hidden");go(cur)}
+function tabDone(t){return t.ex.length&&t.ex.every(e=>STATE.res[e])}
+function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button id="nb-${t.id}" class="${t.id===cur?"active":""} ${tabDone(t)?"done":""}" onclick="go('${t.id}')">${t.t}</button>`).join("");
+  const all=ALL_EX();$("pbar").style.width=(all.length?Math.round(100*all.filter(e=>STATE.res[e]).length/all.length):0)+"%";
+  const a=$("nb-"+cur);if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
+function go(id){cur=id;renderNav();scrollTo({top:0,behavior:"smooth"});$("pane").innerHTML="";
+  R[id]();
+  const i=TABS.findIndex(t=>t.id===id),T=TABS[i];
+  if(T.ex.length)$("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" onclick="redo('${id}')">🔁 Сделать раздел заново</button></div>`);
+  if(i<TABS.length-1)$("pane").insertAdjacentHTML("beforeend",`<div class="actions" style="text-align:right"><button class="primary" style="background:var(--gold);color:var(--indigo)" onclick="go('${TABS[i+1].id}')">Next: ${TABS[i+1].t.replace(/^\S+ · /,"")} →</button></div>`)}
+function redo(id){if(!confirm("Начать этот раздел заново? Прежние ответы сотрутся."))return;TABS.find(t=>t.id===id).ex.forEach(e=>delete STATE.res[e]);save();go(id)}
+function card(h){$("pane").insertAdjacentHTML("beforeend",`<div class="card">${h}</div>`);return $("pane").lastElementChild}
+function setRes(id,r){STATE.res[id]=r;save();renderNav()}
+const EX={};
+const BTNS=id=>`<div class="actions"><button class="primary" onclick="chk('${id}')">Check</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`;
+/* sels: {answer} — выбор из списка bank; {a~b} — допустимы оба; {A|*B|C} — кнопки, * = верный (без * — проверяет учитель); {=word|alt} — вписать */
+function sels(id,items,host,bank,n0){const g=[];let h="";
+  items.forEach((t,i)=>{h+='<div class="q">'+(n0?`<span class="n">${n0+i}</span>`:"")+t.replace(/\{([^}]+)\}/g,(m,a)=>{const gid=id+"-g"+g.length;
+    if(a[0]=="="){g.push({a:a.slice(1).split("|")});return `<input type="text" class="gap" id="${gid}" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+    if(a.includes("|")){const o=a.split("|"),c=o.find(x=>x[0]=="*"),O=o.map(x=>x.replace(/^\*/,""));g.push({a:c?[c.slice(1)]:null});
+      return `<span class="ch" id="${gid}">${O.map(x=>`<button onclick="pick('${gid}',this)">${x}</button>`).join("")}</span>`}
+    g.push({a:a.split("~")});return `<select id="${gid}"><option value="">…</option>${bank.map(b=>`<option>${b}</option>`).join("")}</select>`})+"</div>"});
+  host.insertAdjacentHTML("beforeend",h+BTNS(id));EX[id]={g}}
+function pick(g,b){const s=$(g);s.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");s.dataset.v=b.textContent}
+const gv=e=>e.tagName=="SPAN"?(e.dataset.v||""):e.value;
+function chk(id){const D=EX[id];let ok=0,n=0;const wrong=[],lines=[];
+  D.g.forEach((x,i)=>{const e=$(id+"-g"+i),val=gv(e),f=e.nextElementSibling;if(f&&f.classList.contains("fix"))f.remove();
+    if(x.a){n++;const good=x.a.some(a=>norm(a)===norm(val));e.classList.remove("ok","bad");e.classList.add(good?"ok":"bad");
+      if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>b.classList.remove("right"));
+      if(good)ok++;else{wrong.push(`${i+1}) "${val||"—"}" (✓ ${x.a[0]})`);
+        if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>{if(norm(b.textContent)===norm(x.a[0]))b.classList.add("right")});
+        else e.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x.a[0])}</span>`)}}
+    else lines.push(`${i+1}) ${val||"—"}`)});
+  $(id+"-score").textContent=n?`Score: ${ok} / ${n}`+(ok===n?" 🔥":" · исправьте красные и нажмите Check ещё раз"):"Saved ✓ — your teacher will check your answers";
+  if(n){const H=(STATE.hist=STATE.hist||{}),a=(H[id]=H[id]||[]),p=a[a.length-1];
+    if(!p||p.s!==ok||p.w.join("|")!==wrong.join("|")){a.push({s:ok,t:n,w:wrong.slice()});if(a.length>12)a.splice(1,1)}}
+  D.done=1;setRes(id,{score:ok,total:n,wrong,lines})}
+/* opn: письменные ответы (обсуждение) — уходят учителю */
+function opn(id,prompts,host){host.insertAdjacentHTML("beforeend",prompts.map((p,i)=>`<div class="q"><span class="n">${i+1}</span>${p}<textarea id="${id}-t${i}" rows="2" placeholder="Write 2–3 sentences…"></textarea></div>`).join("")+
+  `<div class="actions"><button class="primary" onclick="saveOpen('${id}')">Save</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`);EX[id]={n:prompts.length}}
+function saveOpen(id){const lines=[];for(let i=0;i<EX[id].n;i++){const t=$(`${id}-t${i}`).value.trim();lines.push(`${i+1}) ${t||"—"}`)}
+  setRes(id,{score:0,total:0,wrong:[],lines});$(id+"-score").textContent="Saved ✓ — your teacher will read it"}
+const aud=(id,src)=>`<div class="player"><audio id="${id}" controls preload="metadata" src="${src}"></audio><div><button class="sm" onclick="$('${id}').currentTime=Math.max(0,$('${id}').currentTime-5)">⏪ 5 sec</button><button class="sm" onclick="$('${id}').playbackRate=.8">🐢 0.8×</button><button class="sm" onclick="$('${id}').playbackRate=1">1×</button></div><div class="warn hidden" id="${id}E">Аудио пока не загружено (${src}). Попросите преподавателя добавить файл.</div></div>`;
+
+
+
+const hint=h=>`<div class="tip">${h}</div>`;
+const warn=h=>`<div class="warn">${h}</div>`;
+function ex(id,items,title,bank,intro,n0){if(show(id))sels(id,items,card(`<div class="step">${NAMES[id]}</div><h2>${title}</h2>${intro||""}`),bank,n0===undefined?1:n0)}
+const wl=a=>a.map(x=>`<div><button onclick="say('${x[0].replace(/'/g,"\\'")}')">🔊</button><div><b>${x[0]}</b><br><span class="muted">${x[1]}</span></div></div>`).join("");
+const AUDF=(id,src,lab,note)=>`<div class="player"><b>${lab}</b>${note?`<p class="muted" style="margin:2px 0">${note}</p>`:""}<audio id="${id}" controls preload="metadata" src="${src}" onerror="document.getElementById('${id}E').classList.remove('hidden')"></audio><div><button class="sm" onclick="$('${id}').currentTime=Math.max(0,$('${id}').currentTime-5)">⏪ 5 sec</button><button class="sm" onclick="$('${id}').playbackRate=.8">🐢 0.8×</button><button class="sm" onclick="$('${id}').playbackRate=1">1×</button></div><div class="warn hidden" id="${id}E">Аудио пока не загружено (файл <b>${src}</b>). Преподаватель добавит запись — а пока можно сделать остальные задания.</div></div>`;
+function essay(id,prompt,host,min){opn(id,[prompt],host);const ta=$(id+"-t0");ta.rows=14;ta.placeholder="Write your essay here…";const c=document.createElement("div");c.className="muted";c.id=id+"-wc";c.textContent="0 words (minimum "+min+")";ta.insertAdjacentElement("afterend",c);ta.addEventListener("input",()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;c.textContent=n+" words (minimum "+min+")"+(n>=min?" ✓":"")})}
+
+
+
+const TFTIP=hint("<b>Как решать True / False / Not Given:</b><br>✅ <b>TRUE</b> — в тексте сказано <u>то же самое</u>.<br>❌ <b>FALSE</b> — в тексте сказано <u>противоположное</u>.<br>❔ <b>NOT GIVEN</b> — об этом в тексте <u>ничего нет</u>.<br>Шаг 1: найдите в тексте слова из утверждения (они в <i>курсиве</i>). Шаг 2: прочитайте то предложение медленно. Шаг 3: выберите.");
+function rRead(){
+ card(`<div class="step">Step 1</div><h2>Words you need</h2>${hint("Нажмите 🔊 — послушайте слово. Прочитайте слова <b>до</b> текста: так читать будет легче.")}<div class="words">${wl(WRD)}</div>`);
+ if(show("pre"))opn("pre",["What problems do you think sailors might have when they cross oceans in small boats? <span class=\"muted\">(Напишите 2–3 идеи по-английски или по-русски: <i>storms, no food, get lost…</i>)</span>"],card(`<div class="step">Step 2 · ${NAMES.pre}</div>`));
+ card(`<div class="step">Step 3</div><h2>Read the passage</h2>${hint("Читайте <b>медленно, абзац за абзацем</b>. Нажимайте 🔊 у абзаца и слушайте. Незнакомые слова можно пропустить — сначала поймите, о чём текст.")}`);
+ passage(0);
+ ex("q2",Q2,"Read the passage quickly",null,hint("Не переводите всё. Ищите ответ в <b>первом</b> абзацу (вопрос 1) и в <b>последнем</b> (вопрос 2)."))}
+function rTf(){
+ passage(1);
+ card(`<div class="step">Exam advice</div><h2>True / False / Not Given</h2>${TFTIP}<ul><li>Find words and phrases in the passage which are the same as or similar to words and phrases in the statements.</li><li>Choose TRUE if the question says the same as the passage.</li><li>Choose FALSE if the question says something which is the opposite of information in the passage.</li><li>Choose NOT GIVEN if you cannot find anything in the passage about the information in the question.</li></ul>`);
+ ex("tf4",TF4,"Find the words in italics in the first three sentences, then decide",null,hint("Слова <i>purpose</i>, <i>boat</i>, <i>Polynesian Voyaging Society</i> подсвечены жёлтым в тексте выше (первый абзац)."));
+ card(`<details><summary><b>Почему так? (откройте после проверки)</b></summary><p>1 — FALSE: цель была узнать, возможно ли было плавать <i>без приборов</i>, а не найти быстрый маршрут.<br>2 — TRUE: «find out if seafarers in the distant past could have found their way…» — то же самое.<br>3 — NOT GIVEN: экспедицию организовало Общество, но не сказано, что лодка <i>принадлежала</i> ему.</p></details>`);
+ ex("tf5",TF5,"Read statements 1–7",null,hint("Сначала найдите в тексте слова в курсиве, потом решайте."));
+ card(`<details><summary><b>Почему так? (откройте после проверки)</b></summary><p>1 TRUE — Mau was the only man alive who could navigate by the stars, the wind and the sea.<br>2 FALSE — he had never before sailed to Tahiti.<br>3 NOT GIVEN — «without a compass or charts» есть, но что он думал об этом — нет.<br>4 NOT GIVEN — дедушка <i>начал</i> учить, но не сказано, что он был единственным учителем.<br>5 TRUE — a circle of stones to memorise the positions of the stars.<br>6 NOT GIVEN — они плавали по морю и звёздам, но про чтение и письмо ничего нет.<br>7 FALSE — он <i>разрешил</i> ученикам записывать, потому что знал, что всё не запомнить.</p></details>`)}
+function rVoc(){
+ card(`<div class="step">Words</div><h2>Working out the meanings of words</h2>${hint("Когда вы не знаете слово — посмотрите на <b>контекст</b> (слова вокруг) и на <b>части слова</b> (приставки и окончания).")}`);
+ if(show("v1"))opn("v1",["<b>seafarers</b> — what do you think it means?","<b>confident</b> — what do you think it means?","<b>charts</b> — what do you think it means?","<b>pools</b> — what do you think it means?","<b>laid out</b> — what do you think it means?","<b>represent</b> — what do you think it means?"],card(`<div class="step">Exercise 1 · Find the words in the passage</div>${hint("Найдите каждое слово в тексте, прочитайте предложение и напишите свою догадку (по-русски можно).")}`));
+ ex("v2",V2,"Now choose the best option for each word",null,hint("Сравните с вашей догадкой."));
+ card(`<div class="step">Exercise 3</div><h2>Word parts</h2><div class="story"><p><b>seafarer</b> — connected with sea<br><b>-er</b> or <b>-or</b> on the end means «someone / something which does a thing».<br>= someone who ‘seafares’ = someone who does something connected with the sea — perhaps a sailor?</p></div>${hint("<b>-er / -or</b> в конце слова = человек или предмет, который что-то делает. <i>teach → teacher</i>, <i>play → player</i>.")}`);
+ ex("v3",V3,"What do these words mean?");
+ ex("v4",V4,"What do the words in italics mean?",null,hint("Подсказки: <b>un-</b> и <b>im-</b> = не · <b>re-</b> = снова · <b>-able</b> = можно · <b>-ify</b> = делать · <b>-ant</b> = человек · <b>-ist</b> = человек (профессия)."))}
+function rTalk(){
+ if(show("d6"))opn("d6",["What traditional skills and knowledge do people in your family have? <span class=\"muted\">(<i>My grandmother knows how to… / In my family, people can…</i>)</span>","Do you think it’s important to preserve traditional skills and knowledge? Why? / Why not? <span class=\"muted\">(<i>I think it’s important because… / On the other hand…</i>)</span>"],card(`<div class="step">Discussion</div><h2>Talk about it</h2>${hint("Ответьте 3–4 предложениями: ответ → причина → пример. Потом скажите это вслух!")}`))}
+const R={read:rRead,tf:rTf,voc:rVoc,talk:rTalk,send:rSend};
+
+function rSend(){
+  const rows=ALL_EX().map(k=>{const r=STATE.res[k];return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?(r.total?`<b>${r.score} / ${r.total}</b>`:"✍️ saved"):'<span class="muted">not done</span>'}</td></tr>`}).join("");
+  card(`<h2>🚀 Send to your teacher</h2><table class="res">${rows}</table>
+  <div class="actions"><button class="primary" onclick="sendResults(null,this)">Send all results 📩</button><button class="sm" onclick="if(confirm('Start again from zero?')){STATE={name:STATE.name,res:{},hist:STATE.hist};save();go(TABS[0].id)}">Reset</button></div><div class="feedback" id="sendFb"></div>`);
+}
+function rep(ids){let t=`🏖 <b>${TITLE}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`,tot=0,max=0,fin=0;
+  ids.forEach(k=>{const r=STATE.res[k];if(!r){t+=`\n▫️ ${NAMES[k]}: —`;return}
+    if(r.total){const H=(STATE.hist||{})[k]||[],a=H[0]||{s:r.score,t:r.total,w:r.wrong},z=H[H.length-1]||a;
+      tot+=a.s;fin+=z.s;max+=a.t;
+      t+=`\n${z.s===z.t?"✅":"🔸"} <b>${NAMES[k]}: ${z.s}/${z.t}</b>`+(H.length>1?` · с 1-й попытки ${a.s}/${a.t} · попыток: ${H.length}`:"");
+      const bad=H.filter(h=>h.w.length);
+      (bad.length?bad:[a]).filter(h=>h.w.length).slice(0,5).forEach(h=>{if(H.length>1)t+=`\n   ✗ попытка ${H.indexOf(h)+1} (${h.s}/${h.t}):`;h.w.forEach(w=>t+=`\n   • ${esc(w)}`)});
+      if(bad.length>5)t+=`\n   … ещё ошибочных попыток: ${bad.length-5}`}
+    else t+=`\n✍️ <b>${NAMES[k]}</b> (проверить вручную)`;
+    (r.lines||[]).forEach(w=>t+=`\n   ${esc(w)}`)});
+  if(max)t+=`\n\n<b>Total с 1-й попытки: ${tot}/${max}</b>`+(fin!==tot?` · после исправлений: ${fin}/${max}`:"");return t}
+function chunks(text){const out=[];let c="";text.split("\n").forEach(l=>{if((c+"\n"+l).length>3800){out.push(c);c=l}else c=c?c+"\n"+l:l});if(c)out.push(c);return out}
+async function sendResults(ids,btn){const all=!ids;ids=ids||ALL_EX();const fb=$(all?"sendFb":ids[0]+"-fb"),text=rep(ids);
+  if(btn)btn.disabled=true;fb.textContent="Sending…";
+  try{for(const part of chunks(text)){const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})});const j=await r.json();if(!j.ok)throw new Error(j.description)}
+    fb.textContent="✅ Sent! Well done!"}
+  catch(e){fb.innerHTML="Couldn't send ("+esc(e.message)+"). Copy the text and send it to your teacher:<textarea readonly style='min-height:150px'>"+esc(plain(text))+"</textarea>"}
+  if(btn)btn.disabled=false}
+
+load();if(STATE.name)$("nameInput").value=STATE.name;
+$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+if(window.MIRAE&&MIRAE.user){$("nameInput").value=MIRAE.user;start()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearTimeout(liveTm);saveLive()}});
+addEventListener("pagehide",()=>saveLive());
+</script>
+</body>
+</html>
