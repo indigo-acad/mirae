@@ -76,6 +76,42 @@ window.MATERIALS=[
   "level": "band 4–5"
  },
  {
+  "id": "en-ielts45-l9-mau-reading",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 9 · People’s lives: Reading 2 (Mau Piailug)",
+  "path": "materials/english/en-ielts45-l9-mau-reading/",
+  "level": "band 4–5"
+ },
+ {
+  "id": "en-ielts45-l10-language",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 10 · People’s lives: слова, spelling, Review Units 1–2",
+  "path": "materials/english/en-ielts45-l10-language/",
+  "level": "band 4–5"
+ },
+ {
+  "id": "en-ielts45-l11-listen-speak",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 11 · People’s lives: Listening и Speaking",
+  "path": "materials/english/en-ielts45-l11-listen-speak/",
+  "level": "band 4–5"
+ },
+ {
+  "id": "en-ielts45-l12-writing",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 12 · People’s lives: Writing Task 2",
+  "path": "materials/english/en-ielts45-l12-writing/",
+  "level": "band 4–5"
+ },
+ {
   "id": "en-ielts-unit1-places",
   "section": "english",
   "kind": "trainer",
