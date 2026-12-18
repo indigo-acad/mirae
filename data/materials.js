@@ -632,6 +632,14 @@ window.MATERIALS=[
   "level": "дошкольник"
  },
  {
+  "id": "kid-wash",
+  "section": "kids",
+  "kind": "game",
+  "title": "Умой лисичку",
+  "path": "materials/kids/kid-wash/",
+  "level": "дошкольник"
+ },
+ {
   "id": "lesson-h1-ren",
   "section": "course",
   "kind": "lesson",
