@@ -604,7 +604,8 @@ function layoutYard() {
   hEls.forEach((e, b) => placeB(b));
   if (hHid.dataset.s) hHid.style.left = hx(+hHid.dataset.s) + "px";
 }
-window.addEventListener("resize", layoutYard);
+/* re-fit the buckets whenever the free space changes (window, hint text, bubble) */
+if (window.ResizeObserver) new ResizeObserver(() => layoutYard()).observe($("yard").parentElement); else window.addEventListener("resize", layoutYard);
 function placeB(b, dy) { hEls[b].style.transform = `translate(${hx(hSlots[b])}px, ${hUp[b] ? -hBW * .82 : (dy || 0)}px)`; }
 function showHider(slot, on) {
   hHid.dataset.s = slot; hHid.style.left = hx(slot) + "px";
