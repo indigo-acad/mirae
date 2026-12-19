@@ -632,6 +632,14 @@ window.MATERIALS=[
   "level": "дошкольник"
  },
  {
+  "id": "kid-picnic",
+  "section": "kids",
+  "kind": "game",
+  "title": "Пикник лисички",
+  "path": "materials/kids/kid-picnic/",
+  "level": "дошкольник"
+ },
+ {
   "id": "lesson-h1-ren",
   "section": "course",
   "kind": "lesson",
