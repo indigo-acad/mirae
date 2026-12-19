@@ -632,11 +632,11 @@ window.MATERIALS=[
   "level": "дошкольник"
  },
  {
-  "id": "kid-wash",
+  "id": "kid-picnic",
   "section": "kids",
   "kind": "game",
-  "title": "Умой лисичку",
-  "path": "materials/kids/kid-wash/",
+  "title": "Пикник лисички",
+  "path": "materials/kids/kid-picnic/",
   "level": "дошкольник"
  },
  {
