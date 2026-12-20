@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Работа над ошибками · 서울대 한국어+ 2B · 17과 · вариант 2</title>
+<style>
+  :root{--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--bg:#f5f6fa;--card:#fff;--accent:#2f5bea;--ok:#1f9d55;--okbg:#e9f8ef;--bad:#d64545;--badbg:#fdeeee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 14px 80px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:30px 0 6px}
+  header h1{font-size:20px;margin:0}
+  .who{font-size:14px;color:var(--muted)}
+  .card{background:var(--card);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px #0000000d}
+  h2{margin:0 0 6px;font-size:20px}
+  h3{margin:4px 0 6px;font-size:17px}
+  .muted{color:var(--muted);font-size:14px}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#eef0f4;color:var(--ink);margin:4px 4px 4px 0}
+  button.primary{background:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input[type=text],textarea{font:inherit;padding:9px 11px;border:1.5px solid #c9ced8;border-radius:9px;width:100%}
+  textarea{min-height:190px;resize:vertical}
+  .ko{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0 8px 104px;z-index:5}
+  nav button{margin:0;font-size:15px}
+  nav button.active{background:var(--ink);color:#fff}
+  nav .done::after{content:" ✓";color:var(--ok)}
+  nav button.active.done::after{color:#8ff0b5}
+  .bar{height:8px;background:#e7e9ef;border-radius:5px;overflow:hidden;margin:8px 0}
+  .bar div{height:100%;background:var(--accent);width:0;transition:width .3s}
+  .big{font-size:21px;font-weight:500;margin:12px 0}
+  .was{display:inline-block;background:var(--badbg);color:var(--bad);border-radius:8px;padding:2px 9px;font-size:14px}
+  .again{display:inline-block;background:#fff4dc;color:#9a6700;border-radius:8px;padding:2px 9px;font-size:14px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .opts.one{grid-template-columns:1fr}
+  .opts button{margin:0;padding:12px;text-align:left;background:#f1f3f7}
+  .opts button:disabled{opacity:1;cursor:default}
+  .opts button.ok{background:var(--okbg);outline:2px solid var(--ok)}
+  .opts button.bad{background:var(--badbg);outline:2px solid var(--bad)}
+  .reading{background:#fffdf5;border:1px solid #efe6c4;border-radius:10px;padding:14px 16px;font-size:16.5px;margin:10px 0}
+  .reading h4{margin:0 0 2px;font-size:18px}
+  .reading .by{color:var(--muted);font-size:14px;margin-bottom:6px}
+  .reading p{margin:4px 0}
+  .gap{font-weight:700;color:#8a93a6;white-space:nowrap}
+  .gap.cur{color:var(--accent);background:#dfe6ff;border-radius:5px;padding:0 4px}
+  mark{background:#ffe58a;padding:0 2px;border-radius:3px}
+  .expl{background:#f3f6ff;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:16px}
+  .expl b.k{color:var(--accent)}
+  .fb{font-weight:700;margin-top:10px}
+  .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+  .tip{background:#fff8e6;border:1px solid #f1dfaa;border-radius:10px;padding:12px 14px;font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .chips button{margin:0;padding:6px 10px;font-size:15px;background:#eef3ff}
+  .check li{margin:3px 0}
+  .check .y{color:var(--ok);font-weight:700}
+  .mic.on{background:var(--bad);color:#fff}
+  .feedback{min-height:24px;margin-top:8px;font-weight:600}
+  .hidden{display:none!important}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
+<div class="wrap">
+<div id="login" class="card">
+  <h2>🔁 17과 · работа над ошибками (вариант 2)</h2>
+  <p class="muted">После проверочной по 17과. Таймера нет, отвечай спокойно. После каждого ответа появится 💡 подсказка: по какому слову в предложении (단서) найти правильный ответ. Ошибки вернутся в конце части, пока ты не ответишь верно.</p>
+  <p class="muted">Части: 1 — те же вопросы ещё раз, 2 — новые предложения, 3 — чтение «найди доказательство», 4 — исправляем фразы из твоего отзыва, 5 — новый отзыв. Когда закончишь, нажми «Отправить учителю».</p>
+  <p>Как тебя зовут?</p>
+  <input type="text" id="nameInput" placeholder="Имя и фамилия" autocomplete="off" onkeydown="if(event.key==='Enter')start()">
+  <p><button class="primary" onclick="start()">Начать →</button></p>
+</div>
+<div id="app" class="hidden">
+  <header><h1 class="ko">17과 · 오답 노트</h1><div class="who">👤 <span id="who"></span></div></header>
+  <nav>
+    <button data-tab="fix">1 · 다시 풀기</button>
+    <button data-tab="new">2 · 새 문장</button>
+    <button data-tab="read">3 · 읽고 찾기</button>
+    <button data-tab="edit">4 · 고쳐 쓰기</button>
+    <button data-tab="write">5 · 나의 후기</button>
+  </nav>
+  <section id="tab-fix"></section>
+  <section id="tab-new"></section>
+  <section id="tab-read"></section>
+  <section id="tab-edit"></section>
+  <section id="tab-write"></section>
+  <div class="card">
+    <h3>📨 Готово?</h3>
+    <p class="muted" id="sumNote"></p>
+    <button class="primary" id="sendBtn" onclick="sendResults()">📨 Отправить учителю</button>
+    <div class="feedback" id="sendFb"></div>
+    <textarea id="copyBox" class="hidden" style="height:180px;font:13px monospace;margin-top:8px"></textarea>
+  </div>
+</div>
+</div>
+<script>
+/* ============ НАСТРОЙКИ ============ */
+const TG_TOKEN   = "9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU";
+const TG_CHAT_ID = "347625701";
+const TITLE = "Работа над ошибками · 서울대 한국어+ 2B · 17과 · вариант 2";
+
+/* ============ ТЕКСТЫ ============ [1] — пропуск. r1, r3, t3 — тексты из проверочной. */
+const TEXTS={
+ r1:{h:"뮤지컬 〈별빛 정원〉 후기", by:"민지",
+  b:"지난 토요일에 친구와 뮤지컬 〈별빛 정원〉을 봤어요. 요즘 인기가 많은 공연이라서 한 달 전에 표를 예매했어요. 공연 시간이 세 시간이라서 길 것 같았는데 줄거리가 흥미로워서 시간이 짧게 느껴졌어요. 주인공은 노래도 잘하고 연기도 잘했어요. 마지막 장면이 너무 감동적이어서 눈물이 났어요. 공연이 끝나자 관객들이 모두 일어나서 박수를 쳤어요. 돈이 하나도 아깝지 않은 공연이었어요!"},
+ r3:{h:"민속 공연 〈사물놀이 한마당〉 후기", by:"안나",
+  b:"한국 문화 수업에서 사물놀이를 배웠는데, 직접 보고 싶어서 민속 공연에 갔어요. 네 사람이 북과 장구 같은 악기를 두드리면서 연주했어요. 소리가 크고 생생해서 가슴이 두근두근했어요. 공연 중간에 연주자들이 관객들에게 박자를 가르쳐 줘서 우리도 같이 박수를 쳤어요. 처음 보는 공연이라서 모든 것이 신기했어요. 다만 자리가 무대에서 너무 멀어서 별 하나를 뺐어요."},
+ s4:{h:"네 사람의 후기 — 마지막 문장", by:"",
+  b:"민지: “돈이 하나도 아깝지 않은 공연이었어요!” / 준호: “표가 5만 원이었는데 정말 돈이 아까워요. 이 연극은 추천하지 않아요.” / 안나: “처음 보는 공연이라서 모든 것이 신기했어요.” / 서연: “불꽃놀이는 최고였지만 사람이 너무 많아서 다시 가고 싶지는 않아요.”"},
+ t3:{h:"기숙사에서 보낸 추석", by:"안나의 일기",
+  b:"이번 추석에 저는 고향에 가지 못하고 기숙사에 남았어요. 친구들이 모두 고향에 내려가서 기숙사가 조용했어요. 혼자 밥을 먹으니까 정말 외로웠어요. 그리고 엄마가 만든 음식이 많이 [3]. 그런데 한국 친구 수진 씨가 저를 자기 집에 초대해 줬어요. 수진 씨 어머니가 한복을 빌려주셨는데, 저한테 아주 잘 어울렸어요. 저녁에는 수진 씨 가족과 같이 송편을 먹고 밖에 나가서 보름달을 구경했어요."},
+ n1:{h:"사진 전시회 후기", by:"지수",
+  b:"지난 일요일에 미술관에서 사진 전시회를 봤어요. 표는 인터넷으로 예매해서 줄을 서지 않았어요. 사진들이 정말 생생하고 작품성이 뛰어났어요. 그런데 사람이 너무 많아서 사진 앞에 오래 서 있을 수 없었어요. 그래서 조금 집중이 안 됐어요. 그래도 표가 만 원이라서 돈이 아깝지 않았어요. 다음에는 평일에 다시 가고 싶어요."},
+ n2:{h:"우리 가족의 명절", by:"민호",
+  b:"우리 가족은 설날과 추석에 모두 큰아버지 댁에 가요. 설날에는 아침에 떡국을 먹고, 어른들께 세배를 드려요. 세뱃돈을 받으면 저는 저금해요. 추석에는 할머니와 같이 송편을 만들어요. 그리고 오후에는 할아버지 산소에 가서 성묘해요. 올해 추석에는 연휴가 짧아서 고향에 못 갔어요. 그래서 가족들이 많이 그리웠어요."},
+ n3:{h:"재즈 콘서트 — 두 사람의 후기", by:"하준, 유나",
+  b:"하준: 어제 처음으로 재즈 콘서트에 갔어요. 표가 비싸서 걱정했는데 연주가 정말 환상적이었어요. 특히 피아노 연주가 생생해서 시간이 짧게 느껴졌어요. 다음 공연도 벌써 예매했어요. / 유나: 하준 씨와 같이 갔는데 저는 재즈를 잘 몰라서 조금 지루했어요. 노래가 없어서 집중이 안 됐어요. 하지만 공연장이 예쁘고 사진을 많이 찍어서 좋은 추억이 됐어요."}
+};
+const CIRC="①②③④⑤⑥";
+
+/* ============ ЗАДАНИЯ ============
+   {p, a, o:[неверные], ex: подсказка (단서 → почему), was: ответ в проверочной, txt/g: текст и пропуск, proof: что подсветить в тексте} */
+const PARTS=[
+ {key:"fix", name:"1 · 다시 풀기", task:"Вопросы, где в проверочной была ошибка. Ответь ещё раз и прочитай 💡.", qs:[
+  {p:"성적이 좋아서 (　　)을 받았어요. 그래서 등록금을 조금만 냈어요.", a:"장학금", o:["추억","세뱃돈","후기"], was:"추억",
+   ex:"단서: <b class=k>성적이 좋아서</b>, <b class=k>등록금을 조금만 냈어요</b> → 학교가 돈을 줬어요.<br>장학금 = 공부를 잘하는 학생이 받는 돈.<br>추억 = 옛날에 있었던 좋은 일의 기억 (‘추억을 받다’ ✗, ‘추억이 되다/있다’ ✓)."},
+  {txt:"r1", p:"이 후기의 내용과 같은 것은?", a:"공연이 끝나고 관객들이 박수를 쳤어요.", o:["공연 시간이 짧아서 아쉬웠어요.","민지 씨는 공연 날 극장에서 표를 샀어요.","민지 씨는 표 값이 아까웠어요."], was:"공연 시간이 짧아서 아쉬웠어요.",
+   proof:["공연 시간이 세 시간이라서 길 것 같았는데","시간이 짧게 느껴졌어요","관객들이 모두 일어나서 박수를 쳤어요"],
+   ex:"공연은 <b class=k>세 시간</b> — 짧지 않았어요. <b class=k>짧게 느껴지다</b> = 재미있어서 짧은 것 <u>같았다</u> (진짜 짧은 것 ✗). ‘아쉬웠어요’도 글에 없어요.<br>정답 문장: <b class=k>관객들이 모두 일어나서 박수를 쳤어요</b>."},
+  {txt:"r3", p:"안나 씨가 별 하나를 뺀 이유는?", a:"자리가 무대에서 멀어서", o:["소리가 너무 작아서","박수를 칠 수 없어서","공연이 지루해서"], was:"소리가 너무 작아서",
+   proof:["소리가 크고 생생해서","다만 자리가 무대에서 너무 멀어서 별 하나를 뺐어요"],
+   ex:"글: 소리가 <b class=k>크고</b> 생생해서 → ‘작아서’는 반대예요.<br>이유는 ‘별 하나를 뺐어요’ 바로 앞에 있어요: <b class=k>다만 자리가 무대에서 너무 멀어서</b>."},
+  {txt:"s4", p:"민지, 준호, 안나, 서연 중에서 공연이 마음에 들지 않은 사람은 누구예요?", a:"준호", o:["민지","안나","서연"], was:"민지",
+   proof:["돈이 하나도 아깝지 않은 공연이었어요!","이 연극은 추천하지 않아요"],
+   ex:"마음에 들다 = 좋다 / <b class=k>마음에 들지 않다</b> = 별로다, 싫다.<br>민지: 돈이 <b class=k>아깝지 않은</b> 공연 → 아주 좋았어요.<br>준호: 돈이 아까워요, <b class=k>추천하지 않아요</b> → 마음에 들지 않았어요."},
+  {txt:"t3", g:3, p:"③에 알맞은 것은?", a:"그리웠어요", o:["부끄러웠어요","지루했어요","생생했어요"], was:"부끄러웠어요",
+   proof:["고향에 가지 못하고","엄마가 만든 음식이 많이"],
+   ex:"단서: <b class=k>고향에 가지 못하고</b> + <b class=k>엄마가 만든 음식</b> → 다시 먹고 싶어요.<br>그립다 = 멀리 있는 사람이나 것이 보고 싶다.<br>부끄럽다 = 실수해서 다른 사람 앞에서 얼굴이 빨개지다."}
+ ]},
+ {key:"new", name:"2 · 새 문장", task:"Новые предложения с теми же словами и конструкциями. Найди 단서 и выбери.", mix:true, qs:[
+  {p:"이번 학기에 성적이 1등이라서 (　　)을 받게 됐어요.", a:"장학금", o:["추억","등록금","세뱃돈"], ex:"단서: <b class=k>성적이 1등</b>, <b class=k>받게 됐어요</b>. 등록금은 학생이 <u>내는</u> 돈."},
+  {p:"어렸을 때 할머니 댁에서 보낸 여름은 저에게 좋은 (　　)이에요.", a:"추억", o:["장학금","후기","행사"], ex:"단서: <b class=k>어렸을 때</b>, <b class=k>보낸 여름</b> → 옛날의 좋은 기억."},
+  {p:"졸업 사진을 보면 학교 때 (　　)이 많이 생각나요.", a:"추억", o:["박자","조상","평"], ex:"단서: <b class=k>사진을 보면</b>, <b class=k>생각나요</b>."},
+  {p:"고향을 떠난 지 1년이 됐어요. 고향 친구들이 너무 (　　).", a:"그리워요", o:["부끄러워요","설레요","신기해요"], ex:"단서: <b class=k>떠난 지 1년</b> → 보고 싶어요."},
+  {p:"사람들 앞에서 노래하다가 가사를 잊어버려서 너무 (　　).", a:"부끄러웠어요", o:["그리웠어요","외로웠어요","값졌어요"], ex:"단서: <b class=k>사람들 앞에서</b>, <b class=k>잊어버려서</b> → 실수했어요."},
+  {p:"이 공연은 두 시간이었는데 너무 재미있어서 (　　).", a:"시간이 짧게 느껴졌어요", o:["집중이 안 됐어요","내용이 뻔했어요","돈이 아까웠어요"], ex:"단서: <b class=k>두 시간이었는데</b>, <b class=k>너무 재미있어서</b>. 진짜 시간은 길어요 — 느낌이 짧아요."},
+  {p:"영화가 너무 지루해서 한 시간이 세 시간처럼 (　　).", a:"길게 느껴졌어요", o:["짧게 느껴졌어요","흥미진진했어요","생생했어요"], ex:"단서: <b class=k>지루해서</b>, <b class=k>세 시간처럼</b>."},
+  {p:"그 식당 음식은 정말 맛있었어요. (　　) 가격이 좀 비쌌어요.", a:"다만", o:["그래서","그러니까","그리고"], ex:"‘다만’ = 하지만 (좋은 이야기 뒤에 작은 문제를 말할 때)."},
+  {p:"친구에게 받은 가방이 정말 예뻐서 (　　).", a:"마음에 들어요", o:["마음에 들지 않아요","돈이 아까워요","지루해요"], ex:"단서: <b class=k>정말 예뻐서</b> → 좋아요."},
+  {p:"옷 색깔이 저한테 안 어울려서 (　　).", a:"마음에 들지 않아요", o:["마음에 들어요","기대돼요","설레요"], ex:"단서: <b class=k>안 어울려서</b> → 별로예요."},
+  {p:"주인공이 엄마를 다시 만나는 장면이 너무 (　　) 울었어요.", a:"감동적이어서", o:["지루해서","뻔해서","부끄러워서"], ex:"단서: <b class=k>울었어요</b> → 마음이 움직였어요."},
+  {p:"그 가수는 노래를 정말 잘 (　　).", a:"불러요", o:["봐요","쳐요","연주해요"], ex:"노래를 <b class=k>부르다</b> (부르다 → 불러요, 불렀어요). 악기는 <b class=k>연주하다</b>, 박수는 <b class=k>치다</b>."},
+  {p:"피아니스트가 피아노를 아름답게 (　　).", a:"연주했어요", o:["불렀어요","췄어요","봤어요"], ex:"악기 → 연주하다. 노래 → 부르다. 춤 → 추다."}
+ ]},
+ {key:"read", name:"3 · 읽고 찾기", task:"Сначала найди в тексте предложение-доказательство, потом выбирай.", tip:true, qs:[
+  {txt:"n3", p:"콘서트가 마음에 든 사람은 누구예요?", a:"하준 씨", o:["유나 씨","두 사람 모두","두 사람 모두 아니에요"],
+   proof:["연주가 정말 환상적이었어요","다음 공연도 벌써 예매했어요","조금 지루했어요"], ex:"하준: 환상적이었어요, 다음 공연도 <b class=k>벌써 예매했어요</b> → 아주 마음에 들었어요.<br>유나: <b class=k>지루했어요</b>, 집중이 안 됐어요 → 공연은 별로였어요 (공연장과 사진만 좋았어요)."},
+  {txt:"n3", p:"하준 씨에게 시간이 짧게 느껴진 이유는?", a:"피아노 연주가 생생해서", o:["표가 비싸서","공연이 짧아서","재즈를 잘 몰라서"],
+   proof:["피아노 연주가 생생해서 시간이 짧게 느껴졌어요"], ex:"같은 문장 안에 이유가 있어요: 피아노 연주가 생생<b class=k>해서</b> → 시간이 짧게 느껴졌어요."},
+  {txt:"n3", p:"유나 씨가 집중이 안 된 이유는?", a:"노래가 없어서", o:["표가 비싸서","사진을 찍어서","공연장이 예뻐서"],
+   proof:["노래가 없어서 집중이 안 됐어요"], ex:"글: 노래가 없<b class=k>어서</b> 집중이 안 됐어요."},
+  {txt:"n3", p:"글의 내용과 같은 것은?", a:"유나 씨는 공연장에서 사진을 많이 찍었어요.", o:["하준 씨는 재즈 콘서트에 자주 가요.","하준 씨는 표 값이 아까웠어요.","유나 씨는 재즈를 잘 알아요."],
+   proof:["사진을 많이 찍어서","처음으로","재즈를 잘 몰라서"], ex:"하준 씨는 <b class=k>처음으로</b> 갔어요 (자주 ✗). 유나 씨는 재즈를 잘 <b class=k>몰라서</b>… 표 값 이야기: ‘걱정했는데 환상적이었어요’ → 아깝지 않았어요."},
+  {txt:"n1", p:"글의 내용과 같은 것은?", a:"사진의 작품성이 좋았어요.", o:["지수 씨는 표를 사려고 줄을 섰어요.","표가 비싸서 돈이 아까웠어요.","다음에는 주말에 다시 가고 싶어요."],
+   proof:["사진들이 정말 생생하고 작품성이 뛰어났어요"], ex:"‘작품성이 뛰어났어요’ = 작품성이 좋았어요. 다른 문장: 줄을 서지 <u>않았어요</u>, 돈이 아깝지 <u>않았어요</u>, <u>평일</u>에 가고 싶어요."},
+  {txt:"n1", p:"지수 씨가 집중이 안 된 이유는?", a:"사람이 너무 많아서", o:["사진이 지루해서","줄을 오래 서서","표가 비싸서"],
+   proof:["사람이 너무 많아서 사진 앞에 오래 서 있을 수 없었어요"], ex:"‘그래서 집중이 안 됐어요’ — <b class=k>그래서</b> 앞 문장이 이유예요: 사람이 너무 많아서."},
+  {txt:"n2", p:"글의 내용과 <u>다른</u> 것은?", a:"올해 추석 연휴는 길었어요.", o:["설날 아침에 떡국을 먹어요.","추석에 할아버지 산소에 가서 성묘해요.","민호 씨는 가족들이 그리웠어요."],
+   proof:["올해 추석에는 연휴가 짧아서"], ex:"글: 연휴가 <b class=k>짧아서</b> → ‘길었어요’는 글과 달라요."},
+  {txt:"n2", p:"올해 추석에 민호 씨가 고향에 못 간 이유는?", a:"연휴가 짧아서", o:["성묘를 해서","송편을 만들어서","가족들이 그리워서"],
+   proof:["올해 추석에는 연휴가 짧아서 고향에 못 갔어요"], ex:"‘연휴가 짧<b class=k>아서</b> 고향에 못 갔어요’. ‘그리웠어요’는 못 간 <u>다음의</u> 마음이에요 (결과)."}
+ ]},
+ {key:"edit", name:"4 · 고쳐 쓰기", task:"Фразы из твоего отзыва в проверочной. Выбери правильно написанный вариант.", qs:[
+  {p:"배우들은 연기를 잘 하고 노래를 잘 보셨어요. → 맞는 문장은?", a:"배우들은 연기를 잘하고 노래도 잘 불렀어요.", o:["배우들은 연기를 잘 하고 노래를 잘 보셨어요.","배우들은 연기를 잘하고 노래를 잘 봤어요.","배우들은 연기를 잘하시고 노래를 잘 보셨어요."],
+   ex:"① 노래를 <b class=k>부르다</b> → 불렀어요 (‘노래를 보다’ ✗).<br>② <b class=k>잘하다</b> — одно слово, пишется слитно: 잘하고.<br>③ В отзыве об актёрах -시- не нужно: 불렀어요.<br>④ 연기<b class=k>도</b> 잘하고 노래<b class=k>도</b> — «и… и…»."},
+  {p:"줄거리가 감동 적이에요. → 맞는 문장은? (공연은 지난주에 봤어요.)", a:"줄거리가 감동적이었어요.", o:["줄거리가 감동 적이었어요.","줄거리가 감동했어요.","줄거리가 감동이었어요."],
+   ex:"① <b class=k>감동적</b> — пишется слитно (-적 не отделяется): 감동적이다.<br>② Спектакль был на прошлой неделе → прошедшее: 감동적<b class=k>이었어요</b>.<br>③ ‘감동하다’ — это про человека (제가 감동했어요), не про сюжет."},
+  {p:"공연이 너무 지루해서 (　　).", a:"집중이 안 됐어요", o:["집중이 안 했어요","집중을 안 됐어요","집중이 안 돼었어요"],
+   ex:"<b class=k>집중이 되다</b> → 집중이 안 되다 → 안 <b class=k>됐어요</b> (되+었 = 됐). Частица <b class=k>이</b>, не 을."},
+  {p:"표가 비쌌지만 돈이 (　　).", a:"아깝지 않았어요", o:["아까지 않았어요","아깝지 안았어요","아까워지 않았어요"],
+   ex:"아깝다 + -지 않다 → <b class=k>아깝지 않았어요</b> (основа 아깝-, 않 — с ㅎ)."},
+  {p:"배우들의 표현력이 정말 (　　).", a:"뛰어났어요", o:["뛰어나었어요","뛰었어요","뛰어났었어요"],
+   ex:"뛰어나다 → 뛰어나 + 았 → <b class=k>뛰어났어요</b>. ‘뛰었어요’ = бегал(а) — другое слово."}
+ ]}
+];
+const EVAL=["흥미진진","환상적","신기","작품성","표현력","감동적","생생","참신","값진","값지","짧게 느껴","지루","집중이 안","뻔하","뻔했","뻔해","아깝","아까","볼거리","인기가","연기를 잘","연주를 잘","흥미롭","흥미로","기대"];
+const BANK=["흥미진진했어요","줄거리가 흥미로웠어요","연기를 잘했어요","감동적이었어요","환상적이었어요","생생했어요","참신했어요","볼거리가 많았어요","시간이 짧게 느껴졌어요","지루했어요","내용이 뻔했어요","집중이 안 됐어요","돈이 아까웠어요","값진 경험이었어요"];
+
+/* MIRAÉ: задания для домашки — каждая вкладка отдельно (мост ловит nav[data-tab] + #tab-*) */
+window.MIRAE_PARTS=[{g:"Работа над ошибками · 17과", t:[{k:"fix",n:"1 · 다시 풀기 (ошибки проверочной)"},{k:"new",n:"2 · 새 문장"},{k:"read",n:"3 · 읽고 찾기"},{k:"edit",n:"4 · 고쳐 쓰기"},{k:"write",n:"5 · 나의 후기"}]}];
+let ONLY=null;
+try{ const o=new URLSearchParams(location.search).get("only"); if(o) ONLY=o.split(","); }catch(e){}
+
+/* ============ ЛОГИКА ============ */
+const $=id=>document.getElementById(id);
+const KEY="snu2b17_fix2_v1";
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const TABS=["fix","new","read","edit","write"].filter(k=>!ONLY||ONLY.includes(k));
+let S=null, cur=null;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
+function load(){ try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null} }
+
+function fresh(name){
+  const st={name,started:Date.now(),parts:{},free:"",sent:false};
+  PARTS.forEach(P=>{ const order=P.mix?shuffle(P.qs.map((q,i)=>i)):P.qs.map((q,i)=>i);
+    st.parts[P.key]={queue:order, first:{}, wrong:{}, opts:{}, done:false};
+    P.qs.forEach((q,i)=>st.parts[P.key].opts[i]=shuffle([q.a,...q.o])); });
+  return st;
+}
+function start(){
+  const n=$("nameInput").value.trim(); if(!n){$("nameInput").focus();return;}
+  const old=load(); S=(old&&old.name===n&&!old.sent)?old:fresh(n); save();
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("who").textContent=S.name;
+  document.querySelectorAll("nav button").forEach(b=>{ if(!TABS.includes(b.dataset.tab)){ b.classList.add("hidden"); $("tab-"+b.dataset.tab).classList.add("hidden"); } b.onclick=()=>openTab(b.dataset.tab); });
+  const first=TABS.find(k=>k==="write"?!S.free:!S.parts[k].done)||TABS[0];
+  openTab(first); marks();
+}
+function marks(){
+  document.querySelectorAll("nav button").forEach(b=>{ const k=b.dataset.tab; b.classList.toggle("done", k==="write"?wOk().all:!!(S.parts[k]&&S.parts[k].done)); });
+  const t=summary(); $("sumNote").textContent=t.line;
+}
+function openTab(k){
+  stopMic(); cur=k;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===k));
+  TABS.forEach(x=>$("tab-"+x).classList.toggle("hidden",x!==k));
+  if(k==="write") renderWrite(); else renderQ(k);
+}
+
+function textHtml(id,g,proof){
+  const T=TEXTS[id]; let body=esc(T.b);
+  (proof||[]).forEach(s=>{ body=body.split(esc(s)).join("<mark>"+esc(s)+"</mark>"); });
+  body=body.replace(/\[(\d)\]/g,(m,d)=>'<span class="gap'+(+d===g?' cur':'')+'">(　'+CIRC[d-1]+'　)</span>');
+  return '<div class="reading ko"><h4>'+esc(T.h)+'</h4>'+(T.by?'<div class="by">✍️ '+esc(T.by)+'</div>':'')+'<p>'+body+'</p></div>';
+}
+function renderQ(k){
+  const P=PARTS.find(p=>p.key===k), st=S.parts[k], box=$("tab-"+k);
+  if(!st.queue.length){ st.done=true; save(); marks();
+    const n=P.qs.length, f=P.qs.filter((q,i)=>st.first[i]).length;
+    const nx=TABS[TABS.indexOf(k)+1];
+    box.innerHTML='<div class="card"><h2>✅ '+esc(P.name)+' — готово</h2><p>С первой попытки: <b>'+f+' / '+n+'</b>.</p>'
+      +(f<n?'<p class="muted">Слова, где была ошибка: <span class="ko">'+esc(P.qs.filter((q,i)=>!st.first[i]).map(q=>q.a).join(", "))+'</span></p>':'')
+      +(nx?'<button class="primary" onclick="openTab(\''+nx+'\')">Дальше →</button>':'')+'</div>'; return; }
+  const i=st.queue[0], q=P.qs[i], total=P.qs.length, solved=total-new Set(st.queue).size;
+  const again=st.wrong[i]>0;
+  let h='<div class="card"><div class="bar"><div style="width:'+(100*solved/total)+'%"></div></div>'
+    +'<div class="muted">'+esc(P.task)+'</div>'
+    +(P.tip&&solved===0&&!again?'<div class="tip" style="margin-top:8px">💡 <b>내용과 같은 것</b> — в тексте есть предложение, которое говорит то же самое (часто другими словами: 뛰어났어요 = 좋았어요). <b>내용과 다른 것</b> — вариант, который тексту противоречит; остальные три в тексте есть. Обращай внимание на <b>안 / 못 / 않다</b> — они меняют смысл на противоположный.</div>':'')
+    +'<div style="margin-top:8px">'+(q.was&&!again?'<span class="was ko">В проверочной: '+esc(q.was)+' ✗</span> ':'')+(again?'<span class="again">🔁 ещё раз</span>':'')+'</div>'
+    +'<div id="qt">'+(q.txt?textHtml(q.txt,q.g):'')+'</div>'
+    +'<div class="big ko">'+q.p+'</div><div class="opts ko'+(st.opts[i].some(o=>o.length>14)?' one':'')+'" id="opts"></div>'
+    +'<div id="after"></div></div>';
+  box.innerHTML=h;
+  st.opts[i].forEach(o=>{ const b=document.createElement("button"); b.textContent=o; b.onclick=()=>answer(k,i,o); $("opts").appendChild(b); });
+}
+function answer(k,i,o){
+  const P=PARTS.find(p=>p.key===k), st=S.parts[k], q=P.qs[i], ok=o===q.a;
+  if(!(i in st.first)) st.first[i]=ok;
+  [...$("opts").children].forEach(b=>{ b.disabled=true; if(b.textContent===q.a) b.classList.add("ok"); else if(b.textContent===o) b.classList.add("bad"); });
+  st.queue.shift(); if(!ok){ st.wrong[i]=(st.wrong[i]||0)+1; st.queue.push(i); }
+  save();
+  if(q.txt&&q.proof) $("qt").innerHTML=textHtml(q.txt,q.g,q.proof);
+  $("after").innerHTML='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'✅ 맞아요!':'❌ Правильно: <span class="ko">'+esc(q.a)+'</span> — этот вопрос вернётся в конце.')+'</div>'
+    +(q.ex?'<div class="expl ko">💡 '+q.ex+'</div>':'')+'<p><button class="primary" id="goBtn">Дальше →</button></p>';
+  $("goBtn").onclick=()=>{ renderQ(k); marks(); window.scrollTo({top:0,behavior:"smooth"}); }; $("goBtn").focus({preventScroll:true});
+}
+
+/* ---- 4 · свой отзыв ---- */
+function sentences(t){ return (t||"").split(/[.!?。]+/).map(s=>s.trim()).filter(s=>s.length>=4).length; }
+function foundEval(t){ const s=(t||"").replace(/\s+/g," "); const hit=[]; EVAL.forEach(w=>{ if(s.includes(w)&&!hit.some(h=>h.includes(w)||w.includes(h))) hit.push(w); }); return hit; }
+function wOk(){ const t=S?S.free:""; const n=sentences(t), e=foundEval(t).length; return {n,e,all:n>=5&&e>=3}; }
+function renderWrite(){
+  $("tab-write").innerHTML='<div class="card"><h3>5 · 나의 후기</h3>'
+   +'<p class="muted">Таймера нет. Напиши или надиктуй 🎤 отзыв о спектакле, концерте, выставке, музее или фестивале, где ты был(а): 5–7 предложений, хотя бы три разных слова-оценки (в проверочной было одно). План:</p>'
+   +'<ol class="ko"><li>언제, 누구와, 어디에 갔어요?</li><li>무엇을 봤어요? (공연, 전시회, 축제…)</li><li>무엇이 좋았어요? 왜요? (-아서/어서)</li><li>무엇이 아쉬웠어요?</li><li>다른 사람에게 추천해요?</li></ol>'
+   +'<div class="muted">Слова-оценки — нажми, чтобы вставить:</div><div class="chips ko" id="bank"></div>'
+   +'<textarea id="freeIn" class="ko" lang="ko" placeholder="지난 주말에 친구와 박물관에 갔어요. …"></textarea>'
+   +'<p><button class="mic" id="micBtn" onclick="toggleMic()">🎤 Надиктовать</button> <span class="muted" id="micNote"></span></p>'
+   +'<ul class="check" id="chk"></ul>'
+   +'<div class="tip ko">✍️ Проверь себя: 노래를 <b>불렀어요</b> (не 봤어요) · <b>잘하다</b>, <b>감동적이다</b> — слитно · о прошлом — прошедшее время: 감동적<b>이었어요</b> · о себе и об актёрах без -시-.</div></div>';
+  BANK.forEach(w=>{ const b=document.createElement("button"); b.textContent=w; b.onclick=()=>{ const ta=$("freeIn"); const p=ta.selectionStart??ta.value.length; ta.value=ta.value.slice(0,p)+w+ta.value.slice(p); ta.focus(); ta.oninput(); }; $("bank").appendChild(b); });
+  const ta=$("freeIn"); ta.value=S.free||"";
+  ta.oninput=()=>{ S.free=ta.value; save(); const w=wOk(), f=foundEval(ta.value);
+    $("chk").innerHTML='<li class="'+(w.n>=5?'y':'')+'">'+(w.n>=5?'✅':'⬜')+' предложений: '+w.n+' (нужно 5–7)</li>'
+      +'<li class="'+(w.e>=3?'y':'')+'">'+(w.e>=3?'✅':'⬜')+' слов-оценок: '+w.e+(f.length?' <span class="ko muted">('+esc(f.join(", "))+')</span>':'')+' (нужно 3)</li>'
+      +(/[ㄱ-ㅎㅏ-ㅣ]/.test(ta.value)?'<li style="color:var(--bad)">⚠️ В тексте есть отдельные буквы (например, <span class="ko">갓ㅅ</span>) — проверь набор.</li>':'');
+    marks(); };
+  ta.oninput();
+  if(!SR){ $("micBtn").classList.add("hidden"); $("micNote").textContent="Голосовой ввод в этом браузере недоступен — напиши текст."; }
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null;
+function stopMic(){ if(REC){ try{REC.stop()}catch(e){} REC=null; } const b=$("micBtn"); if(b){ b.classList.remove("on"); b.textContent="🎤 Надиктовать"; } }
+function toggleMic(){
+  if(REC){ stopMic(); return; }
+  REC=new SR(); REC.lang="ko-KR"; REC.continuous=true; REC.interimResults=false;
+  REC.onresult=e=>{ const ta=$("freeIn"); for(let i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal){ const t=e.results[i][0].transcript.trim(); ta.value=(ta.value.trim()?ta.value.trim()+" ":"")+t+"."; } } ta.oninput(); };
+  REC.onerror=e=>{ $("micNote").textContent="Микрофон: "+e.error; stopMic(); };
+  REC.onend=()=>{ if(REC) stopMic(); };
+  try{ REC.start(); $("micBtn").classList.add("on"); $("micBtn").textContent="⏹ Остановить"; $("micNote").textContent="Говори по-корейски…"; }catch(e){ stopMic(); }
+}
+
+/* ---- отчёт ---- */
+function summary(){
+  const lines=[]; let short=[];
+  PARTS.filter(P=>TABS.includes(P.key)).forEach(P=>{ const st=S.parts[P.key], n=P.qs.length, f=P.qs.filter((q,i)=>st.first[i]).length, seen=Object.keys(st.first).length;
+    short.push(P.name.split(" · ")[0]+": "+(st.done?f+"/"+n:"не закончено ("+seen+"/"+n+")")); });
+  if(TABS.includes("write")){ const w=wOk(); short.push("отзыв: "+(S.free.trim()?w.n+" предл., "+w.e+" оценок":"нет")); }
+  return {line:"Сейчас: "+short.join(" · ")+".", short};
+}
+function buildReport(){
+  const mins=Math.round((Date.now()-S.started)/60000);
+  let t="🔁 <b>"+TITLE+"</b>\n👤 "+esc(S.name)+"\n🕒 "+new Date(S.started).toLocaleString("ru-RU")+" · "+mins+" мин\n";
+  PARTS.filter(P=>TABS.includes(P.key)).forEach(P=>{ const st=S.parts[P.key], n=P.qs.length, f=P.qs.filter((q,i)=>st.first[i]).length;
+    t+="\n<b>"+esc(P.name)+"</b> — "+(st.done?"готово":"не закончено")+", с первой попытки "+f+" / "+n;
+    P.qs.forEach((q,i)=>{ if(st.wrong[i]) t+="\n❌×"+st.wrong[i]+" "+esc(q.a)+(st.queue.includes(i)?" (так и не решено)":""); });
+  });
+  if(TABS.includes("write")){ const w=wOk(), f=foundEval(S.free);
+    t+="\n\n<b>5 · 나의 후기</b>\n✍️ "+(S.free.trim()?esc(S.free.trim()):"— не написан(а)")+"\nПредложений: "+w.n+" · слов-оценок: "+w.e+(f.length?" ("+esc(f.join(", "))+")":""); }
+  return t;
+}
+function chunks(text){ const out=[]; let c=""; text.split("\n").forEach(l=>{ if((c+"\n"+l).length>3800){ out.push(c); c=l; } else c=c?c+"\n"+l:l; }); if(c)out.push(c); return out; }
+async function sendResults(){
+  const text=buildReport(); $("sendBtn").disabled=true; $("sendFb").textContent="Отправляю…";
+  try{ for(const part of chunks(text)){ const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})}); const j=await r.json(); if(!j.ok) throw new Error(j.description); }
+    $("sendFb").textContent="✅ Отправлено! 수고했어요!"; S.sent=true; save(); }
+  catch(e){ $("sendBtn").disabled=false; $("sendFb").textContent="Не получилось отправить ("+e.message+"). Скопируй текст и отправь учителю вручную:"; const b=$("copyBox"); b.value=text.replace(/<\/?b>/g,""); b.classList.remove("hidden"); b.select(); }
+}
+</script>
+</body>
+</html>
