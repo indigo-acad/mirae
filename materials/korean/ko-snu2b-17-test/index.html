@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проверочная · 서울대 한국어+ 2B · 17과</title>
+<style>
+  :root{--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--bg:#f5f6fa;--card:#fff;--accent:#2f5bea;--ok:#1f9d55;--okbg:#e9f8ef;--bad:#d64545;--badbg:#fdeeee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 14px 80px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:30px 0 6px}
+  header h1{font-size:20px;margin:0}
+  .who{font-size:14px;color:var(--muted)}
+  .card{background:var(--card);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px #0000000d}
+  h2{margin:0 0 6px;font-size:20px}
+  h3{margin:4px 0 6px;font-size:17px}
+  .muted{color:var(--muted);font-size:14px}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#eef0f4;color:var(--ink);margin:4px 4px 4px 0}
+  button.primary{background:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input[type=text],textarea{font:inherit;padding:9px 11px;border:1.5px solid #c9ced8;border-radius:9px;width:100%}
+  textarea{min-height:170px;resize:vertical}
+  .ko{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  .sec{display:inline-block;background:#eef3ff;color:var(--accent);font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+  .bar{height:8px;background:#e7e9ef;border-radius:5px;overflow:hidden;margin:8px 0}
+  .bar div{height:100%;background:var(--accent);width:0;transition:width .3s}
+  .big{font-size:21px;font-weight:500;margin:12px 0}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .opts.one{grid-template-columns:1fr}
+  .opts button{margin:0;padding:12px;text-align:left;background:#f1f3f7}
+  .opts button.sel{background:#dfe6ff;outline:2px solid var(--accent)}
+  .reading{background:#fffdf5;border:1px solid #efe6c4;border-radius:10px;padding:14px 16px;font-size:16.5px;margin:10px 0}
+  .reading h4{margin:0 0 2px;font-size:18px}
+  .reading .by{color:var(--muted);font-size:14px;margin-bottom:6px}
+  .reading p{margin:4px 0}
+  .gap{font-weight:700;color:#8a93a6;white-space:nowrap}
+  .gap.cur{color:var(--accent);background:#dfe6ff;border-radius:5px;padding:0 4px}
+  .srow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .srow .p{flex:1;min-width:200px;font-size:17px}
+  .srow button{margin:0;padding:7px 12px}
+  .srow button.sel{background:#dfe6ff;outline:2px solid var(--accent)}
+  .timer{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+  .timer.low{color:var(--bad)}
+  .mic.on{background:var(--bad);color:#fff}
+  .feedback{min-height:24px;margin-top:8px;font-weight:600}
+  table.res{width:100%;border-collapse:collapse;font-size:15px}
+  table.res td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  .hidden{display:none!important}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
+<div class="wrap">
+<div id="login" class="card">
+  <h2>📝 서울대 한국어+ 2B · 17과 · проверочная</h2>
+  <p class="muted">Слова урока: 공연과 문화생활, 후기, 명절. Пять частей заданий и в конце твой отзыв, всего 40 минут. Назад вернуться нельзя. Если не знаешь ответ, выбери наугад и иди дальше. Когда закончишь, нажми «Отправить учителю».</p>
+  <p class="muted">🎤 В последнем задании отзыв можно написать или надиктовать голосом (Chrome, Safari).</p>
+  <p>Как тебя зовут?</p>
+  <input type="text" id="nameInput" placeholder="Имя и фамилия" autocomplete="off" onkeydown="if(event.key==='Enter')start()">
+  <p><button class="primary" onclick="start()">Начать →</button></p>
+</div>
+<div id="app" class="hidden">
+  <header><h1 class="ko">17과 · 확인 테스트</h1><div class="who">👤 <span id="who"></span> · <span class="timer" id="timer">40:00</span></div></header>
+  <div class="card" id="qCard">
+    <div class="bar"><div id="bar"></div></div>
+    <div><span class="sec ko" id="qSec"></span> <span class="muted" id="qNum"></span></div>
+    <div class="muted" id="qTask" style="margin-top:6px"></div>
+    <div id="qText"></div>
+    <div class="big ko" id="qPrompt"></div>
+    <div id="qBody"></div>
+    <p><button class="primary" id="nextBtn" onclick="next()" disabled>Ответить →</button></p>
+  </div>
+  <div class="card hidden" id="doneCard">
+    <h2 id="doneTitle">Проверочная закончена</h2>
+    <p class="muted" id="doneNote"></p>
+    <button class="primary" id="sendBtn" onclick="sendResults()">📨 Отправить учителю</button>
+    <div class="feedback" id="sendFb"></div>
+    <textarea id="copyBox" class="hidden" style="height:180px;font:13px monospace;margin-top:8px"></textarea>
+    <div id="review" class="hidden" style="margin-top:12px"></div>
+  </div>
+</div>
+</div>
+<script>
+/* ============ НАСТРОЙКИ ============ */
+const TG_TOKEN   = "9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU";
+const TG_CHAT_ID = "347625701";
+const MINUTES = 40;
+const TITLE = "Проверочная · 서울대 한국어+ 2B · 17과";
+
+/* ============ ТЕКСТЫ ДЛЯ ЧТЕНИЯ ============
+   [1], [2]… — пропуски. Слова про 정월 대보름 и 한자 年 сюда намеренно не входят. */
+const TEXTS={
+ r1:{h:"뮤지컬 〈별빛 정원〉 후기", by:"민지",
+  b:"지난 토요일에 친구와 뮤지컬 〈별빛 정원〉을 봤어요. 요즘 인기가 많은 공연이라서 한 달 전에 표를 예매했어요. 공연 시간이 세 시간이라서 길 것 같았는데 [1] 시간이 짧게 느껴졌어요. 주인공은 노래도 잘하고 [2]. 마지막 장면이 너무 감동적이어서 눈물이 났어요. 공연이 끝나자 관객들이 모두 일어나서 박수를 쳤어요. 돈이 하나도 아깝지 않은 공연이었어요!"},
+ r2:{h:"연극 〈두 번째 봄〉 후기", by:"준호",
+  b:"평이 좋아서 기대를 많이 하고 갔는데 실망했어요. 처음 10분만 봐도 끝을 알 수 있을 만큼 [1]. 대사도 재미없고 너무 지루해서 중간에 졸았어요. 옆 사람이 계속 휴대폰을 봐서 [2]. 표가 5만 원이었는데 정말 [3]. 이 연극은 추천하지 않아요."},
+ r3:{h:"민속 공연 〈사물놀이 한마당〉 후기", by:"안나",
+  b:"한국 문화 수업에서 사물놀이를 배웠는데, 직접 보고 싶어서 민속 공연에 갔어요. 네 사람이 북과 장구 같은 [1]를 두드리면서 연주했어요. 소리가 크고 생생해서 가슴이 두근두근했어요. 공연 중간에 연주자들이 관객들에게 [2]를 가르쳐 줘서 우리도 같이 박수를 쳤어요. 처음 보는 공연이라서 모든 것이 [3]. 다만 자리가 무대에서 너무 멀어서 별 하나를 뺐어요."},
+ r4:{h:"한강 불꽃 축제 후기", by:"서연",
+  b:"주말에 한강 불꽃 축제에 다녀왔어요. 사람이 정말 많아서 좋은 자리를 맡으려고 오후 2시부터 기다렸어요. 화장실 앞에서도 30분 동안 [1]. 그래도 밤 8시에 불꽃놀이가 시작되자 너무 [2] 힘든 것을 다 잊어버렸어요. 노래 공연도 있고 음식 가게도 많아서 [3]. 불꽃놀이는 최고였지만 사람이 너무 많아서 다시 가고 싶지는 않아요."},
+ t1:{h:"우리 집의 설날", by:"",
+  b:"설날은 음력 1월 1일이에요. 설날 아침에는 가족들이 한복을 입고 조상님께 [1]. 그다음에 할아버지, 할머니께 세배를 드리고 “새해 복 많이 받으세요.”라고 인사해요. 그러면 어른들은 아이들에게 [2]을 주세요. 아침에는 가족이 함께 [3]을 먹어요. 이것을 먹으면 한 살을 더 먹는다고 해요. 오후에는 마당에서 연날리기나 제기차기를 하고, 저녁에는 온 가족이 [4]를 해요. 윷을 던지면서 모두 크게 웃어요."},
+ t2:{h:"추석 이야기", by:"",
+  b:"추석은 음력 8월 15일이고, [1]라고도 해요. 옛날 사람들은 대부분 농사를 지었어요. 가을에 곡식과 과일을 [2] 조상님께 감사했어요. 그래서 추석은 감사의 명절이에요. 추석 연휴에는 많은 사람들이 고향에 내려가서 친척들을 만나요. 가족들이 모여서 반달 모양의 [3]을 만들고, 조상님의 산소에 가서 [4]. 밤에는 크고 둥근 보름달을 보면서 [5]. 옛날에는 남자들은 씨름을 하고, 여자들은 손을 잡고 둥글게 돌면서 강강술래를 했어요."},
+ t3:{h:"기숙사에서 보낸 추석", by:"안나의 일기",
+  b:"이번 추석에 저는 고향에 가지 못하고 기숙사에 [1]. 친구들이 모두 고향에 내려가서 기숙사가 조용했어요. 혼자 밥을 먹으니까 정말 [2]. 그리고 엄마가 만든 음식이 많이 [3]. 그런데 한국 친구 수진 씨가 저를 자기 집에 초대해 줬어요. 수진 씨 어머니가 한복을 빌려주셨는데, 저한테 아주 잘 [4]. 저녁에는 수진 씨 가족과 같이 송편을 먹고 밖에 나가서 보름달을 구경했어요. 달이 뜨자 저는 “가족들이 건강하게 해 주세요.”라고 소원을 빌었어요. 제 소원이 꼭 [5] 좋겠어요."}
+};
+const CIRC="①②③④⑤⑥";
+
+/* ============ ЗАДАНИЯ ============
+   Вопрос с выбором: {p: вопрос, a: правильный ответ, o: [неправильные]}; txt/g — текст и номер пропуска. */
+const PARTS=[
+ {sec:"1. 어휘", task:"Выбери слово, которое подходит по смыслу.", mix:true, qs:[
+  {p:"공연이 끝나자 (　　)들이 모두 일어나서 박수를 쳤어요.", a:"관객", o:["무대","악기","조상"]},
+  {p:"배우들이 (　　) 위에서 노래하고 춤을 췄어요.", a:"무대", o:["주방","기숙사","대사관"]},
+  {p:"저는 피아노와 기타 같은 (　　)를 연주할 수 있어요.", a:"악기", o:["도구","곡식","박자"]},
+  {p:"인기가 많은 콘서트라서 한 달 전에 표를 (　　).", a:"예매했어요", o:["환전했어요","저금했어요","충전했어요"]},
+  {p:"다음 주에 좋아하는 가수의 콘서트에 가요. 벌써 (　　).", a:"기대돼요", o:["지루해요","외로워요","부끄러워요"]},
+  {p:"그림을 좋아하면 (　　)에 가 보세요. 유명한 화가들의 작품이 많아요.", a:"미술관", o:["경기장","놀이공원","대사관"]},
+  {p:"주말마다 (　　)에 가서 축구 경기를 봐요.", a:"경기장", o:["미술관","박물관","기숙사"]},
+  {p:"놀이공원에서 롤러코스터 같은 무서운 (　　)를 탔어요.", a:"놀이기구", o:["악기","도구","무대"]},
+  {p:"가수에게 사인을 받고 싶어서 (　　)에 갔어요.", a:"팬 사인회", o:["박람회","음악회","전시회"]},
+  {p:"한국에서 공부하려면 먼저 (　　)에 가서 비자를 받아야 해요.", a:"대사관", o:["박물관","공연장","주방"]},
+  {p:"성적이 좋아서 (　　)을 받았어요. 그래서 등록금을 조금만 냈어요.", a:"장학금", o:["세뱃돈","후기","추억"]},
+  {p:"유명한 식당이라서 사람들이 밖에서 30분 동안 (　　).", a:"줄을 섰어요", o:["짐을 쌌어요","살을 뺐어요","장을 봤어요"]},
+  {p:"내일 아침 일찍 여행을 떠나요. 오늘 밤에 (　　).", a:"짐을 싸야 해요", o:["박수를 쳐야 해요","살을 빼야 해요","세배해야 해요"]},
+  {p:"공연장에 제가 먼저 가서 (　　) 줄게요. 천천히 오세요.", a:"자리를 맡아", o:["짐을 싸","장을 봐","갈아입어"]},
+  {p:"한국 드라마를 보고 한국 문화에 (　　).", a:"관심이 생겼어요", o:["인기가 없었어요","돈이 아까웠어요","집중이 안 됐어요"]},
+  {p:"요즘 바빠서 영화나 공연을 볼 시간이 없어요. 저도 (　　)을 하고 싶어요.", a:"문화생활", o:["농사","성묘","저금"]},
+  {p:"대학생 때 친구와 한 달 동안 유럽으로 (　　)을 떠났어요.", a:"배낭여행", o:["문화생활","박람회","명절"]},
+  {p:"축제 마지막 날 밤, 하늘에서 화려한 (　　)가 시작됐어요.", a:"불꽃놀이", o:["윷놀이","씨름","제기차기"]},
+  {p:"휴대폰 배터리가 다 돼서 카페에서 (　　).", a:"충전했어요", o:["환전했어요","예약했어요","저금했어요"]},
+  {p:"집에 가는 길에 편의점에 잠깐 (　　) 우유를 샀어요.", a:"들러서", o:["갈아입어서","두드려서","나눠서"]},
+  {p:"한옥 마을에서 떡 만들기를 직접 (　　).", a:"체험했어요", o:["추수했어요","성묘했어요","충전했어요"]},
+  {p:"학교에서 외국인 학생을 위한 문화 (　　)가 열렸어요.", a:"행사", o:["주방","조상","박자"]}
+ ]},
+ {sec:"2. 좋은 평? 나쁜 평?", task:"Это хороший или плохой отзыв? Отметь каждую строку.", sort:{L:["👍 좋은 평","👎 나쁜 평"], rows:[
+  ["작품성이 뛰어나요",0],["내용이 뻔해요",1],["표현력이 뛰어나요",0],["돈이 아까워요",1],["참신해요",0],["집중이 안 돼요",1],
+  ["흥미진진해요",0],["작품성이 떨어져요",1],["시간이 짧게 느껴졌어요",0],["지루해요",1],["값진 경험이었어요",0],["환상적이에요",0]]}},
+ {sec:"3. 어떤 평이에요?", task:"Прочитай и выбери, какой отзыв подходит лучше всего.", mix:true, qs:[
+  {p:"배우들이 슬픈 마음을 얼굴과 목소리로 정말 잘 보여 줬어요.", a:"표현력이 뛰어나요", o:["내용이 뻔해요","돈이 아까워요","인기가 없어요"]},
+  {p:"지금까지 한 번도 본 적이 없는 새로운 이야기였어요.", a:"참신해요", o:["내용이 뻔해요","지루해요","작품성이 떨어져요"]},
+  {p:"다음에 무슨 일이 생길지 궁금해서 끝까지 눈을 뗄 수 없었어요.", a:"흥미진진해요", o:["집중이 안 돼요","지루해요","부끄러워요"]},
+  {p:"영화가 너무 길고 이야기가 느려서 자꾸 휴대폰을 봤어요.", a:"집중이 안 돼요", o:["환상적이에요","감동적이에요","참신해요"]},
+  {p:"혼자 배낭여행을 하면서 많은 것을 배우고 좋은 친구들도 만났어요.", a:"값진 경험이었어요", o:["돈이 아까웠어요","지루했어요","내용이 뻔했어요"]},
+  {p:"아무도 이 가수의 콘서트에 가고 싶어 하지 않아요. 표가 많이 남았어요.", a:"인기가 없어요", o:["인기가 많아요","볼거리가 많아요","흥미진진해요"]}
+ ]},
+ {sec:"4. 후기 읽기", task:"Прочитай отзыв и ответь на вопрос.", qs:[
+  {txt:"r1",g:1,p:"①에 알맞은 것은?", a:"줄거리가 흥미로워서", o:["내용이 뻔해서","집중이 안 돼서","작품성이 떨어져서"]},
+  {txt:"r1",g:2,p:"②에 알맞은 것은?", a:"연기도 잘했어요", o:["돈이 아까웠어요","인기가 없었어요","집중이 안 됐어요"]},
+  {txt:"r1",p:"이 후기의 내용과 같은 것은?", a:"공연이 끝나고 관객들이 박수를 쳤어요.", o:["민지 씨는 공연 날 극장에서 표를 샀어요.","공연 시간이 짧아서 아쉬웠어요.","민지 씨는 표 값이 아까웠어요."]},
+  {txt:"r2",g:1,p:"①에 알맞은 것은?", a:"내용이 뻔했어요", o:["흥미진진했어요","표현력이 뛰어났어요","참신했어요"]},
+  {txt:"r2",g:2,p:"②에 알맞은 것은?", a:"집중도 안 됐어요", o:["시간이 짧게 느껴졌어요","감동적이었어요","볼거리가 많았어요"]},
+  {txt:"r2",g:3,p:"③에 알맞은 것은?", a:"돈이 아까워요", o:["값진 경험이에요","환상적이에요","기대돼요"]},
+  {txt:"r2",p:"준호 씨가 이 연극을 보러 간 이유는?", a:"다른 사람들의 평이 좋아서", o:["표가 싸서","친구가 배우라서","내용을 이미 알아서"]},
+  {txt:"r3",g:1,p:"①에 알맞은 것은?", a:"악기", o:["무대","관객","곡식"]},
+  {txt:"r3",g:2,p:"②에 알맞은 것은?", a:"박자", o:["추억","조상","후기"]},
+  {txt:"r3",g:3,p:"③에 알맞은 것은?", a:"신기했어요", o:["뻔했어요","지루했어요","아까웠어요"]},
+  {txt:"r3",p:"안나 씨가 별 하나를 뺀 이유는?", a:"자리가 무대에서 멀어서", o:["소리가 너무 작아서","박수를 칠 수 없어서","공연이 지루해서"]},
+  {txt:"r4",g:1,p:"①에 알맞은 것은?", a:"줄을 서야 했어요", o:["짐을 싸야 했어요","살을 빼야 했어요","세배를 드려야 했어요"]},
+  {txt:"r4",g:2,p:"②에 알맞은 것은?", a:"환상적이어서", o:["지루해서","뻔해서","외로워서"]},
+  {txt:"r4",g:3,p:"③에 알맞은 것은?", a:"볼거리가 많았어요", o:["집중이 안 됐어요","인기가 없었어요","작품성이 떨어졌어요"]},
+  {txt:"r4",p:"서연 씨의 생각과 같은 것은?", a:"불꽃놀이는 좋았지만 사람이 많아서 힘들었어요.", o:["불꽃놀이가 별로여서 실망했어요.","사람이 적어서 편했어요.","꼭 다시 가고 싶어요."]},
+  {p:"민지, 준호, 안나, 서연 중에서 공연이 마음에 들지 않은 사람은 누구예요?", a:"준호", o:["민지","안나","서연"]}
+ ]},
+ {sec:"5. 명절 이야기", task:"Прочитай текст и ответь на вопрос.", qs:[
+  {txt:"t1",g:1,p:"①에 알맞은 것은?", a:"차례를 지내요", o:["박수를 쳐요","짐을 싸요","장을 봐요"]},
+  {txt:"t1",g:2,p:"②에 알맞은 것은?", a:"세뱃돈", o:["등록금","장학금","송편"]},
+  {txt:"t1",g:3,p:"③에 알맞은 것은?", a:"떡국", o:["송편","식혜","빈대떡"]},
+  {txt:"t1",g:4,p:"④에 알맞은 것은?", a:"윷놀이", o:["씨름","강강술래","불꽃놀이"]},
+  {txt:"t1",p:"글의 내용과 같은 것은?", a:"설날 아침에 한복을 입어요.", o:["설날은 양력 1월 1일이에요.","아이들이 어른들께 세뱃돈을 드려요.","저녁에 연날리기를 해요."]},
+  {txt:"t2",g:1,p:"①에 알맞은 것은?", a:"한가위", o:["설날","연휴","축제"]},
+  {txt:"t2",g:2,p:"②에 알맞은 것은?", a:"추수해서", o:["저금해서","충전해서","환전해서"]},
+  {txt:"t2",g:3,p:"③에 알맞은 것은?", a:"송편", o:["떡국","한과","식혜"]},
+  {txt:"t2",g:4,p:"④에 알맞은 것은?", a:"성묘해요", o:["세배해요","예매해요","체험해요"]},
+  {txt:"t2",g:5,p:"⑤에 알맞은 것은?", a:"소원을 빌어요", o:["줄을 서요","살을 빼요","짐을 싸요"]},
+  {txt:"t2",p:"글의 내용과 다른 것은?", a:"추석에는 떡국을 먹어요.", o:["추석에는 친척들을 만나요.","추석은 가을에 있는 명절이에요.","강강술래는 손을 잡고 하는 놀이예요."]},
+  {txt:"t3",g:1,p:"①에 알맞은 것은?", a:"남았어요", o:["들렀어요","설렜어요","갈아입었어요"]},
+  {txt:"t3",g:2,p:"②에 알맞은 것은?", a:"외로웠어요", o:["설렜어요","신기했어요","환상적이었어요"]},
+  {txt:"t3",g:3,p:"③에 알맞은 것은?", a:"그리웠어요", o:["부끄러웠어요","지루했어요","생생했어요"]},
+  {txt:"t3",g:4,p:"④에 알맞은 것은?", a:"어울렸어요", o:["두드렸어요","나눴어요","이루어졌어요"]},
+  {txt:"t3",g:5,p:"⑤에 알맞은 것은?", a:"이루어지면", o:["남으면","들르면","갈아입으면"]},
+  {txt:"t3",p:"글의 내용과 같은 것은?", a:"수진 씨 집에서 한복을 입어 봤어요.", o:["안나 씨는 추석에 고향에 갔어요.","기숙사에 친구들이 많았어요.","보름달을 보지 못했어요."]}
+ ]},
+ {sec:"6. 나의 후기", task:"Ты сходил(а) на спектакль, концерт, выставку или фестиваль. Напиши или надиктуй 🎤 свой 후기: 4–6 предложений. Что смотрел(а), с кем, что понравилось и что нет. Используй хотя бы три слова-оценки из урока.", free:true}
+];
+const EVAL=["흥미진진","환상적","신기","작품성","표현력","감동적","생생","참신","값진","값지","짧게 느껴","지루","집중이 안","뻔하","뻔했","뻔해","아깝","아까","볼거리","인기가","연기를 잘","연주를 잘","흥미롭","흥미로","기대"];
+
+/* ============ ЛОГИКА ============ */
+const $=id=>document.getElementById(id);
+const KEY="snu2b17_test_v1";
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+let S=null;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
+function load(){ try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null} }
+
+function makeTest(){
+  const qs=[];
+  PARTS.forEach(P=>{
+    if(P.sort){ qs.push({t:"sort",sec:P.sec,task:P.task,L:P.sort.L,rows:shuffle(P.sort.rows)}); return; }
+    if(P.free){ qs.push({t:"free",sec:P.sec,task:P.task}); return; }
+    (P.mix?shuffle(P.qs):P.qs).forEach(q=>qs.push({t:"ch",sec:P.sec,task:P.task,txt:q.txt,g:q.g,p:q.p,a:q.a,opts:shuffle([q.a,...q.o])}));
+  });
+  return qs;
+}
+function points(){ return S.qs.reduce((n,q)=>n+(q.t==="ch"?1:q.t==="sort"?q.rows.length:0),0); }
+
+function start(){
+  const n=$("nameInput").value.trim(); if(!n){$("nameInput").focus();return;}
+  const old=load();
+  if(old&&old.name===n&&!old.sent) S=old;                 // продолжить, если страницу случайно закрыли
+  else S={name:n,started:Date.now(),qs:makeTest(),i:0,answers:[],finished:false,sent:false};
+  save(); $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("who").textContent=S.name;
+  tick(); TIMER=setInterval(tick,1000);
+  if(S.finished) finish(); else show();
+}
+let TIMER=null, pick=null;
+function left(){ return MINUTES*60-Math.floor((Date.now()-S.started)/1000); }
+function tick(){ const l=Math.max(0,left()); $("timer").textContent=Math.floor(l/60)+":"+String(l%60).padStart(2,"0"); $("timer").classList.toggle("low",l<=120);
+  if(l<=0&&!S.finished){ finish(true); } }
+
+function textHtml(id,g){
+  const T=TEXTS[id];
+  const body=esc(T.b).replace(/\[(\d)\]/g,(m,d)=>'<span class="gap'+(+d===g?' cur':'')+'">(　'+CIRC[d-1]+'　)</span>');
+  return '<div class="reading ko"><h4>'+esc(T.h)+'</h4>'+(T.by?'<div class="by">✍️ '+esc(T.by)+'</div>':'')+'<p>'+body+'</p></div>';
+}
+function show(){
+  const q=S.qs[S.i]; pick=null; stopMic();
+  $("bar").style.width=(100*S.i/S.qs.length)+"%";
+  $("qSec").textContent=q.sec; $("qNum").textContent="· задание "+(S.i+1)+" из "+S.qs.length; $("qTask").textContent=q.task;
+  $("qText").innerHTML=q.txt?textHtml(q.txt,q.g):""; $("qPrompt").innerHTML=""; $("qBody").innerHTML=""; $("nextBtn").disabled=true;
+  $("nextBtn").textContent=S.i===S.qs.length-1?"Закончить ✓":"Ответить →";
+  if(q.t==="ch"){
+    $("qPrompt").textContent=q.p;
+    const box=document.createElement("div"); box.className="opts ko"+(q.opts.some(o=>o.length>14)?" one":"");
+    q.opts.forEach(o=>{ const b=document.createElement("button"); b.textContent=o;
+      b.onclick=()=>{ [...box.children].forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); pick=o; $("nextBtn").disabled=false; };
+      box.appendChild(b); });
+    $("qBody").appendChild(box); return;
+  }
+  if(q.t==="sort"){
+    pick=q.rows.map(()=>null);
+    q.rows.forEach((r,ri)=>{ const row=document.createElement("div"); row.className="srow";
+      row.innerHTML='<span class="p ko">'+esc(r[0])+'</span>';
+      q.L.forEach((lab,li)=>{ const b=document.createElement("button"); b.textContent=lab; b.className="ko";
+        b.onclick=()=>{ [...row.querySelectorAll("button")].forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); pick[ri]=li; $("nextBtn").disabled=pick.some(v=>v==null); };
+        row.appendChild(b); });
+      $("qBody").appendChild(row); });
+    return;
+  }
+  // free — свой отзыв
+  $("qBody").innerHTML='<textarea id="freeIn" class="ko" lang="ko" placeholder="지난주에 친구와 …"></textarea>'
+    +'<p><button class="mic" id="micBtn" onclick="toggleMic()">🎤 Надиктовать</button> <span class="muted" id="micNote"></span></p>'
+    +'<p class="muted" id="evalNote"></p>';
+  const ta=$("freeIn"); ta.value=S.free||"";
+  const upd=()=>{ S.free=ta.value; save(); $("nextBtn").disabled=!ta.value.trim(); const f=foundEval(ta.value); $("evalNote").textContent="Слов-оценок найдено: "+f.length; };
+  ta.oninput=upd; upd();
+  if(!SR){ $("micBtn").classList.add("hidden"); $("micNote").textContent="Голосовой ввод в этом браузере недоступен — напиши текст."; }
+}
+function foundEval(t){ const s=(t||"").replace(/\s+/g," "); const hit=[]; EVAL.forEach(w=>{ if(s.includes(w)&&!hit.some(h=>h.includes(w)||w.includes(h))) hit.push(w); }); return hit; }
+
+/* голосовой ввод */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null;
+function stopMic(){ if(REC){ try{REC.stop()}catch(e){} REC=null; } const b=$("micBtn"); if(b){ b.classList.remove("on"); b.textContent="🎤 Надиктовать"; } }
+function toggleMic(){
+  if(REC){ stopMic(); return; }
+  REC=new SR(); REC.lang="ko-KR"; REC.continuous=true; REC.interimResults=false;
+  REC.onresult=e=>{ const ta=$("freeIn"); for(let i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal){ const t=e.results[i][0].transcript.trim(); ta.value=(ta.value.trim()?ta.value.trim()+" ":"")+t; } } ta.oninput(); };
+  REC.onerror=e=>{ $("micNote").textContent="Микрофон: "+e.error; stopMic(); };
+  REC.onend=()=>{ if(REC) stopMic(); };
+  try{ REC.start(); $("micBtn").classList.add("on"); $("micBtn").textContent="⏹ Остановить"; $("micNote").textContent="Говори по-корейски…"; }catch(e){ stopMic(); }
+}
+
+function next(){
+  if(S.finished) return; const q=S.qs[S.i];
+  if(q.t==="ch"){ if(!pick) return; S.answers[S.i]=pick; }
+  else if(q.t==="sort"){ if(!pick||pick.some(v=>v==null)) return; S.answers[S.i]=pick; }
+  else { S.free=$("freeIn").value; S.answers[S.i]=S.free; }
+  S.i++; save();
+  if(S.i>=S.qs.length) finish(); else show();
+}
+function got(q,a){ if(a==null) return 0; if(q.t==="ch") return a===q.a?1:0; if(q.t==="sort") return q.rows.filter((r,i)=>a[i]===r[1]).length; return 0; }
+function score(){ return S.qs.reduce((n,q,i)=>n+got(q,S.answers[i]),0); }
+function finish(timeout){
+  stopMic(); S.finished=true; if(!S.endedAt) S.endedAt=Date.now(); save(); clearInterval(TIMER);
+  $("qCard").classList.add("hidden"); $("doneCard").classList.remove("hidden");
+  const answered=S.answers.filter(a=>a!=null).length;
+  $("doneTitle").textContent=(timeout||answered<S.qs.length)?"⏰ Время вышло":"✅ Проверочная закончена";
+  $("doneNote").textContent="Выполнено заданий: "+answered+" из "+S.qs.length+". Нажми «Отправить учителю».";
+  if(S.sent) showReview();
+}
+function qLabel(q){ return (q.txt?"〈"+TEXTS[q.txt].h+"〉 ":"")+q.p; }
+function buildReport(){
+  const secs=Math.round(((S.endedAt||Date.now())-S.started)/1000);
+  let t="📝 <b>"+TITLE+"</b>\n👤 "+esc(S.name)+"\n🕒 "+new Date(S.started).toLocaleString("ru-RU")+" · "+Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0")+"\n🎯 <b>"+score()+" / "+points()+"</b> (без отзыва)\n";
+  let last=null;
+  S.qs.forEach((q,i)=>{ const a=S.answers[i];
+    if(q.sec!==last){ t+="\n<b>"+esc(q.sec)+"</b>"; last=q.sec; }
+    if(q.t==="ch"){ const ok=a===q.a; t+="\n"+(ok?"✅ ":"❌ ")+esc(qLabel(q))+(ok?" — "+esc(a):" — ответ: "+esc(a==null?"не успел(а)":a)+" → правильно: "+esc(q.a)); }
+    else if(q.t==="sort"){ t+="\n"+got(q,a)+" / "+q.rows.length; q.rows.forEach((r,ri)=>{ if(!a||a[ri]!==r[1]) t+="\n❌ "+esc(r[0])+" — правильно: "+esc(q.L[r[1]]); }); }
+    else { const txt=(S.free||"").trim(); const f=foundEval(txt);
+      t+="\n✍️ "+(txt?esc(txt):"— не написан(а)")+"\nСлов-оценок: "+f.length+(f.length?" ("+esc(f.join(", "))+")":""); }
+  });
+  return t;
+}
+function showReview(){
+  let h='<h3>Твои ответы: '+score()+' / '+points()+'</h3><table class="res">';
+  S.qs.forEach((q,i)=>{ const a=S.answers[i];
+    if(q.t==="ch"){ const ok=a===q.a; h+='<tr><td>'+(ok?"✅":"❌")+'</td><td class="ko">'+esc(qLabel(q))+'</td><td class="ko">'+(ok?esc(a):'<s>'+esc(a==null?"—":a)+'</s> <b>'+esc(q.a)+'</b>')+'</td></tr>'; }
+    else if(q.t==="sort"){ q.rows.forEach((r,ri)=>{ const ok=a&&a[ri]===r[1]; h+='<tr><td>'+(ok?"✅":"❌")+'</td><td class="ko">'+esc(r[0])+'</td><td class="ko">'+(ok?"":"<b>")+esc(q.L[r[1]])+(ok?"":"</b>")+'</td></tr>'; }); }
+  });
+  $("review").innerHTML=h+'</table><p class="muted">Свой отзыв учитель проверит отдельно.</p>'; $("review").classList.remove("hidden");
+}
+function chunks(text){ const out=[]; let cur=""; text.split("\n").forEach(l=>{ if((cur+"\n"+l).length>3800){ out.push(cur); cur=l; } else cur=cur?cur+"\n"+l:l; }); if(cur)out.push(cur); return out; }
+async function sendResults(){
+  const text=buildReport(); $("sendBtn").disabled=true; $("sendFb").textContent="Отправляю…";
+  try{ for(const part of chunks(text)){ const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})}); const j=await r.json(); if(!j.ok) throw new Error(j.description); }
+    $("sendFb").textContent="✅ Отправлено! 수고했어요!"; S.sent=true; save(); showReview(); }
+  catch(e){ $("sendBtn").disabled=false; $("sendFb").textContent="Не получилось отправить ("+e.message+"). Скопируй текст и отправь учителю вручную:"; const b=$("copyBox"); b.value=text.replace(/<\/?b>/g,""); b.classList.remove("hidden"); b.select(); }
+}
+</script>
+</body>
+</html>

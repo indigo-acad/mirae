@@ -352,6 +352,14 @@ window.MATERIALS=[
   "level": "3급"
  },
  {
+  "id": "ko-snu2b-17-test",
+  "section": "korean",
+  "kind": "test",
+  "title": "Проверочная · 서울대 한국어+ 2B · 17과 (공연, 후기, 명절)",
+  "path": "materials/korean/ko-snu2b-17-test/",
+  "level": "2B"
+ },
+ {
   "id": "ko-sago-test",
   "section": "korean",
   "kind": "test",
