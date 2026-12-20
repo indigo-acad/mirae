@@ -376,6 +376,14 @@ window.MATERIALS=[
   "level": "2B"
  },
  {
+  "id": "ko-snu2b-17-fix3",
+  "section": "korean",
+  "kind": "trainer",
+  "title": "Работа над ошибками · 서울대 한국어+ 2B · 17과 · вариант 3 (들르다, 같은/다른 것, отзыв)",
+  "path": "materials/korean/ko-snu2b-17-fix3/",
+  "level": "2B"
+ },
+ {
   "id": "ko-sago-test",
   "section": "korean",
   "kind": "test",
