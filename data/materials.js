@@ -360,6 +360,14 @@ window.MATERIALS=[
   "level": "2B"
  },
  {
+  "id": "ko-snu2b-17-fix",
+  "section": "korean",
+  "kind": "trainer",
+  "title": "Работа над ошибками · 서울대 한국어+ 2B · 17과 (после проверочной)",
+  "path": "materials/korean/ko-snu2b-17-fix/",
+  "level": "2B"
+ },
+ {
   "id": "ko-sago-test",
   "section": "korean",
   "kind": "test",
