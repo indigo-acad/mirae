@@ -170,7 +170,7 @@ function cloudRec(lang,opt){
   // звуковой контекст — сразу, пока длится нажатие: созданный позже браузер оставляет «спящим»
   var ac0=null;try{ac0=new (root.AudioContext||root.webkitAudioContext)();if(ac0.resume)ac0.resume()}catch(e){ac0=null}
   return new Promise(async function(res,rej){
-    var stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){try{if(ac0)ac0.close()}catch(x){}micDenied=true;return rej({error:"not-allowed"})}
+    var stream;try{if(KR.micMode)KR.micMode();stream=await navigator.mediaDevices.getUserMedia({audio:KR.MIC||true})}catch(e){try{if(ac0)ac0.close()}catch(x){}micDenied=true;return rej({error:"not-allowed"})}
     var mime=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4","audio/webm"].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)})[0]||"";
     var mr,parts=[];try{mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){stream.getTracks().forEach(function(t){t.stop()});return rej({error:"start"})}
     mr.ondataavailable=function(e){if(e.data&&e.data.size)parts.push(e.data)};
@@ -179,7 +179,7 @@ function cloudRec(lang,opt){
     var finish=function(){if(done)return;done=true;clearInterval(tm);try{if(mr.state!=="inactive")mr.stop()}catch(e){}};
     tm=setInterval(function(){var now=Date.now();
       if(an){an.getFloatTimeDomainData(buf);var q=0;for(var i=0;i<buf.length;i++)q+=buf[i]*buf[i];var l=Math.sqrt(q/buf.length);
-        if(l>0)heard=true;if(l>Math.max(.02,floor*3)){spoke=true;last=now}else if(!spoke)floor=floor*.9+l*.1}
+        if(l>0)heard=true;if(l>Math.max(.012,floor*3)){spoke=true;last=now}else if(!spoke)floor=floor*.9+l*.1}
       // анализатор молчит совсем (контекст не проснулся) — тишину не ловим, пишем до max
       if((spoke&&now-last>1100)||now-t0>max||(heard&&!spoke&&now-t0>6000))finish()},100);
     var me={abort:function(){cancel=true;finish()}};cur=me;
@@ -207,6 +207,7 @@ function recognize(lang,opt){
       if(/not-allowed|service-not-allowed|language-not-supported/.test(er))blocked=true;rej({error:er})};
     r.onend=function(){if(done)return;done=true;cur=null;alts.length?res(alts):rej({error:"no-speech"})};
     if(opt.start)r.onaudiostart=opt.start;
+    if(KR.micMode)KR.micMode();
     try{r.start()}catch(e){done=true;cur=null;rej({error:"start"})}
     setTimeout(function(){try{if(!done)r.stop()}catch(e){}},opt.max||7000);
   });
