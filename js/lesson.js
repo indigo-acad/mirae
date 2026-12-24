@@ -232,6 +232,7 @@ function doneRow(b){
 }
 function block(b){
   let h=`<div class="card" id="b-${b._key}"><h3>${esc(b.title)}</h3>`;
+  if(b.pre)h+=b.pre;   // текст или объявление, к которому относится задание (html), — прямо в карточке задания
   if(b.type==="dialogue"){
     h+=b.lines.map(l=>`<div class="line"><span class="sp ko">${l[0]}</span><div><div class="kolg ko">${esc(l[1])} ${sayBtn(l[1])}</div><div class="ru">${esc(l[2])}</div></div></div>`).join("");
     if(b.task)h+=`<p class="muted">${ic("pencil",15)} ${esc(b.task)}</p>`;
