@@ -341,7 +341,7 @@ async function voiceStart(opt){
   // распознавание браузера; где его нет или оно недоступно (Россия, Firefox) — запись расшифровывает сервер (KR.ear.transcribe)
   const E=window.KR&&KR.ear,useSR=!!SRc&&!(E&&E.useCloud&&E.useCloud());
   let stream=null,mr=null,mime="";const parts=[];
-  if(canRec()){try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){if(!useSR)throw {error:"not-allowed"}}}
+  if(canRec()){try{KR.micMode();stream=await navigator.mediaDevices.getUserMedia({audio:KR.MIC})}catch(e){if(!useSR)throw {error:"not-allowed"}}}
   if(stream){mime=["audio/ogg;codecs=opus","audio/webm;codecs=opus","audio/mp4","audio/webm"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
     try{mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};mr.start(1000)}catch(e){mr=null}}
   let fin="",on=true,r=null,err=null,stopped=false,fails=0,resolve;const alts=[],t0=Date.now(),done=new Promise(x=>resolve=x);

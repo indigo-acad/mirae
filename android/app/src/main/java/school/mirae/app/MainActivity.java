@@ -2,6 +2,7 @@ package school.mirae.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.PermissionRequest;
@@ -19,6 +20,7 @@ public class MainActivity extends Activity {
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    setVolumeControlStream(AudioManager.STREAM_MUSIC);   // кнопки громкости всегда меняют звук урока, а не звонка
     if (android.os.Build.VERSION.SDK_INT >= 23) requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 1);
     web = new WebView(this);
     WebSettings s = web.getSettings();
