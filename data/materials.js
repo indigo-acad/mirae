@@ -94,6 +94,15 @@ window.MATERIALS=[
   "level": "band 4–5"
  },
  {
+  "id": "en-ielts45-l10-language-lite",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Урок 10 (лёгкая версия) · People’s lives: слова, spelling, Review",
+  "path": "materials/english/en-ielts45-l10-language-lite/",
+  "level": "band 4–5"
+ },
+ {
   "id": "en-ielts45-l11-listen-speak",
   "section": "english",
   "kind": "lesson",

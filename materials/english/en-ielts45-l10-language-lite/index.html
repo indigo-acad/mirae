@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 4–5 · Lesson 10 (easy) · People’s lives: Language · MIRAÉ</title>
+<meta name="theme-color" content="#0B1535">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161a2b;--muted:#636a80;--line:#e6e8f0;--ok:#18935a;--okbg:#e6f7ee;--bad:#d23f3f;--badbg:#fdecec;--indigo:#0B1535;--indigo2:#1E2A56;--gold:#D4AF7C;--ivory:#F8F7F2;--silver:#C0C6D4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,var(--indigo),var(--indigo2));background-attachment:fixed;color:var(--ink);line-height:1.55;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.hero{background:url(../../../img/scene-en.svg) bottom/100% 110px no-repeat;margin:0 -14px 10px;padding:40px 18px 120px;color:#fff}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(212,175,124,.5);color:var(--gold);padding:3px 10px;border-radius:99px}
+.hero h1{margin:8px 0 4px;font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--gold);font-size:clamp(34px,8vw,50px);line-height:1.1}
+.hero p,.who{margin:0;color:var(--silver)}.who{font-size:14px;margin-top:8px}
+.card{background:var(--ivory);color:#1a2040;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 14px #0003}
+.card h2{margin:0 0 6px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:29px;color:var(--indigo);line-height:1.15}
+.muted{color:var(--muted);font-size:14.5px}
+button{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#eceef4;color:var(--ink);margin:4px 4px 4px 0}
+button:active{transform:scale(.97)}button.primary{background:var(--indigo);color:var(--gold)}button.sm{font-size:14px;padding:6px 12px}button:disabled{opacity:.45}
+input[type=text],textarea,select{font:inherit;padding:8px 10px;border:1.5px solid #cdd1dc;border-radius:11px;background:#fff;max-width:100%}
+textarea{width:100%;margin-top:6px}input.gap{width:150px;text-align:center;padding:3px 8px}select{padding:4px 6px;font-size:15.5px}
+input.ok,select.ok{border-color:var(--ok)!important;background:var(--okbg)!important}input.bad,select.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.ch button{margin:0;padding:5px 11px;background:#fff;border:1.5px solid #ddd8c6;font-size:15px}
+.ch button.on{background:var(--indigo);color:var(--gold)}.ch.ok button.on{background:var(--okbg);color:var(--ink);outline:2px solid var(--ok)}.ch.bad button.on{background:var(--badbg);color:var(--ink);outline:2px solid var(--bad)}.ch .right{outline:2px solid var(--ok)}
+.fix{color:var(--ok);font-weight:700;font-size:14px;margin-left:6px}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;padding:8px 0;z-index:5;scrollbar-width:none;backdrop-filter:blur(6px)}nav::-webkit-scrollbar{display:none}
+nav button{margin:0;font-size:14.5px;white-space:nowrap;background:transparent;color:var(--gold);border:1px solid rgba(212,175,124,.45);border-radius:99px}
+nav button.active{background:var(--gold);color:var(--indigo)}nav .done:after{content:" ✓";color:#8fe0b0}nav button.active.done:after{color:var(--indigo)}
+.bar{height:7px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden;margin:2px 0 4px}.bar div{height:100%;background:var(--gold);width:0;transition:width .4s}
+.hidden{display:none!important}
+.tip{background:var(--okbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}.warn{background:var(--badbg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.step{display:inline-block;background:var(--indigo);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.q{padding:10px 0;border-bottom:1px dashed var(--line);line-height:2.1}
+.n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--indigo);color:var(--gold);font-size:13px;font-weight:700;margin-right:6px;padding:0 4px}
+.score,.feedback{font-weight:700;margin-top:8px}.actions{margin-top:12px}
+.pill{display:inline-block;background:#efe9da;border-radius:99px;padding:2px 10px;font-size:14px;margin:2px}
+.story{background:#fffdf6;border:1px solid #eee5c7;border-radius:14px;padding:14px 16px;font-family:Georgia,serif;font-size:17px;line-height:1.75}.story h4{margin:0 0 8px;text-align:center;font-size:20px}.story p{margin:6px 0}
+.hl{background:#fff3a8;padding:0 2px;border-radius:3px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:8px 0}.words>div{background:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.words button{margin:0;padding:6px 9px;background:#f0ece0;flex:none}.emo{font-size:26px}
+.sub{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px}
+.player{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.player audio{width:100%}
+table.res{width:100%;border-collapse:collapse}table.res td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.sendstat{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0B1535;color:#D4AF7C;border-radius:999px;padding:6px 14px;font:600 13px system-ui;opacity:0;transition:opacity .4s;pointer-events:none}.sendstat.on{opacity:.93}
+</style>
+</head>
+<body><!--mirae-inject--><script src="../../../js/bridge.js"></script><a href="../../../cabinet.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:#0B1535;color:#D4AF7C;padding:6px 12px;border-radius:999px;font:600 13px system-ui;text-decoration:none;opacity:.92">← MIRAÉ</a><script>try{var u=localStorage.getItem("kr_user"),p=localStorage.getItem("kr_pin");var f=function(){var n=document.getElementById("nameInput"),q=document.getElementById("pinInput");if(n&&u&&!n.value){n.value=u}if(q&&p&&!q.value){q.value=p}};f();document.addEventListener("DOMContentLoaded",f)}catch(e){}</script>
+<div class="wrap"><div id="sendStat" class="sendstat"></div>
+<div class="hero">
+  <span class="tag">IELTS · Band 4–5 · Lesson 10 · easy</span>
+  <h1>Language · Spelling · Review</h1>
+  <p>People’s lives · слова, -ed и повторение: коротко и с подсказками</p>
+  <div class="who hidden" id="whoLine"></div>
+</div>
+<div id="login" class="card">
+  <h2>👋 Hi! What's your name?</h2>
+  <p class="muted">Напишите имя — результаты увидит преподаватель.</p>
+  <input type="text" id="nameInput" placeholder="Your name">
+  <div class="actions"><button class="primary" onclick="start()">Start →</button></div>
+</div>
+<div id="app" class="hidden"><div class="bar"><div id="pbar"></div></div><nav id="nav"></nav><div id="pane"></div></div>
+</div>
+<script>
+const TG_TOKEN="9252730022:AAGhfn1DzR05foOHV6zFiTirJlRqSoUCgTU",TG_CHAT_ID="347625701";
+const KEY="ielts45_l10_lite_v1",TITLE="IELTS 4–5 · Lesson 10 (лёгкая версия) · People’s lives: Language";
+const $=id=>document.getElementById(id);
+let STATE={name:"",res:{}},liveTm=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(STATE))}catch(e){}if(window.MIRAE&&STATE.name){clearTimeout(liveTm);liveTm=setTimeout(saveLive,2500)}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.name)STATE=Object.assign(STATE,s)}catch(e){}}
+function saveLive(){if(!window.MIRAE||!STATE.name)return;MIRAE.live(plain(rep(ALL_EX())));const st=$("sendStat");st.textContent="✓ Результаты сохраняются, преподаватель их видит";st.className="sendstat on";setTimeout(()=>st.className="sendstat",4000)}
+function plain(t){return t.replace(/<\/?b>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function norm(s){s=" "+String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"—–-]/g," ")+" ";s=s.replace(/n't /g," not ").replace(/ can not /g," cannot ");return s.replace(/\s+/g," ").trim()}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ===== CONTENT ===== (облегчённая версия урока 10: меньше заданий, выбор вместо письма, подсказки по-русски) */
+const NAMES={w1:"Word parts: what do they mean?",w2:"Word forms: choose 1–8",s1:"Spelling: choose the correct -ed form",s2:"Spelling: write the -ed form",p1:"Pronunciation: /t/ /ɪd/ /d/",k1:"Irregular verbs: choose the past form",u1v:"Unit 1 · places: complete",u1g:"Unit 1 · works or is working?",u2v:"Unit 2 · can / able / know / learn",u2c:"Unit 2 · and / but / also / however",wl1:"Words: match with the translation",wl2:"Words: complete the sentences"};
+const ru=t=>`<br><span class="muted">${t}</span>`;
+const sy=w=>` <button class="sm" onclick="say('${w}')">🔊</button>`;
+const W1=["<b>un</b>happy, <b>un</b>known → <b>un-</b> = {*не|снова|тот, кто делает}","<b>re</b>write, <b>re</b>read → <b>re-</b> = {не|*снова|можно сделать}","runn<b>er</b>, train<b>er</b> → <b>-er</b> = {снова|можно сделать|*тот, кто делает}","pian<b>ist</b>, tour<b>ist</b> → <b>-ist</b> = {*человек|не|снова}","enjoy<b>able</b>, count<b>able</b> → <b>-able</b> = {не|*можно сделать|человек}"];
+const W2=["My essay was bad, so I had to {*rewrite|writer} it."+ru("write · пришлось написать снова"),"There were 300 {rerun|*runners} in the race."+ru("run · те, кто бежит"),"A good {*trainer|retrain} helps you to win."+ru("train · тот, кто тренирует"),"She plays the piano very well. She is a {*pianist|piano}."+ru("piano · человек, который играет"),"I can’t buy it now. It is {available|*unavailable}."+ru("available = есть в продаже · здесь: нет в продаже"),"He lost his job, so he is {happy|*unhappy}."+ru("happy = счастливый · здесь: несчастный"),"I can’t come today. Can we {*rearrange|arranger} our meeting?"+ru("arrange = назначить · здесь: назначить снова"),"The food is good and {*affordable|unafford}."+ru("afford = позволить себе · здесь: можно себе позволить, недорогая")];
+const S1=["live → {*lived|liveed}","play → {plaied|*played}","study → {*studied|studyed}","stop → {stoped|*stopped}","carry → {carryed|*carried}","visit → {*visited|visitted}","plan → {*planned|planed}","stay → {staied|*stayed}"];
+const S2=["<span class=\"pill\">правило 1: + d</span> arrive → {=arrived}","<span class=\"pill\">правило 1: + d</span> decide → {=decided}","<span class=\"pill\">правило 2: + ed</span> visit → {=visited}","<span class=\"pill\">правило 2: + ed</span> play → {=played}","<span class=\"pill\">правило 3: y → i + ed</span> try → {=tried}","<span class=\"pill\">правило 3: y → i + ed</span> carry → {=carried}","<span class=\"pill\">правило 4: две буквы + ed</span> stop → {=stopped}","<span class=\"pill\">правило 4: две буквы + ed</span> plan → {=planned}"];
+const P1=[["looked","t"],["wanted","id"],["played","d"],["watched","t"],["needed","id"],["enjoyed","d"],["finished","t"],["started","id"]].map(([w,a])=>`<b>${w}</b>${sy(w)} {${a==="t"?"*":""}/t/|${a==="id"?"*":""}/ɪd/|${a==="d"?"*":""}/d/}`);
+const K1=["go (идти) → {goed|*went|gone}","make (делать) → {*made|maked|make}","do (делать) → {done|doed|*did}","spend (тратить, проводить) → {spended|*spent|spend}","write (писать) → {*wrote|writed|written}","speak (говорить) → {speaked|spoken|*spoke}","build (строить) → {*built|builded|build}","She (be) happy yesterday. → {were|*was|is}","They (be) at home yesterday. → {*were|was|are}","come (приходить) → {comed|*came|come}"];
+const U1V=["The {sea} is warm today. We can swim."+ru("море"),"He loves climbing high {mountains}."+ru("горы"),"She lives in the {country}, near farms and fields."+ru("сельская местность"),"The main square is in the {city centre}."+ru("центр города"),"Our house is in a quiet {suburb}, and I go to the city by train."+ru("пригород")];
+const U1B=["city centre","country","mountains","sea","suburb"];
+const U1G=["He {*works|is working} in Dubai <b>every day</b>.","Look! It {rains|*is raining} <b>now</b>.","I <b>usually</b> {*get up|am getting up} at 8.","She {studies|*is studying} for her exam <b>at the moment</b>.","We <b>often</b> {*play|are playing} football on Sunday.","Be quiet, please. The baby {sleeps|*is sleeping} <b>now</b>."];
+const U2V=["I {*can|able} swim."+ru("Я умею плавать."),"I am {can|*able} to swim."+ru("Я умею плавать. (am + … + to)"),"I don’t know {*how|able} to cook."+ru("Я не знаю, как готовить."),"I want to {can|*learn} to paint."+ru("Я хочу научиться рисовать."),"Do you {*know|can} how to drive?"+ru("Ты умеешь водить?")];
+const U2C=["The trip was long {*and|but} difficult.","The hotel was small {*but|also} very nice.","He speaks English. He {but|*also} speaks French.","They are poor {also|*but} happy.","We went to Rome {*and|however} then we went to Paris.","The job is hard. {And also|*However}, I like it."];
+const WLX=[["ancient","древний"],["compass","компас"],["degree","учёная степень"],["eventually","в конце концов"],["interrupt","перебивать"],["memorise","запомнить наизусть"],["save money","копить деньги"],["skill","навык, умение"],["support","поддерживать"],["traditional","традиционный"],["voyage","морское путешествие"],["wave","волна"]];
+const WL1=WLX.map(x=>`<b>${x[0]}</b>${sy(x[0])} = {${x[1]}}`);
+const WL1B=WLX.map(x=>x[1]).sort((a,b)=>a.localeCompare(b,"ru"));
+const WL2=["A big {*wave|degree} hit the small boat."+ru("волна"),"We want a new car, so we {interrupt|*save money}."+ru("копим деньги"),"Please don’t {*interrupt|support} me when I am speaking."+ru("перебивать"),"The {compass|*voyage} across the ocean took a month."+ru("морское путешествие"),"Good friends {*support|memorise} you when you have problems."+ru("поддерживают"),"Rome is an {eventually|*ancient} city."+ru("древний")];
+
+let TABS=[{id:"wf",t:"1 · 🔤 Word forms",ex:["w1","w2"]},{id:"sp",t:"2 · ✍️ Spelling",ex:["s1","s2"]},{id:"vb",t:"3 · 🔊 -ed & verbs",ex:["p1","k1"]},{id:"u1",t:"4 · Review Unit 1",ex:["u1v","u1g"]},{id:"u2",t:"5 · Review Unit 2",ex:["u2v","u2c"]},{id:"wl",t:"6 · 📖 Words",ex:["wl1","wl2"]},{id:"send",t:"🚀 Send",ex:[]}];
+
+/* MIRAÉ: каждое упражнение — отдельное задание для домашки */
+window.MIRAE_PARTS=TABS.filter(t=>t.ex.length).map(t=>({g:t.t.replace(/^\S+ · /,""),t:t.ex.map(e=>({k:"e:"+e,n:NAMES[e]}))}));
+const PICK=window.MIRAE_PICK||null;
+if(PICK){PICK.used=true;TABS.forEach(t=>t.ex=t.ex.filter(e=>PICK.has("e:"+e)));TABS=TABS.filter(t=>t.id==="send"||t.ex.length)}
+const show=e=>!PICK||PICK.has("e:"+e);
+const ALL_EX=()=>TABS.reduce((a,t)=>a.concat(t.ex),[]);
+
+/* ===== ENGINE ===== */
+let cur=TABS[0].id;
+function start(){const n=$("nameInput").value.trim();if(!n){$("nameInput").focus();return}
+  if(STATE.name&&STATE.name!==n)STATE={name:n,res:{}};STATE.name=n;save();
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("whoLine").textContent="Student: "+n;$("whoLine").classList.remove("hidden");go(cur)}
+function tabDone(t){return t.ex.length&&t.ex.every(e=>STATE.res[e])}
+function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button id="nb-${t.id}" class="${t.id===cur?"active":""} ${tabDone(t)?"done":""}" onclick="go('${t.id}')">${t.t}</button>`).join("");
+  const all=ALL_EX();$("pbar").style.width=(all.length?Math.round(100*all.filter(e=>STATE.res[e]).length/all.length):0)+"%";
+  const a=$("nb-"+cur);if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
+function go(id){cur=id;renderNav();scrollTo({top:0,behavior:"smooth"});$("pane").innerHTML="";
+  R[id]();
+  const i=TABS.findIndex(t=>t.id===id),T=TABS[i];
+  if(T.ex.length)$("pane").insertAdjacentHTML("beforeend",`<div class="actions"><button class="sm" onclick="redo('${id}')">🔁 Сделать раздел заново</button></div>`);
+  if(i<TABS.length-1)$("pane").insertAdjacentHTML("beforeend",`<div class="actions" style="text-align:right"><button class="primary" style="background:var(--gold);color:var(--indigo)" onclick="go('${TABS[i+1].id}')">Next: ${TABS[i+1].t.replace(/^\S+ · /,"")} →</button></div>`)}
+function redo(id){if(!confirm("Начать этот раздел заново? Прежние ответы сотрутся."))return;TABS.find(t=>t.id===id).ex.forEach(e=>delete STATE.res[e]);save();go(id)}
+function card(h){$("pane").insertAdjacentHTML("beforeend",`<div class="card">${h}</div>`);return $("pane").lastElementChild}
+function setRes(id,r){STATE.res[id]=r;save();renderNav()}
+const EX={};
+const BTNS=id=>`<div class="actions"><button class="primary" onclick="chk('${id}')">Check</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`;
+/* sels: {answer} — выбор из списка bank; {a~b} — допустимы оба; {A|*B|C} — кнопки, * = верный (без * — проверяет учитель); {=word|alt} — вписать */
+function sels(id,items,host,bank,n0){const g=[];let h="";
+  items.forEach((t,i)=>{h+='<div class="q">'+(n0?`<span class="n">${n0+i}</span>`:"")+t.replace(/\{([^}]+)\}/g,(m,a)=>{const gid=id+"-g"+g.length;
+    if(a[0]=="="){g.push({a:a.slice(1).split("|")});return `<input type="text" class="gap" id="${gid}" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+    if(a.includes("|")){const o=a.split("|"),c=o.find(x=>x[0]=="*"),O=o.map(x=>x.replace(/^\*/,""));g.push({a:c?[c.slice(1)]:null});
+      return `<span class="ch" id="${gid}">${O.map(x=>`<button onclick="pick('${gid}',this)">${x}</button>`).join("")}</span>`}
+    g.push({a:a.split("~")});return `<select id="${gid}"><option value="">…</option>${bank.map(b=>`<option>${b}</option>`).join("")}</select>`})+"</div>"});
+  host.insertAdjacentHTML("beforeend",h+BTNS(id));EX[id]={g}}
+function pick(g,b){const s=$(g);s.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");s.dataset.v=b.textContent}
+const gv=e=>e.tagName=="SPAN"?(e.dataset.v||""):e.value;
+function chk(id){const D=EX[id];let ok=0,n=0;const wrong=[],lines=[];
+  D.g.forEach((x,i)=>{const e=$(id+"-g"+i),val=gv(e),f=e.nextElementSibling;if(f&&f.classList.contains("fix"))f.remove();
+    if(x.a){n++;const good=x.a.some(a=>norm(a)===norm(val));e.classList.remove("ok","bad");e.classList.add(good?"ok":"bad");
+      if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>b.classList.remove("right"));
+      if(good)ok++;else{wrong.push(`${i+1}) "${val||"—"}" (✓ ${x.a[0]})`);
+        if(e.tagName=="SPAN")e.querySelectorAll("button").forEach(b=>{if(norm(b.textContent)===norm(x.a[0]))b.classList.add("right")});
+        else e.insertAdjacentHTML("afterend",`<span class="fix">✓ ${esc(x.a[0])}</span>`)}}
+    else lines.push(`${i+1}) ${val||"—"}`)});
+  $(id+"-score").textContent=n?`Score: ${ok} / ${n}`+(ok===n?" 🔥":" · исправьте красные и нажмите Check ещё раз"):"Saved ✓ — your teacher will check your answers";
+  if(n){const H=(STATE.hist=STATE.hist||{}),a=(H[id]=H[id]||[]),p=a[a.length-1];
+    if(!p||p.s!==ok||p.w.join("|")!==wrong.join("|")){a.push({s:ok,t:n,w:wrong.slice()});if(a.length>12)a.splice(1,1)}}
+  D.done=1;setRes(id,{score:ok,total:n,wrong,lines})}
+/* opn: письменные ответы (обсуждение) — уходят учителю */
+function opn(id,prompts,host){host.insertAdjacentHTML("beforeend",prompts.map((p,i)=>`<div class="q"><span class="n">${i+1}</span>${p}<textarea id="${id}-t${i}" rows="2" placeholder="Write 2–3 sentences…"></textarea></div>`).join("")+
+  `<div class="actions"><button class="primary" onclick="saveOpen('${id}')">Save</button><button class="sm" onclick="sendResults(['${id}'],this)">📩 Send to teacher</button></div><div class="score" id="${id}-score"></div><div class="feedback" id="${id}-fb"></div>`);EX[id]={n:prompts.length}}
+function saveOpen(id){const lines=[];for(let i=0;i<EX[id].n;i++){const t=$(`${id}-t${i}`).value.trim();lines.push(`${i+1}) ${t||"—"}`)}
+  setRes(id,{score:0,total:0,wrong:[],lines});$(id+"-score").textContent="Saved ✓ — your teacher will read it"}
+const aud=(id,src)=>`<div class="player"><audio id="${id}" controls preload="metadata" src="${src}"></audio><div><button class="sm" onclick="$('${id}').currentTime=Math.max(0,$('${id}').currentTime-5)">⏪ 5 sec</button><button class="sm" onclick="$('${id}').playbackRate=.8">🐢 0.8×</button><button class="sm" onclick="$('${id}').playbackRate=1">1×</button></div><div class="warn hidden" id="${id}E">Аудио пока не загружено (${src}). Попросите преподавателя добавить файл.</div></div>`;
+
+
+
+const hint=h=>`<div class="tip">${h}</div>`;
+const warn=h=>`<div class="warn">${h}</div>`;
+function ex(id,items,title,bank,intro,n0){if(show(id))sels(id,items,card(`<div class="step">${NAMES[id]}</div><h2>${title}</h2>${intro||""}`),bank,n0===undefined?1:n0)}
+const wl=a=>a.map(x=>`<div><button onclick="say('${x[0].replace(/'/g,"\\'")}')">🔊</button><div><b>${x[0]}</b><br><span class="muted">${x[1]}</span></div></div>`).join("");
+const AUDF=(id,src,lab,note)=>`<div class="player"><b>${lab}</b>${note?`<p class="muted" style="margin:2px 0">${note}</p>`:""}<audio id="${id}" controls preload="metadata" src="${src}" onerror="document.getElementById('${id}E').classList.remove('hidden')"></audio><div><button class="sm" onclick="$('${id}').currentTime=Math.max(0,$('${id}').currentTime-5)">⏪ 5 sec</button><button class="sm" onclick="$('${id}').playbackRate=.8">🐢 0.8×</button><button class="sm" onclick="$('${id}').playbackRate=1">1×</button></div><div class="warn hidden" id="${id}E">Аудио пока не загружено (файл <b>${src}</b>). Преподаватель добавит запись — а пока можно сделать остальные задания.</div></div>`;
+function essay(id,prompt,host,min){opn(id,[prompt],host);const ta=$(id+"-t0");ta.rows=14;ta.placeholder="Write your essay here…";const c=document.createElement("div");c.className="muted";c.id=id+"-wc";c.textContent="0 words (minimum "+min+")";ta.insertAdjacentElement("afterend",c);ta.addEventListener("input",()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;c.textContent=n+" words (minimum "+min+")"+(n>=min?" ✓":"")})}
+
+function rWf(){
+ card(`<div class="step">Word parts</div><h2>Части слова</h2><div class="story"><p><b>un-</b> = не: <i>happy → <b>un</b>happy</i> (несчастный)<br><b>re-</b> = снова: <i>write → <b>re</b>write</i> (переписать)<br><b>-er</b>, <b>-ist</b> = человек, который это делает: <i>run → runn<b>er</b></i> (бегун)<br><b>-able</b> = можно сделать: <i>count → count<b>able</b></i> (можно посчитать)</p></div>`);
+ ex("w1",W1,"What does this part mean?",null,hint("Посмотрите на правило выше и выберите значение."));
+ ex("w2",W2,"Choose the correct word",null,hint("Серая подсказка под предложением говорит, что нужно сказать."))}
+function rSp(){
+ card(`<div class="step">Spelling · -ed</div><h2>4 rules</h2><div class="story"><p><b>1</b> · слово на <b>-e</b> → + <b>d</b>: <i>move → moved</i><br><b>2</b> · обычное слово → + <b>ed</b>: <i>open → opened</i><br><b>3</b> · согласная + <b>y</b> → <b>ied</b>: <i>marry → married</i><br><b>4</b> · короткое слово (согласная–гласная–согласная) → <b>две буквы</b> + ed: <i>drop → dropped</i></p></div>${hint("Гласная + y не меняется: <i>enj<b>oy</b> → enjoyed</i>.")}`);
+ ex("s1",S1,"Which word is correct?",null,hint("Выберите правильное написание."));
+ ex("s2",S2,"Write the past form",null,hint("Номер правила уже написан рядом со словом."))}
+function rVb(){
+ card(`<div class="step">Pronunciation · -ed</div><h2>Three sounds</h2><div class="story"><p><b>/ɪd/</b> — после <b>t</b> и <b>d</b>: <i>visited, ended</i><br><b>/t/</b> — после глухих звуков (k, p, s, sh, ch): <i>asked, washed</i><br><b>/d/</b> — после остальных: <i>lived, opened</i></p></div>`);
+ ex("p1",P1,"Listen and choose the sound",null,hint("Нажмите 🔊, послушайте и выберите звук."));
+ ex("k1",K1,"Choose the past form",null,hint("Это неправильные глаголы, у них нет -ed. Их нужно запомнить: <i>go → went, do → did, make → made</i>."))}
+function rU1(){
+ ex("u1v",U1V,"Complete the sentences",U1B,hint("Выберите слово из списка: <b>city centre · country · mountains · sea · suburb</b>."));
+ ex("u1g",U1G,"Choose the correct form",null,hint("<b>every day, usually, often</b> → <i>he works</i> (обычно)<br><b>now, at the moment</b> → <i>he is working</i> (сейчас)"))}
+function rU2(){
+ ex("u2v",U2V,"Choose the correct word",null,hint("<b>can</b> + глагол: <i>I can swim</i><br><b>be able to</b> + глагол: <i>I am able to swim</i><br><b>know how to</b> + глагол · <b>learn to</b> + глагол"));
+ ex("u2c",U2C,"Choose the correct linking word",null,hint("<b>and</b> = и · <b>but</b> = но · <b>also</b> = также · <b>However,</b> = однако (в начале нового предложения)"))}
+function rWl(){
+ card(`<div class="step">Unit 2 · Words</div><h2>12 words to learn</h2>${hint("Нажмите 🔊 и повторите слово вслух.")}<div class="words">${wl(WLX)}</div>`);
+ ex("wl1",WL1,"Match the words with the translation",WL1B,hint("Попробуйте сначала вспомнить перевод, а потом выбирайте."));
+ ex("wl2",WL2,"Choose the correct word")}
+const R={wf:rWf,sp:rSp,vb:rVb,u1:rU1,u2:rU2,wl:rWl,send:rSend};
+
+function rSend(){
+  const rows=ALL_EX().map(k=>{const r=STATE.res[k];return `<tr><td>${NAMES[k]}</td><td style="text-align:right">${r?(r.total?`<b>${r.score} / ${r.total}</b>`:"✍️ saved"):'<span class="muted">not done</span>'}</td></tr>`}).join("");
+  card(`<h2>🚀 Send to your teacher</h2><table class="res">${rows}</table>
+  <div class="actions"><button class="primary" onclick="sendResults(null,this)">Send all results 📩</button><button class="sm" onclick="if(confirm('Start again from zero?')){STATE={name:STATE.name,res:{},hist:STATE.hist};save();go(TABS[0].id)}">Reset</button></div><div class="feedback" id="sendFb"></div>`);
+}
+function rep(ids){let t=`🏖 <b>${TITLE}</b>\n👤 <b>${esc(STATE.name)}</b>\n🕒 ${new Date().toLocaleString("ru-RU")}\n`,tot=0,max=0,fin=0;
+  ids.forEach(k=>{const r=STATE.res[k];if(!r){t+=`\n▫️ ${NAMES[k]}: —`;return}
+    if(r.total){const H=(STATE.hist||{})[k]||[],a=H[0]||{s:r.score,t:r.total,w:r.wrong},z=H[H.length-1]||a;
+      tot+=a.s;fin+=z.s;max+=a.t;
+      t+=`\n${z.s===z.t?"✅":"🔸"} <b>${NAMES[k]}: ${z.s}/${z.t}</b>`+(H.length>1?` · с 1-й попытки ${a.s}/${a.t} · попыток: ${H.length}`:"");
+      const bad=H.filter(h=>h.w.length);
+      (bad.length?bad:[a]).filter(h=>h.w.length).slice(0,5).forEach(h=>{if(H.length>1)t+=`\n   ✗ попытка ${H.indexOf(h)+1} (${h.s}/${h.t}):`;h.w.forEach(w=>t+=`\n   • ${esc(w)}`)});
+      if(bad.length>5)t+=`\n   … ещё ошибочных попыток: ${bad.length-5}`}
+    else t+=`\n✍️ <b>${NAMES[k]}</b> (проверить вручную)`;
+    (r.lines||[]).forEach(w=>t+=`\n   ${esc(w)}`)});
+  if(max)t+=`\n\n<b>Total с 1-й попытки: ${tot}/${max}</b>`+(fin!==tot?` · после исправлений: ${fin}/${max}`:"");return t}
+function chunks(text){const out=[];let c="";text.split("\n").forEach(l=>{if((c+"\n"+l).length>3800){out.push(c);c=l}else c=c?c+"\n"+l:l});if(c)out.push(c);return out}
+async function sendResults(ids,btn){const all=!ids;ids=ids||ALL_EX();const fb=$(all?"sendFb":ids[0]+"-fb"),text=rep(ids);
+  if(btn)btn.disabled=true;fb.textContent="Sending…";
+  try{for(const part of chunks(text)){const r=await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT_ID,text:part,parse_mode:"HTML"})});const j=await r.json();if(!j.ok)throw new Error(j.description)}
+    fb.textContent="✅ Sent! Well done!"}
+  catch(e){fb.innerHTML="Couldn't send ("+esc(e.message)+"). Copy the text and send it to your teacher:<textarea readonly style='min-height:150px'>"+esc(plain(text))+"</textarea>"}
+  if(btn)btn.disabled=false}
+
+load();if(STATE.name)$("nameInput").value=STATE.name;
+$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+if(window.MIRAE&&MIRAE.user){$("nameInput").value=MIRAE.user;start()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearTimeout(liveTm);saveLive()}});
+addEventListener("pagehide",()=>saveLive());
+</script>
+</body>
+</html>
