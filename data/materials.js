@@ -672,6 +672,14 @@ window.MATERIALS=[
   "level": "дошкольник"
  },
  {
+  "id": "kid-snow",
+  "section": "kids",
+  "kind": "game",
+  "title": "Снеговик для лисички",
+  "path": "materials/kids/kid-snow/",
+  "level": "дошкольник"
+ },
+ {
   "id": "lesson-h1-ren",
   "section": "course",
   "kind": "lesson",
