@@ -680,6 +680,14 @@ window.MATERIALS=[
   "level": "дошкольник"
  },
  {
+  "id": "kid-review",
+  "section": "kids",
+  "kind": "game",
+  "title": "Повторяем с лисичкой",
+  "path": "materials/kids/kid-review/",
+  "level": "дошкольник"
+ },
+ {
   "id": "lesson-h1-ren",
   "section": "course",
   "kind": "lesson",
