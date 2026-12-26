@@ -840,6 +840,14 @@ window.MATERIALS=[
   "level": "3급"
  },
  {
+  "id": "ko-yunnori",
+  "section": "korean",
+  "kind": "game",
+  "title": "윷놀이 · юннори онлайн",
+  "path": "materials/korean/ko-yunnori/",
+  "level": "2급"
+ },
+ {
   "id": "ko-hangul-games",
   "section": "korean",
   "kind": "game",
