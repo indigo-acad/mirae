@@ -76,6 +76,15 @@ window.MATERIALS=[
   "level": "band 4–5"
  },
  {
+  "id": "en-ielts45-essay-clothes",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Эссе по абзацам · Fashion and design: Clothes and character (Writing Task 2)",
+  "path": "materials/english/en-ielts45-essay-clothes/",
+  "level": "band 4–5"
+ },
+ {
   "id": "en-ielts45-l9-mau-reading",
   "section": "english",
   "kind": "lesson",
