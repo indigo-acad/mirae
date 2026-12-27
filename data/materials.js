@@ -121,6 +121,15 @@ window.MATERIALS=[
   "level": "band 4–5"
  },
  {
+  "id": "en-ielts45-reading-island",
+  "section": "english",
+  "kind": "lesson",
+  "course": "ielts45",
+  "title": "IELTS 4–5 · Reading · The Island School (чтение по словам)",
+  "path": "materials/english/en-ielts45-reading-island/",
+  "level": "band 4–5"
+ },
+ {
   "id": "en-ielts-unit1-places",
   "section": "english",
   "kind": "trainer",
