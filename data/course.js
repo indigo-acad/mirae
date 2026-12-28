@@ -7,7 +7,8 @@ window.COURSE = {
     { no: 12, title: "-지요?", id: "l12-jiyo", practice: ["p12-jiyo-1"] },
     { no: 13, title: "", id: null },
     { no: 14, title: "", id: null },
-    { no: 15, title: "", id: null }
+    { no: 15, title: "", id: null },
+    { no: "문화", tag: "1급 · 문화 · 15 мин", title: "한국의 12월 31일", id: "k1-dec31", scene: "Колокол в полночь, премии по телевизору и первый рассвет: как корейцы провожают год." }
   ]
 };
 window.COURSE2 = {
