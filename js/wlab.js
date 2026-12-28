@@ -65,6 +65,7 @@ function LG(){var a=langs();if(L.l&&a.indexOf(L.l)>=0)return L.l;var k=KR.lang()
 var SC={today:"На сегодня",hard:"Трудные",d7:"Добавлены за неделю",week:"Повторение на неделю",learn:"Учу сейчас",known:"Выученные",fresh:"Новые",all:"Все слова"};
 function inSc(c,k,now){
   if(k.indexOf("set:")===0){var s=setById(k.slice(4));return !!(s&&(s.cards||[]).indexOf(c.id)>=0)}
+  if(VG&&VG.is(k))return VG.match(c,k,INF()[c.id]);
   var st=c.st||0;
   if(k==="d7")return (c.a||0)>=now-7*DAY;
   if(k==="learn")return st===1||st===3;
@@ -73,10 +74,14 @@ function inSc(c,k,now){
   if(k==="all")return true;
   return SRS.inScope(c,k,now);
 }
+/* группы «по датам» и «по темам» (js/vgroups.js): те же, что в «Повторить отдельно» на странице «Слова» */
+var VG=KR.vgroup,GOPEN=false;
+function groups(){if(!VG)return {d:[],t:[]};var a=V.all(LG()),inf=INF();return {d:VG.days(a),t:VG.byTopic(a,function(c){return inf[c.id]})}}
+function valid(k){return VG&&VG.is(k)?V.all(LG()).some(function(c){return inSc(c,k,0)}):scopes().indexOf(k)>=0}
 function scopes(){var a=Object.keys(SC);SETS().filter(function(s){return s.lang===LG()}).forEach(function(s){a.push("set:"+s.id)});return a}
-function scName(k){if(k.indexOf("set:")===0){var s=setById(k.slice(4));return s?"Словарь: "+s.title:"Словарь"}return SC[k]}
+function scName(k){if(VG&&VG.is(k))return VG.name(k);if(k.indexOf("set:")===0){var s=setById(k.slice(4));return s?"Словарь: "+s.title:"Словарь"}return SC[k]}
 function words(all){
-  var now=Date.now(),l=LG(),sc=L.sc.filter(function(k){return scopes().indexOf(k)>=0});if(!sc.length)sc=["all"];
+  var now=Date.now(),l=LG(),sc=L.sc.filter(valid);if(!sc.length)sc=["all"];
   var out=V.all(l).filter(function(c){return sc.some(function(k){return inSc(c,k,now)})});
   out.sort(function(a,b){return (SRS.isDue(b,now)?1:0)-(SRS.isDue(a,now)?1:0)||(b.lap||0)+(b.pe||0)-(a.lap||0)-(a.pe||0)||Math.random()-.5});
   return all?out:out.slice(0,L.n||20);
@@ -299,6 +304,12 @@ function curGl(){var l=LG(),g=(L.gl||[]).filter(function(x){return glOpts(l).ind
 function exList(){return EXAMS[LG()]||[]}
 function curEx(){var a=exList(),e=a.filter(function(x){return x[0]===L.ex})[0]||a[0];return e}
 
+function groupRow(){
+  var g=groups();if(!g.d.length)return "";
+  var on=L.sc.filter(function(k){return VG.is(k)&&valid(k)}),row=function(t,a){return '<div class="lab-row"><span class="lab-k">'+t+'</span><div class="opts">'+a.map(function(x){return chip("data-ls",x.k,esc(x.name)+" · "+x.n,L.sc.indexOf(x.k)>=0)}).join("")+'</div></div>'};
+  return '<details class="lab-more" data-lgr'+(on.length||GOPEN?" open":"")+'><summary>Слова по датам и темам'+(on.length?": "+on.map(function(k){return esc(VG.name(k))}).join(", "):"")+'</summary>'+row("Добавлены",g.d)+row("Тема",g.t)+'</details>';
+}
+document.addEventListener("toggle",function(e){if(e.target&&e.target.dataset&&e.target.dataset.lgr!==undefined)GOPEN=e.target.open},true);
 function draw(){
   var box=$("#lab");if(!box)return;
   if(!V.all().length){box.innerHTML='<div class="tb-h"><h3 id="lab-h">'+ic("sliders",20)+'Практика</h3></div><p class="muted">В словаре пока нет слов. Добавь их на странице <a href="words.html">«Слова»</a> — и здесь можно будет собрать занятие: упражнения, тест, тексты на слух и для чтения, задания как на экзамене, письмо.</p>';return}
@@ -311,7 +322,7 @@ function draw(){
   h+='<div class="lab-row"><span class="lab-k">Перевод и подсказки</span><div class="opts">'+bases().map(function(b){return chip("data-lb",b,BN[b],BASE()===b)}).join("")+'</div><span class="muted">'+(BASE()==="ru"?"":esc(KR.LANGS[LG()].name)+" через "+BNI[BASE()])+'</span></div>';
   h+='<div class="lab-row"><span class="lab-k">Направление</span><div class="opts">'+chip("data-ld","fw","Слово → значение",L.dir==="fw")+chip("data-ld","bw","Значение → слово",L.dir==="bw")+chip("data-ld","both","В обе стороны",L.dir==="both")+'</div></div>';
   h+='<div class="lab-row"><span class="lab-k">Значение</span><div class="opts">'+glOpts(l).map(function(g){return chip("data-lg",g,gname2(g),curGl().indexOf(g)>=0)}).join("")+'</div></div>';
-  h+='<div class="lab-row"><span class="lab-k">Слова</span><div class="opts">'+scopes().map(function(k){var n=V.all(l).filter(function(c){return inSc(c,k,Date.now())}).length;return chip("data-ls",k,esc(scName(k))+" · "+n,L.sc.indexOf(k)>=0)}).join("")+'</div></div>';
+  h+='<div class="lab-row"><span class="lab-k">Слова</span><div class="opts">'+scopes().map(function(k){var n=V.all(l).filter(function(c){return inSc(c,k,Date.now())}).length;return chip("data-ls",k,esc(scName(k))+" · "+n,L.sc.indexOf(k)>=0)}).join("")+'</div></div>'+groupRow();
   h+='<div class="lab-row"><span class="lab-k">Сколько</span><div class="opts">'+[10,20,30,50].map(function(n){return chip("data-ln",n,String(n),L.n===n)}).join("")+'</div><span class="muted">выбрано: '+pick.length+(all.length>pick.length?" из "+all.length:"")+'</span></div>';
   if(pick.length)h+='<div class="tb-prev">'+pick.slice(0,10).map(function(c){return '<span class="chip"><b'+(c.l==="ko"?' class="ko"':"")+' lang="'+c.l+'">'+esc(c.w)+'</b></span>'}).join("")+(pick.length>10?'<span class="chip">ещё '+(pick.length-10)+'</span>':"")+'</div>';
   h+='<h4 class="lab-h4">По словам</h4><div class="lab-grid">'+
@@ -626,7 +637,9 @@ document.addEventListener("click",function(e){
   if(d.tsay!==undefined){var hl=(RUN.h||[])[+d.tsay];if(hl)KR.say(hl.s,LG());return}
   if(d.ttr!==undefined){var ht=(RUN.h||[])[+d.ttr];if(ht){ht.open=!ht.open;drawRun()}return}
   if(d.lg){var g=curGl().slice(),i=g.indexOf(d.lg);if(i>=0){if(g.length>1)g.splice(i,1)}else g.push(d.lg);L.gl=g;save();return draw()}
-  if(d.ls){var a=L.sc.slice(),j=a.indexOf(d.ls);if(j>=0){if(a.length>1)a.splice(j,1)}else a.push(d.ls);L.sc=a;save();return draw()}
+  if(d.ls){var a=L.sc.slice(),j=a.indexOf(d.ls),gr=!!(VG&&VG.is(d.ls));if(j>=0){if(a.length>1)a.splice(j,1);else if(gr)a=["today"]}
+    else{a=a.filter(function(k){return !!(VG&&VG.is(k))===gr&&(!gr||valid(k))});a.push(d.ls)}   // даты и темы не смешиваются с «На сегодня», «Трудные»: выбирается одно или другое
+    L.sc=a;save();return draw()}
   if(d.ln){L.n=+d.ln;save();return draw()}
   if(d.lf){L.lf=d.lf;save();return draw()}
   if(d.rf){L.rf=d.rf;save();return draw()}
@@ -696,7 +709,10 @@ document.addEventListener("keydown",function(e){
   if(id==="ldin"){e.preventDefault();dCheck()}else if(id==="ltin"){e.preventDefault();var x=RUN.items[RUN.i];x.tv=e.target.value;x.stage="d";drawRun();var nb=$('[data-lab="dnext"]');if(nb)nb.focus()}
 });
 document.addEventListener("kr-sess",function(){if(!RUN)draw()});   // занятие подтянулось с другого устройства
-KR.lab={draw:function(){if(!RUN)draw()},go:go};
+/* pick — выбрать слова снаружи («Слова» → «Повторить отдельно» → «Тест и задания»): keys — группы, list — их слова; язык — тот, которого больше */
+KR.lab={draw:function(){if(!RUN)draw()},go:go,pick:function(keys,list){
+  var n={};(list||[]).forEach(function(c){n[c.l]=(n[c.l]||0)+1});var l=Object.keys(n).sort(function(a,b){return n[b]-n[a]})[0];
+  L.sc=keys.slice();if(l)L.l=l;save()}};
 /* «Слова»: ?lab=train | pod — пришли из «Практики», запускаем выбранное */
 if(ONW){var q=new URLSearchParams(location.search).get("lab");
   if(q==="train"||q==="pod")KR.load().then(function(){try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(function(){go(q)},50)})}
