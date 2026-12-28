@@ -787,6 +787,14 @@ window.MATERIALS=[
   "level": "ханча"
  },
  {
+  "id": "lesson-k1-dec31",
+  "section": "course",
+  "kind": "lesson",
+  "title": "1급 · 문화 · 한국의 12월 31일",
+  "path": "lesson.html?l=k1-dec31",
+  "level": "1급"
+ },
+ {
   "id": "lesson-l12-jiyo",
   "section": "course",
   "kind": "lesson",
