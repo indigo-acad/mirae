@@ -15,7 +15,7 @@ window.LESSONS = window.LESSONS || {};
     '.d31-hero{border-radius:16px;overflow:hidden;background:#0B1535;margin:4px 0 16px}.d31-hero svg{display:block;width:100%;height:auto}' +
     '.d31-steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0;list-style:none}.d31-steps li{border:1px solid rgba(212,175,124,.6);border-radius:99px;padding:5px 13px;font-size:15px}' +
     '#b-text-0 .sp,#b-sunrise-1 .sp{flex:none;width:2.7em;white-space:nowrap}' +
-    '.d31-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px}' +
+    '#b-text-0 .ru:empty,#b-sunrise-1 .ru:empty{display:none}.d31-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px}' +
     '.d31-c{border:1px solid rgba(212,175,124,.45);border-radius:16px;padding:16px}.d31-c svg{display:block;width:44px;height:44px;margin-bottom:8px}' +
     '.d31-c b{display:block;font-size:20px;line-height:1.3}.d31-c i{display:block;font-style:normal;font-size:14px;opacity:.75;margin-bottom:6px}.d31-c p{margin:0;font-size:16px;line-height:1.5}' +
     '@media (prefers-reduced-motion:no-preference){.d31-bell{transform-box:fill-box;transform-origin:50% 0;animation:d31s 3.6s ease-in-out infinite}.d31-fw{animation:d31f 3.6s ease-in-out infinite}}' +
@@ -70,19 +70,21 @@ window.LESSONS = window.LESSONS || {};
           ["달력을 바꾸다", "менять календарь"],
           ["계획을 쓰다", "записывать планы"],
           ["종을 치다", "бить в колокол"],
+          ["인사하다", "здороваться, поздравлять"],
           ["새해", "новый год"],
+          ["새벽", "раннее утро, перед рассветом"],
           ["해", "солнце"],
           ["소원을 빌다", "загадывать желание"]
         ] }
       ] },
       { id: "text", title: "Текст", icon: "📘", part: "theory", blocks: [
         { type: "dialogue", title: "한국 사람들은 뭐 해요?", lines: [
-          ["낮", "12월 31일은 휴일이 아니에요. 사람들이 회사에 가요.", "31 декабря – не выходной. Люди идут на работу."],
-          ["저녁", "집을 청소해요. 달력을 바꿔요. 그리고 새해 계획을 써요.", "Убирают дом. Меняют календарь. И записывают планы на новый год."],
-          ["밤", "집에서 쉬어요. 텔레비전을 봐요. 친구도 만나요.", "Отдыхают дома. Смотрят телевизор. Встречаются и с друзьями."],
-          ["12시", "서울에서 종을 서른세 번 쳐요. 그리고 인사해요. “새해 복 많이 받으세요!”", "В Сеуле 33 раза бьют в колокол. И поздравляют друг друга: «С Новым годом!»"],
-          ["아침", "1월 1일 아침에 바다에 가요. 거기에서 해를 봐요.", "Утром 1 января едут на море. Там смотрят на солнце."]
-        ], task: "Послушай и прочитай вслух. Что из этого делают и у вас?" }
+          ["낮", "12월 31일은 휴일이 아니에요. 사람들이 회사에 가요.", ""],
+          ["저녁", "집을 청소해요. 달력을 바꿔요. 그리고 새해 계획을 써요.", ""],
+          ["밤", "집에서 쉬어요. 텔레비전을 봐요. 친구도 만나요.", ""],
+          ["12시", "서울에서 종을 서른세 번 쳐요. 그리고 인사해요. “새해 복 많이 받으세요!”", ""],
+          ["아침", "1월 1일 아침에 바다에 가요. 거기에서 해를 봐요.", ""]
+        ], task: "Прочитай сам, без перевода. Незнакомое слово попробуй угадать. Что из этого делают и у вас?" }
       ] },
       { id: "culture", title: "Культура", icon: "✨", part: "theory", blocks: [
         { type: "text", title: "Три традиции конца года", html: '<div class="d31-grid">' +
@@ -101,10 +103,10 @@ window.LESSONS = window.LESSONS || {};
           '<p>Встречать первое солнце – тоже новогодняя традиция. 1 января многие встают затемно, едут к морю или поднимаются на гору и загадывают желание. Верят, что тогда весь год будет светлым. Ещё это называют <b class="ko">해맞이</b>.</p>' +
           '<p style="margin-bottom:0"><b>Куда едут:</b></p><ul class="d31-steps"><li>정동진 · Каннын</li><li>호미곶 · Пхохан</li><li>간절곶 · Ульсан</li><li>성산일출봉 · Чеджу</li></ul>' },
         { type: "dialogue", title: "1월 1일 아침", lines: [
-          ["새벽", "일찍 일어나요. 바다에 가요. 산에도 가요.", "Рано встают. Едут к морю. И в горы тоже."],
-          ["아침", "같이 해를 봐요. 사진도 찍어요.", "Вместе смотрят на солнце. И фотографируют."],
-          ["소원", "소원을 빌어요. 그리고 떡국을 먹어요.", "Загадывают желание. А потом едят ттоккук."]
-        ], task: "Прочитай вслух. А ты встречаешь рассвет 1 января?" }
+          ["새벽", "일찍 일어나요. 바다에 가요. 산에도 가요.", ""],
+          ["아침", "같이 해를 봐요. 사진도 찍어요.", ""],
+          ["소원", "소원을 빌어요. 그리고 떡국을 먹어요.", ""]
+        ], task: "Прочитай и расскажи своими словами, что делают люди. А ты встречаешь рассвет 1 января?" }
       ] },
       { id: "practice", title: "Отработка", icon: "✏️", part: "practice", blocks: [
         { type: "match", id: "ex1", title: "1 · Найди пару", instr: "Нажми слово слева, потом перевод справа.", items: [
